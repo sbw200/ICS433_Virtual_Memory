@@ -6,6 +6,8 @@ This package implements the required simulator: FIFO, LRU, Clock, multiple simul
 
 The final technical report is `docs/FINAL_REPORT.pdf` (editable source: `docs/FINAL_REPORT.docx`).
 
+Source repository: <https://github.com/sbw200/ICS433_Virtual_Memory>
+
 ## Quick start in WSL
 
 Extract this ZIP first, then open a terminal in the extracted `ICS433_Virtual_Memory` folder:

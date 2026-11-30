@@ -742,7 +742,7 @@ def evaluate(self, step, stage):
         ["Explicit edge and failure tests with expected results", "All proposal cases automated with expected (H, M, E, C) values (Table {T:cases}) plus error tests"],
         ["Concrete comparisons: identical traces, frame counts, write patterns; per-process and system results; dirty-write rules",
          "One saved trace per workload, F = 2, 3, 4, 8, seed 11, write probability 0.30; per-process and total counts; eviction write-backs vs. completion flushes"],
-        ["List deliverables", "Source, README, design document, test report, saved traces and results, and this report are in the ZIP archive (Appendix D)"],
+        ["List deliverables", "Source, README, design document, test report, saved traces and results, and this report are in the ZIP archive (Appendix D) and the Git repository https://github.com/sbw200/ICS433_Virtual_Memory"],
     ], "Proposal-review feedback and its implementation.", [6.0, 10.4], 8.5)
 
 
@@ -1134,6 +1134,7 @@ ICS433_Virtual_Memory/
                           PROGRESS_REPORT (Phase 2), test_output.txt,
                           report/ (figure and report build scripts, figures)
 ''', 8)
+    para("The same files are kept under version control at https://github.com/sbw200/ICS433_Virtual_Memory.")
     heading("Appendix E. Team Contributions", 1)
     para("Table {T:team} shows how the implementation and its tests were divided. Each member owned one "
          "quarter of the simulator, and every member can explain the complete program.", keep=True)
