@@ -60,6 +60,6 @@ test_invalid_trace_creates_no_partial_output (test_io_cli.IOTests.test_invalid_t
 test_missing_wrong_headers (test_io_cli.IOTests.test_missing_wrong_headers) ... ok
 
 ----------------------------------------------------------------------
-Ran 60 tests in 5.596s
+Ran 60 tests in 1.672s
 
 OK

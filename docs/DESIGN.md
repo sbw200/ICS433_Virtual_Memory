@@ -63,7 +63,7 @@ Page-table lookup and FIFO/LRU ordering updates are average O(1). Clock victim s
 
 Validation rejects malformed headers/rows, invalid numeric fields, unsupported operations and nonpositive frame counts before simulation writes outputs. CLI errors use exit status 2. Saved workload metadata and SHA-256 identify each trace. Replacement state resets between every run.
 
-The main workloads are locality-heavy (two cyclic two-page processes), multi-process pressure (three cyclic six-page processes), and a single process changing from two pages to eight and back. Cyclic patterns make every policy behave alike (everything fits or nothing does), so the final version adds a seeded skewed hot/cold workload: three processes, 150 references each, each reference using a 3-page hot set with probability 0.80 and otherwise one of 9 cold pages. It separates the policies and is also swept over 1–16 frames. An additional classic trace validates FIFO's Belady anomaly. The comparison checks adjacent tested frame counts rather than all possible counts.
+The main workloads are locality-heavy (two cyclic two-page processes), multi-process pressure (three cyclic six-page processes), and a single process changing from two pages to eight and back. Cyclic patterns make every policy behave alike (everything fits or nothing does), so the final version adds a seeded skewed hot/cold workload: three processes, 150 references each, each reference using a 3-page hot set with probability 0.80 and otherwise one of 9 cold pages. It separates the policies and is also swept over 1 to 16 frames. An additional classic trace validates FIFO's Belady anomaly. The comparison checks adjacent tested frame counts rather than all possible counts.
 
 ## Limitations and improvements
 

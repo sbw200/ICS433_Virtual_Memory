@@ -1,12 +1,10 @@
 # Virtual Memory Management Simulator
 
-ICS433 — page replacement and thrashing analysis.
+ICS433: page replacement and thrashing analysis.
 
 This package implements the required simulator: FIFO, LRU, Clock, multiple simulated processes, dirty-page accounting, working sets, pressure warnings, experiments, and step-by-step frame logs. The final version (1.1.0) adds a seeded non-cyclic hot/cold workload that separates the three policies, configurable working-set window and fault threshold, an independent Clock reference model in the tests, and a throughput benchmark. The optional Streamlit web interface is omitted; the command line covers every feature.
 
 The final technical report is `docs/FINAL_REPORT.pdf` (editable source: `docs/FINAL_REPORT.docx`).
-
-Source repository: <https://github.com/sbw200/ICS433_Virtual_Memory>
 
 ## Quick start in WSL
 

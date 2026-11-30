@@ -1,8 +1,10 @@
-"""Victim selection only; the engine owns mapping and dirty-page accounting."""
+"""Replacement policies. They only choose victims; the engine updates the page table and dirty pages."""
 from collections import OrderedDict
 
 
 class OrderedPolicy:
+    """FIFO and LRU. Frames are kept oldest first; LRU moves a frame to the end on a hit."""
+
     def __init__(self, frame_count, lru=False):
         self.order = OrderedDict()
         self.lru = lru
@@ -25,6 +27,8 @@ class OrderedPolicy:
 
 
 class Clock:
+    """Second chance: the hand skips (and clears) frames whose reference bit is set."""
+
     def __init__(self, frame_count):
         self.hand = 0
         self.frame_count = frame_count
@@ -37,11 +41,11 @@ class Clock:
         self.hand = (index + 1) % self.frame_count
 
     def remove(self, index):
-        # The engine clears the frame. Completion must not reset the hand.
+        # Nothing to do: the engine empties the frame, and the hand stays where it is.
         pass
 
     def victim(self, frames):
-        # Called only when full. At most F clears then one victim selection.
+        # Only called when memory is full, so this loop always stops.
         while frames[self.hand].referenced:
             frames[self.hand].referenced = False
             self.hand = (self.hand + 1) % self.frame_count

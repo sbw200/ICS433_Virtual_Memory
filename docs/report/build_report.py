@@ -353,7 +353,7 @@ def setup():
 def title_page():
     for _ in range(4):
         doc.add_paragraph()
-    p = para("**ICS 433 — Operating Systems Lab**", WD_ALIGN_PARAGRAPH.CENTER, 13)
+    p = para("**ICS 433: Operating Systems Lab**", WD_ALIGN_PARAGRAPH.CENTER, 13)
     p = para("Final Project Technical Report", WD_ALIGN_PARAGRAPH.CENTER, 12, after=30)
     t = doc.add_paragraph()
     t.alignment = WD_ALIGN_PARAGRAPH.CENTER
@@ -427,7 +427,7 @@ def introduction():
         "is referenced; a reference to a non-resident page raises a page fault, and when no frame is free the "
         "operating system must evict a resident page. The page-replacement policy that makes this choice "
         "strongly affects the fault rate, the number of dirty pages written back to disk, and, when memory is "
-        "badly over-committed, whether the system thrashes — spending most of its time servicing faults "
+        "badly over-committed, whether the system thrashes, spending most of its time servicing faults "
         "instead of doing useful work [1], [2], [7].")
     para(
         "Real kernels make these decisions inside complex code paths that are hard to observe. This project "
@@ -439,11 +439,11 @@ def introduction():
     para(
         "The project went through three phases: an approved proposal (revised after reviewer feedback), a "
         "Phase 2 core implementation with 44 passing tests, and this final phase, which completes the items "
-        "planned in the progress report — a non-cyclic workload that separates the policies, configurable "
-        "analysis parameters, a broader test suite and full re-verification — and documents the whole system. "
+        "planned in the progress report (a non-cyclic workload that separates the policies, configurable "
+        "analysis parameters, a broader test suite and full re-verification) and documents the whole system. "
         "Section 2 defines the problem and objectives, Section 3 reviews the background, Section 4 presents "
         "the design, Section 5 the implementation, Section 6 the test methodology, Section 7 the results, "
-        "Section 8 discusses them, and Sections 9–10 cover limitations and conclusions.")
+        "Section 8 discusses them, and Sections 9 and 10 cover limitations and conclusions.")
 
 
 def problem():
@@ -458,7 +458,7 @@ def problem():
          "implementation and evidence.", keep=True)
     table("objectives", ["#", "Objective (approved proposal)", "Implementation", "Evidence"], [
         ["O1", "Implement and test FIFO, LRU and Clock using the same memory model", "`engine.py`, `policies.py`",
-         "Hand-calculated tests; FIFO/LRU and Clock oracle tests; Sections 7.1–7.3"],
+         "Hand-calculated tests; FIFO/LRU and Clock oracle tests; Sections 7.1 to 7.3"],
         ["O2", "Support multi-process CSV traces, seeded workload generation and explicit process cleanup",
          "`traceio.py`, `workloads.py`, completion logic in `engine.py`", "Input/CLI tests; completion tests; `traces/*.json` metadata"],
         ["O3", "Measure per-process and system faults, hits, write-backs, occupancy and working-set demand",
@@ -502,7 +502,7 @@ def background():
         "pages. Denning defined the working set W(t, Δ) as the set of distinct pages referenced in the last Δ "
         "references of a process [6], [12]. If the sum of the working-set sizes of all active processes "
         "exceeds physical memory, processes continually steal each other's pages and the fault rate rises "
-        "sharply — thrashing [7]. Classic remedies are working-set based load control and page-fault-frequency "
+        "sharply. This is thrashing [7]. Classic remedies are working-set based load control and page-fault-frequency "
         "control; this project implements the detection side as an explicit heuristic.")
     heading("3.4 Global versus local replacement", 2)
     para(
@@ -570,7 +570,7 @@ def methodology():
         "not change the order. **LRU** uses the same ordered structure but moves an entry to the most-recent "
         "end on every hit. **Clock** keeps a hand, initially 0. Every reference sets the frame's bit to 1. "
         "When memory is full the hand clears each 1-bit and advances until it reaches a 0-bit frame, which is "
-        "the victim. After any insertion — including into a free frame — the hand moves to the frame after the "
+        "the victim. After any insertion, including into a free frame, the hand moves to the frame after the "
         "inserted one; hits never move it and process completion never resets it. Each replacement scans at "
         "most F frames before finding a 0 bit.")
     para(
@@ -604,15 +604,15 @@ def methodology():
     ], "Design decisions and alternatives.", [4.4, 4.4, 7.6], 8.5)
     heading("4.6 Operating-systems concepts demonstrated", 2)
     bullets([
-        "**Virtual memory and demand paging** — pages are loaded only on first reference; every fault is one page-in.",
-        "**Page tables and frame tables** — a mapping from (PID, virtual page) to frame and its inverse, kept consistent by invariant checks.",
-        "**Page replacement** — FIFO, LRU and Clock with identical surrounding machinery.",
-        "**Hardware bits** — the reference bit (Clock) and the dirty bit (write-back cost).",
-        "**Dirty-page write-back** — counted once per dirty eviction, charged to the page owner; completion flushes counted separately.",
-        "**Process lifetime and memory release** — on completion a process's frames are freed and its metadata removed.",
-        "**Locality, working sets and thrashing** — per-process working sets, total demand vs. memory size, and a fault-rate-based warning.",
-        "**Global replacement and memory competition** — one process's faults can evict another process's pages.",
-        "**Belady's anomaly and stack algorithms** — reproduced and detected automatically.",
+        "**Virtual memory and demand paging**: pages are loaded only on first reference; every fault is one page-in.",
+        "**Page tables and frame tables**: a mapping from (PID, virtual page) to frame and its inverse, kept consistent by invariant checks.",
+        "**Page replacement**: FIFO, LRU and Clock with identical surrounding machinery.",
+        "**Hardware bits**: the reference bit (Clock) and the dirty bit (write-back cost).",
+        "**Dirty-page write-back**: counted once per dirty eviction, charged to the page owner; completion flushes counted separately.",
+        "**Process lifetime and memory release**: on completion a process's frames are freed and its metadata removed.",
+        "**Locality, working sets and thrashing**: per-process working sets, total demand vs. memory size, and a fault-rate-based warning.",
+        "**Global replacement and memory competition**: one process's faults can evict another process's pages.",
+        "**Belady's anomaly and stack algorithms**: reproduced and detected automatically.",
     ])
     heading("4.7 Assumptions and constraints", 2)
     bullets([
@@ -631,7 +631,7 @@ def implementation():
     heading("5. Implementation Details", 1)
     para(
         f"The project is implemented in Python (version {ENV['python']} for the final verification) as the "
-        f"`vmsim` package — {SRC_LINES} lines of source in 11 modules — plus {TEST_LINES} lines of tests. It runs as "
+        f"`vmsim` package ({SRC_LINES} lines of source in 11 modules) plus {TEST_LINES} lines of tests. It runs as "
         "`python -m vmsim <command>`. The only third-party dependency is matplotlib, used for charts.")
     heading("5.1 Core data structures", 2)
     code('''
@@ -648,25 +648,28 @@ frames = [None] * F           # frame table, index = physical frame number
 page_table = {}               # (pid, page) -> frame index
 ''')
     heading("5.2 Fault handling in the engine", 2)
-    para("The fault path below (abridged from `engine.simulate`) shows that policies only choose victims, while "
-         "the engine updates mappings and charges write-backs to the evicted page's owner:", keep=True)
+    para("The hit and fault handlers below (abridged from `engine.simulate`) show that policies only choose "
+         "victims, while the engine updates mappings and charges write-backs to the evicted page's owner:", keep=True)
     code('''
-fault = ref.key not in page_table
-if not fault:
+def handle_hit(ref, c):
+    c.hits += 1
     index = page_table[ref.key]
     frames[index].referenced = True
-    frames[index].dirty |= ref.op == "W"
+    if ref.op == "W":
+        frames[index].dirty = True
     policy.hit(index, frames)
-else:
+
+def handle_fault(ref, c):
     c.faults += 1; c.page_ins += 1
-    index = next((i for i, f in enumerate(frames) if f is None), None)   # lowest free frame
-    if index is None:
+    if None in frames:
+        index = frames.index(None)                          # lowest free frame
+    else:
         index = policy.victim(frames)
         old = frames[index]
         if old.dirty:
-            counts[old.pid].eviction_writebacks += 1                      # charged to the owner
+            counts[old.pid].eviction_writebacks += 1        # charged to the page owner
         del page_table[old.key]; policy.remove(index)
-    frames[index] = Frame(ref.pid, ref.page, ref.op == "W")
+    frames[index] = Frame(ref.pid, ref.page, dirty=ref.op == "W")
     page_table[ref.key] = index; policy.insert(index, frames)
 ''')
     heading("5.3 Replacement policies", 2)
@@ -718,7 +721,7 @@ def evaluate(self, step, stage):
     heading("5.6 Work completed in the final phase", 2)
     para("The Phase 2 report listed five next steps. Table {T:phase2} shows their status.", keep=True)
     table("phase2", ["Planned item (Phase 2 report)", "Status in final submission"], [
-        ["1. Non-cyclic workload where FIFO, LRU and Clock differ", "Done: seeded skewed hot/cold generator (`skewed`, `custom-skewed`); added to all comparisons and a 1–16 frame sweep"],
+        ["1. Non-cyclic workload where FIFO, LRU and Clock differ", "Done: seeded skewed hot/cold generator (`skewed`, `custom-skewed`); added to all comparisons and a 1 to 16 frame sweep"],
         ["2. Configurable window size and fault threshold (optional)", "Done: `--window` and `--threshold` on `run` and `compare`; defaults unchanged (20, 0.50); recorded in outputs"],
         ["3. Basic Streamlit page (optional)", "Not implemented. The proposal lists it as optional; the effort went into testing and evaluation. The CLI exposes every feature"],
         ["4. Re-run all tests and experiments; finalise documents", f"Done: {N_TESTS} tests pass on Windows 11 / Python {ENV['python']} (44 also passed on Linux / Python 3.12.14 in Phase 2); all results regenerated"],
@@ -742,7 +745,7 @@ def evaluate(self, step, stage):
         ["Explicit edge and failure tests with expected results", "All proposal cases automated with expected (H, M, E, C) values (Table {T:cases}) plus error tests"],
         ["Concrete comparisons: identical traces, frame counts, write patterns; per-process and system results; dirty-write rules",
          "One saved trace per workload, F = 2, 3, 4, 8, seed 11, write probability 0.30; per-process and total counts; eviction write-backs vs. completion flushes"],
-        ["List deliverables", "Source, README, design document, test report, saved traces and results, and this report are in the ZIP archive (Appendix D) and the Git repository https://github.com/sbw200/ICS433_Virtual_Memory"],
+        ["List deliverables", "Source, README, design document, test report, saved traces and results, and this report are in the ZIP archive (Appendix D)"],
     ], "Proposal-review feedback and its implementation.", [6.0, 10.4], 8.5)
 
 
@@ -771,7 +774,7 @@ def experimental_setup():
     table("workloads", ["Workload", "Processes and references", "Access pattern", "Purpose"], [
         ["locality", "2 PIDs × 120", "Each PID cycles over 2 pages; writes with p = 0.30", "Good locality: fits once F ≥ 4"],
         ["pressure", "3 PIDs × 120", "Each PID cycles over 6 pages (18 total); p = 0.30", "Sustained over-commitment, thrashing warnings"],
-        ["phase", "1 PID × 320", "Pages 0–1 for 80 refs, 0–7 for 160, 0–1 for 80; reads", "Warning onset and recovery (proposal requirement)"],
+        ["phase", "1 PID × 320", "Pages 0-1 for 80 refs, 0-7 for 160, 0-1 for 80; reads", "Warning onset and recovery (proposal requirement)"],
         ["skewed", "3 PIDs × 150", "p = 0.80 from 3 hot pages, else 1 of 9 cold pages (36 total); p_w = 0.30", "Irregular reuse that separates the policies (new)"],
         ["anomaly", "1 PID × 12", "1,2,3,4,1,2,5,1,2,3,4,5; reads", "Belady's anomaly"],
     ], "Saved workloads (seed 11, ascending-PID round-robin interleaving).", [2.0, 3.0, 6.6, 4.8], 8.5)
@@ -792,12 +795,12 @@ def experimental_setup():
     ], "Automated test scenarios by category.", [2.2, 1.4, 10.6, 2.2], 8.5, "lrlc")
     para("The three categories cover:", keep=True)
     bullets([
-        "**Normal scenarios** — hand-calculated policy traces, multi-process traces, full workloads, CLI runs "
+        "**Normal scenarios**: hand-calculated policy traces, multi-process traces, full workloads, CLI runs "
         "that write all output files, and comparisons between policies.",
-        "**Boundary scenarios** — one frame, empty (header-only) trace, 19 vs. 20 window references, D = F vs. "
+        "**Boundary scenarios**: one frame, empty (header-only) trace, 19 vs. 20 window references, D = F vs. "
         "D > F, fault rate 9/20 vs. 10/20, completion of the last process, frame reuse after completion, "
         "probabilities 0 and 1, custom windows and thresholds at their limits.",
-        "**Error scenarios** — zero-byte file, wrong/missing header, blank row, wrong field count, PID 0, "
+        "**Error scenarios**: zero-byte file, wrong/missing header, blank row, wrong field count, PID 0, "
         "negative or fractional values, lowercase or unknown operation, malformed quoting, invalid frame "
         "counts, windows and thresholds, missing options; no partial output may be written.",
     ])
@@ -809,13 +812,13 @@ def experimental_setup():
         "in Table {T:cases} (Section 7.1); the full test list is in Appendix C.")
     heading("6.5 Evaluation metrics", 2)
     bullets([
-        "**Faults, hits, fault rate** — system fault rate = total faults / total references (not an average of per-process rates).",
-        "**Eviction write-backs** — dirty evictions (disk writes caused by replacement); **completion flushes** counted separately.",
-        "**Utilisation** — occupied frames / F, sampled after each reference and before cleanup; mean and peak.",
+        "**Faults, hits, fault rate**: system fault rate = total faults / total references (not an average of per-process rates).",
+        "**Eviction write-backs**: dirty evictions (disk writes caused by replacement); **completion flushes** counted separately.",
+        "**Utilisation**: occupied frames / F, sampled after each reference and before cleanup; mean and peak.",
         "**Working-set size, total demand D, window fault rate** per process and reference.",
-        "**Warning metrics** — onset and clearance step, delay in references after a phase change, number of warning steps.",
-        "**Correctness** — agreement with hand calculations and reference models; invariant checks on every step.",
-        "**Throughput** — references simulated per second (informational).",
+        "**Warning metrics**: onset and clearance step, delay in references after a phase change, number of warning steps.",
+        "**Correctness**: agreement with hand calculations and reference models; invariant checks on every step.",
+        "**Throughput**: references simulated per second (informational).",
     ])
     heading("6.6 Reproducibility", 2)
     para("From the project root, after installing `requirements.txt`, the following commands regenerate every "
@@ -850,8 +853,8 @@ def results():
     ], "Proposal test cases: expected versus actual results.", [3.4, 4.0, 4.6, 2.4, 1.6], 8.5, "llllc")
     para("Fig. {F:belady} reproduces Belady's anomaly: with FIFO, increasing memory from three to four frames increases "
          "faults from 9 to 10, and the comparison runner records exactly this pair in `fifo_anomalies.json`. "
-         "LRU, a stack algorithm, decreases from 10 to 8. Clock also rises from 9 to 10 on this trace — it is "
-         "not a stack algorithm either — although the automatic check, as specified in the proposal, only "
+         "LRU, a stack algorithm, decreases from 10 to 8. Clock also rises from 9 to 10 on this trace, since it is "
+         "not a stack algorithm either, although the automatic check, as specified in the proposal, only "
          "inspects FIFO.")
     figure("belady", "results/anomaly/fault_comparison.png", "Page faults versus frame count on the 12-reference Belady trace "
            "(`traces/anomaly.csv`) for FIFO, LRU and Clock.", 12.5)
@@ -869,8 +872,8 @@ def results():
           "llrrrrrrrr")
     para(
         "Table {T:f4} and Fig. {F:cyclic} show that on the three cyclic workloads FIFO, LRU and Clock produce *identical* "
-        "counts at every tested frame count. A cyclic pattern either fits in memory — after the compulsory "
-        "faults every reference hits — or it does not, in which case each policy evicts exactly the page that "
+        "counts at every tested frame count. A cyclic pattern either fits in memory (after the compulsory "
+        "faults every reference hits) or it does not, in which case each policy evicts exactly the page that "
         "will be needed soonest and every reference faults. The locality workload shows this cliff: its two "
         "processes interleave four distinct pages, so with 2 or 3 frames all 240 references fault (76 dirty "
         "evictions), while with 4 frames only the 4 compulsory faults remain and the 4 pages left dirty are "
@@ -891,7 +894,7 @@ def results():
                      sweep(f, "fifo", "eviction_writebacks"), sweep(f, "lru", "eviction_writebacks"),
                      sweep(f, "clock", "eviction_writebacks")])
     para("The skewed workload was added in the final phase because the cyclic workloads cannot distinguish "
-         "the policies. Fig. {F:sweep} shows the full 1–16 frame sweep and Table {T:skewed} selected points.", keep=True)
+         "the policies. Fig. {F:sweep} shows the full 1 to 16 frame sweep and Table {T:skewed} selected points.", keep=True)
     figure("sweep", "fig_skewed_sweep.png", "Skewed workload (450 references, 3 processes): (a) page faults and (b) "
            "dirty eviction write-backs versus frame count for each policy.", 16.4)
     table("skewed", ["F", "FIFO faults", "LRU faults", "Clock faults", "LRU saving vs FIFO", "Clock saving vs FIFO",
@@ -901,16 +904,16 @@ def results():
     f16 = {p: sweep(16, p) for p in ("fifo", "lru", "clock")}
     w16 = {p: sweep(16, p, "eviction_writebacks") for p in ("fifo", "lru", "clock")}
     para(
-        "With 1–2 frames every reference faults for all policies: three processes take turns, so each "
+        "With 1 or 2 frames every reference faults for all policies: three processes take turns, so each "
         "reference needs a page from a process whose pages were just evicted. Between 3 and 5 frames the "
         "policies are within about 5% of each other, and at 5 frames LRU is even slightly worse than FIFO "
-        "(329 vs. 325) — a reminder that LRU is not optimal. From 6 frames upward the order is consistently "
+        "(329 vs. 325), a reminder that LRU is not optimal. From 6 frames upward the order is consistently "
         f"LRU < Clock < FIFO. With 16 frames LRU needs {f16['lru']} faults versus FIFO's {f16['fifo']} "
         f"({100 * (f16['fifo'] - f16['lru']) / f16['fifo']:.0f}% fewer), and Clock {f16['clock']}, recovering "
         f"{100 * (f16['fifo'] - f16['clock']) / (f16['fifo'] - f16['lru']):.0f}% of LRU's advantage with only "
         "one bit per frame. The gap is even larger for disk writes: LRU performs "
-        f"{w16['lru']} dirty evictions versus FIFO's {w16['fifo']}, because hot pages — which are written most "
-        "often — stay resident instead of being cycled out by age. FIFO's fault count decreases monotonically "
+        f"{w16['lru']} dirty evictions versus FIFO's {w16['fifo']}, because hot pages, which are written most "
+        "often, stay resident instead of being cycled out by age. FIFO's fault count decreases monotonically "
         "over the whole sweep; no anomaly was detected on this trace.")
     body = []
     for pol in ("fifo", "lru", "clock"):
@@ -946,7 +949,7 @@ def results():
         "warning occurs. The 8-page phase starts at reference 81; the first two references (pages 0 and 1) "
         "still hit, and from reference 83 every reference faults because an 8-page cycle cannot fit in 4 "
         "frames. At reference 92 the 20-reference window contains 10 faults (rate 0.50) and D > F, so the "
-        "warning turns on — 12 references into the phase. In recovery the window loses faults one by one; at "
+        "warning turns on, 12 references into the phase. In recovery the window loses faults one by one; at "
         "reference 253 it holds only 9 faults and the warning clears, 13 references after the phase ends. At "
         "reference 260 the working set is 2 pages and the warning is off, as the proposal requires. All three "
         "policies behave identically here because the workload is cyclic.")
@@ -979,7 +982,7 @@ def results():
     para(f"Throughput ranged from {min(rates):,} to {max(rates):,} references per second on the test laptop "
          "(timings vary from run to run) and falls as F grows, because every reference "
          "snapshots all F frames, scans for a free frame and checks invariants in O(F). This cost is "
-         "deliberate — it buys full traceability — and is ample for lab-sized traces; it is not intended as "
+         "deliberate (it buys full traceability) and is ample for lab-sized traces; it is not intended as "
          "a production-scale trace simulator.")
 
 
@@ -1037,9 +1040,9 @@ def conclusion():
         "processes through a shared frame pool under FIFO, LRU and Clock replacement, with dirty-page "
         "write-back accounting, process completion, per-process working sets and a heuristic thrashing "
         "warning. Every objective of the approved proposal and every change requested in its review is "
-        f"implemented, and the Phase 2 features remain unchanged and functional. {N_TESTS} automated tests — "
+        f"implemented, and the Phase 2 features remain unchanged and functional. {N_TESTS} automated tests, "
         "covering normal, boundary and error scenarios, and comparing the engine against independent reference "
-        "models — all pass.")
+        "models, all pass.")
     para(
         "The experiments confirm textbook theory in a controlled setting: Belady's anomaly appears for FIFO "
         "(and Clock) but not for the stack algorithm LRU; cyclic workloads make the policies indistinguishable "
@@ -1134,7 +1137,6 @@ ICS433_Virtual_Memory/
                           PROGRESS_REPORT (Phase 2), test_output.txt,
                           report/ (figure and report build scripts, figures)
 ''', 8)
-    para("The same files are kept under version control at https://github.com/sbw200/ICS433_Virtual_Memory.")
     heading("Appendix E. Team Contributions", 1)
     para("Table {T:team} shows how the implementation and its tests were divided. Each member owned one "
          "quarter of the simulator, and every member can explain the complete program.", keep=True)

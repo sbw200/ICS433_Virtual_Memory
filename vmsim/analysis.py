@@ -1,4 +1,4 @@
-"""Per-process reference windows and explicitly heuristic pressure warnings."""
+"""Per-process working sets over a sliding window, and a simple pressure (thrashing) warning."""
 from collections import deque
 
 # Defaults from the approved proposal. Both can be overridden per run.
@@ -9,7 +9,8 @@ FAULT_THRESHOLD = 0.50
 def check_settings(window, threshold):
     if type(window) is not int or window <= 0:
         raise ValueError("window must be a positive integer")
-    if isinstance(threshold, bool) or not isinstance(threshold, (int, float)) or not 0 < threshold <= 1:
+    is_number = isinstance(threshold, (int, float)) and not isinstance(threshold, bool)
+    if not is_number or not 0 < threshold <= 1:
         raise ValueError("fault threshold must be greater than 0 and at most 1")
 
 
@@ -35,10 +36,13 @@ class WorkingSets:
         self.faults[ref.pid].append(int(fault))
 
     def evaluate(self, step, stage):
+        """Turn each PID's warning on or off. Returns total demand D."""
+        # D = sum of the working-set sizes of all running processes.
         demand = sum(len(set(self.pages[p])) for p in self.active)
         for pid in sorted(self.warnings):
             faults = self.faults[pid]
-            on = (pid in self.active and len(faults) == self.window
+            window_full = len(faults) == self.window
+            on = (pid in self.active and window_full
                   and demand > self.frame_count
                   and sum(faults) / len(faults) >= self.threshold)
             if on != self.warnings[pid]:

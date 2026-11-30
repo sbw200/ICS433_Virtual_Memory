@@ -12,14 +12,23 @@ def write_json(path, data):
     Path(path).write_text(json.dumps(data, indent=2, allow_nan=False) + "\n", encoding="utf-8")
 
 
+def csv_cell(value):
+    """Lists and dicts are stored as JSON text; missing values as N/A."""
+    if isinstance(value, (dict, list)):
+        return json.dumps(value, sort_keys=True)
+    if value is None:
+        return "N/A"
+    return value
+
+
 def write_csv(path, rows, fields=None):
-    fields = fields or (list(rows[0]) if rows else [])
+    if fields is None:
+        fields = list(rows[0]) if rows else []
     with Path(path).open("w", newline="", encoding="utf-8") as stream:
         writer = csv.DictWriter(stream, fieldnames=fields)
         writer.writeheader()
         for row in rows:
-            writer.writerow({k: json.dumps(v, sort_keys=True) if isinstance(v, (dict, list))
-                             else "N/A" if v is None else v for k, v in row.items()})
+            writer.writerow({key: csv_cell(value) for key, value in row.items()})
 
 
 def metadata(trace_path, window=WINDOW, threshold=FAULT_THRESHOLD):
@@ -45,11 +54,17 @@ PROCESS_FIELDS = ["pid", "references", "hits", "faults", "page_ins", "eviction_w
                   "completion_flushes", "hit_rate", "fault_rate"]
 
 
+def frame_text(index, frame):
+    """Example: 2:P1/5*(r=1) means frame 2 holds PID 1 page 5, dirty, reference bit 1."""
+    if frame is None:
+        return f"{index}:empty"
+    dirty = "*" if frame["dirty"] else ""
+    return f"{index}:P{frame['pid']}/{frame['page']}{dirty}(r={int(frame['referenced'])})"
+
+
 def trace_lines(result):
     for e in result.events:
-        frames = " | ".join(f"{i}:P{f['pid']}/{f['page']}"
-                            f"{'*' if f['dirty'] else ''}(r={int(f['referenced'])})"
-                            if f else f"{i}:empty" for i, f in enumerate(e["frames"]))
+        frames = " | ".join(frame_text(i, f) for i, f in enumerate(e["frames"]))
         victim = e["victim"]
         evicted = f" evict=P{victim['pid']}/{victim['page']}" if victim else ""
         yield (f"{e['step']:4} P{e['pid']} page={e['page']} {e['op']} {e['result']:5} "

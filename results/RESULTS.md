@@ -49,7 +49,7 @@ Three processes, 150 references each. Each reference uses the process's 3-page h
 
 ## Phase-change detection, F = 4
 
-Low-pressure phase: references 1–80. High-pressure phase: 81–240. Recovery: 241–320. Delay counts include the transition reference (step minus phase start plus one).
+Low-pressure phase: references 1 to 80. High-pressure phase: 81 to 240. Recovery: 241 to 320. Delay counts include the transition reference (step minus phase start plus one).
 
 | Policy | Warning on at step | References into pressure phase | Warning off at step | References into recovery phase |
 |---|---:|---:|---:|---:|
@@ -71,18 +71,18 @@ Best of five runs on `traces/skewed.csv` (450 references), including event snaps
 
 | Policy | Frames | Seconds | References per second |
 |---|---:|---:|---:|
-| FIFO | 4 | 0.1702 | 2644 |
-| FIFO | 16 | 0.2874 | 1566 |
-| LRU | 4 | 0.1846 | 2438 |
-| LRU | 16 | 0.3802 | 1184 |
-| CLOCK | 4 | 0.1953 | 2305 |
-| CLOCK | 16 | 0.2605 | 1727 |
+| FIFO | 4 | 0.0261 | 17218 |
+| FIFO | 16 | 0.0674 | 6680 |
+| LRU | 4 | 0.0264 | 17018 |
+| LRU | 16 | 0.0735 | 6126 |
+| CLOCK | 4 | 0.049 | 9180 |
+| CLOCK | 16 | 0.0541 | 8323 |
 
 ## Interpretation
 
 - The locality workload has two active processes using two pages each. Four frames cover the combined working sets, so faults largely disappear after initial loading.
 - The pressure workload has three processes cycling through six pages each. Its demand exceeds the tested memory sizes; this cyclic workload produces sustained high fault rates for every policy.
-- The skewed workload is the only bundled multi-process workload with irregular reuse. With 1–2 frames, round-robin interleaving of three processes makes every reference fault for all policies. From 3 to 5 frames the policies are within about 5% of each other (LRU is even slightly worse than FIFO at 5 frames). From 6 frames upward LRU always has the fewest faults and eviction writes, Clock approximates it, and FIFO has the most, because FIFO ignores reuse of the hot pages.
+- The skewed workload is the only bundled multi-process workload with irregular reuse. With 1 or 2 frames, round-robin interleaving of three processes makes every reference fault for all policies. From 3 to 5 frames the policies are within about 5% of each other (LRU is even slightly worse than FIFO at 5 frames). From 6 frames upward LRU always has the fewest faults and eviction writes, Clock approximates it, and FIFO has the most, because FIFO ignores reuse of the hot pages.
 - The phase-change trace demonstrates warning activation and recovery. A rolling window delays detection; a shorter window reacts faster, a longer window reacts more slowly.
 - The classic FIFO anomaly is reproduced: 9 faults with three frames, 10 with four. See `anomaly/fifo_anomalies.json`.
 - Dirty eviction writes are attributed to the page owner; completion flushes are recorded separately. Neither count represents measured disk latency.
@@ -91,4 +91,4 @@ Best of five runs on `traces/skewed.csv` (450 references), including event snaps
 
 Each workload folder contains `comparison.csv`, `fault_comparison.png`, `fifo_anomalies.json`, and a folder per policy/frame count. Each run folder includes a summary, per-process counts, all reference events, warning transitions, and readable frame snapshots.
 
-`skewed_sweep/` holds the 1–16 frame sweep. `phase/*_F4/pressure.png`, `skewed/*_F8/pressure.png` and `sensitivity/*/pressure.png` show working-set size, window fault rate, and warning state. `demo_output.txt` records the commands and console output; `environment.json` records the tested runtime; `benchmark.csv` records throughput.
+`skewed_sweep/` holds the 1 to 16 frame sweep. `phase/*_F4/pressure.png`, `skewed/*_F8/pressure.png` and `sensitivity/*/pressure.png` show working-set size, window fault rate, and warning state. `demo_output.txt` records the commands and console output; `environment.json` records the tested runtime; `benchmark.csv` records throughput.

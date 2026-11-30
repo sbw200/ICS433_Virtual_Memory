@@ -53,7 +53,7 @@ def architecture():
     box(ax, 2.1, 4.35, 2.9, 0.8, "traceio.py\nstrict validation\n(all rows before simulation)", size=8)
     box(ax, 6.7, 4.35, 4.4, 0.8, "cli.py  (argparse)\nargument checks, exit status 2 on error,\ndispatch to engine or experiment runner", size=8)
     box(ax, 4.0, 2.6, 3.6, 1.5, "", "#eef7ee", "#2e8b57")
-    ax.text(4.0, 3.15, "engine.py  —  simulate()", ha="center", fontsize=9.5, fontweight="bold")
+    ax.text(4.0, 3.15, "engine.py: simulate()", ha="center", fontsize=9.5, fontweight="bold")
     ax.text(4.0, 2.5, "frame table (list of Frame | None)\npage table  {(pid, page) -> frame}\nper-process Counters, dirty/ref bits\nprocess completion + invariant checks",
             ha="center", va="center", fontsize=8)
     box(ax, 8.4, 3.1, 2.6, 0.75, "policies.py\nFIFO / LRU (OrderedDict)\nClock (hand + ref bits)", "#eef7ee", "#2e8b57", size=8)
@@ -96,7 +96,7 @@ def workflow():
     box(ax, 8.2, 6.9, 3.0, 0.95, "policy.victim(): FIFO oldest,\nLRU least recent, Clock scan;\ndirty victim -> 1 write-back\n(charged to owner); unmap", step, size=8)
     box(ax, 6.2, 5.75, 3.6, 0.6, "load page into frame (dirty if W),\nmap in page table, policy.insert()", step, size=8.5)
     box(ax, c, 4.75, 5.0, 0.65, "Record page + fault flag in this PID's window;\nre-evaluate D and every active PID's warning", step, size=8.5)
-    box(ax, c, 3.85, 5.0, 0.6, "Snapshot event (frames, policy state, D, warnings)\n— sampled BEFORE cleanup; assert invariants", step, size=8.5)
+    box(ax, c, 3.85, 5.0, 0.6, "Snapshot event (frames, policy state, D, warnings)\nsampled BEFORE cleanup; assert invariants", step, size=8.5)
     box(ax, c, 2.95, 3.6, 0.55, "Last reference of this PID?", dec, "#b9770e", size=8.5)
     box(ax, 8.4, 2.95, 2.8, 0.95, "Completion: flush dirty pages\n(completion flushes), free frames,\ndrop policy metadata, remove from D,\nre-evaluate warnings (cleanup)", "#eef7ee", "#2e8b57", size=7.6)
     box(ax, c, 2.05, 3.0, 0.5, "More references?", dec, "#b9770e", size=8.5)

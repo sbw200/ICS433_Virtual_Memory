@@ -1,4 +1,4 @@
-"""Strict trace validation. Complete validation precedes simulation/output."""
+"""Reading and writing trace CSV files. The whole file is checked before anything runs."""
 import csv
 import re
 from pathlib import Path

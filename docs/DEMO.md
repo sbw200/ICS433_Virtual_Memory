@@ -8,7 +8,7 @@ Suggested speakers follow module ownership (README, "Team"), but every member sh
 
 - Physical memory is limited; when a page fault happens and no frame is free, the OS must choose a victim page.
 - Goal: compare FIFO, LRU and Clock on the same multi-process memory model, count faults and dirty write-backs, and detect memory pressure (thrashing) with working sets.
-- Objectives O1–O5: report Section 2, Table 1.
+- Objectives O1 to O5: report Section 2, Table 1.
 
 ## 2. System overview (architecture and modules)
 

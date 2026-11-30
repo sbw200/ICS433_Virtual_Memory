@@ -4,7 +4,7 @@
 
 - Final verification: Python 3.12.9 on Windows 11 (Intel Core i7-1165G7, 16 GB RAM); matplotlib 3.9.2. Phase 2 verification: Python 3.12.14 on Linux, matplotlib 3.10.8.
 - `python -m unittest discover -s tests -v`: **60 tests passed** (44 from Phase 2, 16 added in the final phase). Actual console output is saved in `test_output.txt`.
-- `python run_demo.py`: completed 60 comparison runs (5 workloads x 3 policies x 4 frame counts), a 48-run skewed frame sweep (1–16 frames), six chart runs, three window-sensitivity runs and a throughput benchmark. Commands and console output are saved in `../results/demo_output.txt`.
+- `python run_demo.py`: completed 60 comparison runs (5 workloads x 3 policies x 4 frame counts), a 48-run skewed frame sweep (1 to 16 frames), six chart runs, three window-sensitivity runs and a throughput benchmark. Commands and console output are saved in `../results/demo_output.txt`.
 - The proposal named pytest as the test tool; the suite is written with unittest and was also run with pytest 7.4.4 (`python -m pytest -q`: 60 passed).
 - Running the commands under "Reproduce" below regenerates the same test output and results.
 

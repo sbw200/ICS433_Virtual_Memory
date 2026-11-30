@@ -27,7 +27,7 @@ def warning_steps(path, recovery_start=241):
 
 
 def benchmark():
-    """Wall-clock throughput of the simulator itself (host-dependent, informational)."""
+    """Time the simulator itself. Depends on the computer, so it is for information only."""
     sys.path.insert(0, str(ROOT))
     from vmsim.engine import simulate
     from vmsim.traceio import read_trace
@@ -35,14 +35,14 @@ def benchmark():
     rows = []
     for policy in ["fifo", "lru", "clock"]:
         for frames in [4, 16]:
-            best = min(_timed(simulate, refs, frames, policy) for _ in range(5))
+            best = min(timed(simulate, refs, frames, policy) for _ in range(5))
             rows.append({"policy": policy, "frames": frames, "references": len(refs),
                          "best_seconds": round(best, 4),
                          "references_per_second": round(len(refs) / best)})
     return rows
 
 
-def _timed(simulate, refs, frames, policy):
+def timed(simulate, refs, frames, policy):
     start = time.perf_counter()
     simulate(refs, frames, policy)
     return time.perf_counter() - start
@@ -106,7 +106,7 @@ def main():
         lines.append(f"| {frames} | {by['fifo']['faults']} | {by['lru']['faults']} | {by['clock']['faults']} | "
                      f"{by['fifo']['eviction_writebacks']} | {by['lru']['eviction_writebacks']} | {by['clock']['eviction_writebacks']} |")
     lines += ["", "## Phase-change detection, F = 4", "",
-              "Low-pressure phase: references 1–80. High-pressure phase: 81–240. Recovery: 241–320. Delay counts include the transition reference (step minus phase start plus one).", "",
+              "Low-pressure phase: references 1 to 80. High-pressure phase: 81 to 240. Recovery: 241 to 320. Delay counts include the transition reference (step minus phase start plus one).", "",
               "| Policy | Warning on at step | References into pressure phase | Warning off at step | References into recovery phase |",
               "|---|---:|---:|---:|---:|"]
     for policy in ["fifo", "lru", "clock"]:
@@ -128,13 +128,13 @@ def main():
     lines += ["", "## Interpretation", "",
               "- The locality workload has two active processes using two pages each. Four frames cover the combined working sets, so faults largely disappear after initial loading.",
               "- The pressure workload has three processes cycling through six pages each. Its demand exceeds the tested memory sizes; this cyclic workload produces sustained high fault rates for every policy.",
-              "- The skewed workload is the only bundled multi-process workload with irregular reuse. With 1–2 frames, round-robin interleaving of three processes makes every reference fault for all policies. From 3 to 5 frames the policies are within about 5% of each other (LRU is even slightly worse than FIFO at 5 frames). From 6 frames upward LRU always has the fewest faults and eviction writes, Clock approximates it, and FIFO has the most, because FIFO ignores reuse of the hot pages.",
+              "- The skewed workload is the only bundled multi-process workload with irregular reuse. With 1 or 2 frames, round-robin interleaving of three processes makes every reference fault for all policies. From 3 to 5 frames the policies are within about 5% of each other (LRU is even slightly worse than FIFO at 5 frames). From 6 frames upward LRU always has the fewest faults and eviction writes, Clock approximates it, and FIFO has the most, because FIFO ignores reuse of the hot pages.",
               "- The phase-change trace demonstrates warning activation and recovery. A rolling window delays detection; a shorter window reacts faster, a longer window reacts more slowly.",
               "- The classic FIFO anomaly is reproduced: 9 faults with three frames, 10 with four. See `anomaly/fifo_anomalies.json`.",
               "- Dirty eviction writes are attributed to the page owner; completion flushes are recorded separately. Neither count represents measured disk latency.", "",
               "## Evidence files", "",
               "Each workload folder contains `comparison.csv`, `fault_comparison.png`, `fifo_anomalies.json`, and a folder per policy/frame count. Each run folder includes a summary, per-process counts, all reference events, warning transitions, and readable frame snapshots.", "",
-              "`skewed_sweep/` holds the 1–16 frame sweep. `phase/*_F4/pressure.png`, `skewed/*_F8/pressure.png` and `sensitivity/*/pressure.png` show working-set size, window fault rate, and warning state. `demo_output.txt` records the commands and console output; `environment.json` records the tested runtime; `benchmark.csv` records throughput."]
+              "`skewed_sweep/` holds the 1 to 16 frame sweep. `phase/*_F4/pressure.png`, `skewed/*_F8/pressure.png` and `sensitivity/*/pressure.png` show working-set size, window fault rate, and warning state. `demo_output.txt` records the commands and console output; `environment.json` records the tested runtime; `benchmark.csv` records throughput."]
     (ROOT / "results/RESULTS.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("Complete. Open results/RESULTS.md and results/*/fault_comparison.png.")
 

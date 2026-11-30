@@ -25,7 +25,7 @@ def find_fifo_increases(rows):
 def compare(refs, frame_counts, destination, settings, window=WINDOW, threshold=FAULT_THRESHOLD):
     if not frame_counts or any(type(f) is not int or f <= 0 for f in frame_counts):
         raise ValueError("comparison frame counts must be positive integers")
-    plt = plotting()  # Fail before creating output if dependencies are missing.
+    plt = plotting()  # fail early if matplotlib is missing
     rows = []
     destination = Path(destination)
     for frames in sorted(set(frame_counts)):
@@ -77,6 +77,6 @@ def plot_pressure(result, path):
         ax.grid(alpha=.2)
     axes[0].legend(loc="upper right")
     axes[1].legend(loc="upper right")
-    fig.suptitle(f"{result.summary['policy'].upper()}, F={result.summary['frames']} — simulated pressure")
+    fig.suptitle(f"{result.summary['policy'].upper()}, F={result.summary['frames']}: simulated pressure")
     fig.savefig(path, dpi=160)
     plt.close(fig)
