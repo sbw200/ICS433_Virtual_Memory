@@ -1,0 +1,2 @@
+policy,frames,references,hits,faults,page_ins,eviction_writebacks,completion_flushes,hit_rate,fault_rate,window,fault_threshold,mean_utilization,peak_utilization,warning_reference_steps,warning_on_transitions,final_occupied_frames
+fifo,6,450,149,301,301,100,3,0.33111111111111113,0.6688888888888889,20,0.5,0.9903703703703703,1.0,393,6,0

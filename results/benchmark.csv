@@ -1,0 +1,7 @@
+policy,frames,references,best_seconds,references_per_second
+fifo,4,450,0.1702,2644
+fifo,16,450,0.2874,1566
+lru,4,450,0.1846,2438
+lru,16,450,0.3802,1184
+clock,4,450,0.1953,2305
+clock,16,450,0.2605,1727

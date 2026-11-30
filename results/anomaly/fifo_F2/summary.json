@@ -1,0 +1,34 @@
+{
+  "policy": "fifo",
+  "frames": 2,
+  "references": 12,
+  "hits": 0,
+  "faults": 12,
+  "page_ins": 12,
+  "eviction_writebacks": 0,
+  "completion_flushes": 0,
+  "hit_rate": 0.0,
+  "fault_rate": 1.0,
+  "window": 20,
+  "fault_threshold": 0.5,
+  "mean_utilization": 0.9583333333333334,
+  "peak_utilization": 1.0,
+  "warning_reference_steps": 0,
+  "warning_on_transitions": 0,
+  "final_occupied_frames": 0,
+  "settings": {
+    "trace_file": "anomaly.csv",
+    "trace_sha256": "5d394ac2f747546b8895e38b3a6134093aba56b7fd233c32ecc922e04553d29c",
+    "simulator_version": "1.1.0",
+    "python_version": "3.12.9",
+    "working_set_window": 20,
+    "fault_rate_window": 20,
+    "fault_threshold": 0.5,
+    "allocation": "global, lowest free frame",
+    "cleanup": "immediately after last reference; sample before cleanup",
+    "workload_metadata": {
+      "workload": "anomaly",
+      "write_probability": 0
+    }
+  }
+}

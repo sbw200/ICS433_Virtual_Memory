@@ -1,0 +1,48 @@
+{
+  "policy": "lru",
+  "frames": 4,
+  "references": 320,
+  "hits": 158,
+  "faults": 162,
+  "page_ins": 162,
+  "eviction_writebacks": 0,
+  "completion_flushes": 0,
+  "hit_rate": 0.49375,
+  "fault_rate": 0.50625,
+  "window": 10,
+  "fault_threshold": 0.5,
+  "mean_utilization": 0.8703125,
+  "peak_utilization": 1.0,
+  "warning_reference_steps": 161,
+  "warning_on_transitions": 1,
+  "final_occupied_frames": 0,
+  "settings": {
+    "trace_file": "phase.csv",
+    "trace_sha256": "a8c7b9d156d4194cb33989d6e344e8367358747cac49c73547cdd5a74eb924c0",
+    "simulator_version": "1.1.0",
+    "python_version": "3.12.9",
+    "working_set_window": 10,
+    "fault_rate_window": 10,
+    "fault_threshold": 0.5,
+    "allocation": "global, lowest free frame",
+    "cleanup": "immediately after last reference; sample before cleanup",
+    "workload_metadata": {
+      "workload": "phase",
+      "phases": [
+        [
+          2,
+          80
+        ],
+        [
+          8,
+          160
+        ],
+        [
+          2,
+          80
+        ]
+      ],
+      "write_probability": 0
+    }
+  }
+}

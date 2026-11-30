@@ -1,0 +1,14 @@
+Frames are sampled before completion cleanup. * = dirty, r = reference bit.
+   1 P1 page=1 R FAULT frame=0 [0:P1/1(r=1) | 1:empty | 2:empty | 3:empty] D=1 warning=False policy={'order_oldest_first': [0]}
+   2 P1 page=2 R FAULT frame=1 [0:P1/1(r=1) | 1:P1/2(r=1) | 2:empty | 3:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
+   3 P1 page=3 R FAULT frame=2 [0:P1/1(r=1) | 1:P1/2(r=1) | 2:P1/3(r=1) | 3:empty] D=3 warning=False policy={'order_oldest_first': [0, 1, 2]}
+   4 P1 page=4 R FAULT frame=3 [0:P1/1(r=1) | 1:P1/2(r=1) | 2:P1/3(r=1) | 3:P1/4(r=1)] D=4 warning=False policy={'order_oldest_first': [0, 1, 2, 3]}
+   5 P1 page=1 R HIT   frame=0 [0:P1/1(r=1) | 1:P1/2(r=1) | 2:P1/3(r=1) | 3:P1/4(r=1)] D=4 warning=False policy={'order_oldest_first': [1, 2, 3, 0]}
+   6 P1 page=2 R HIT   frame=1 [0:P1/1(r=1) | 1:P1/2(r=1) | 2:P1/3(r=1) | 3:P1/4(r=1)] D=4 warning=False policy={'order_oldest_first': [2, 3, 0, 1]}
+   7 P1 page=5 R FAULT frame=2 evict=P1/3 [0:P1/1(r=1) | 1:P1/2(r=1) | 2:P1/5(r=1) | 3:P1/4(r=1)] D=5 warning=False policy={'order_oldest_first': [3, 0, 1, 2]}
+   8 P1 page=1 R HIT   frame=0 [0:P1/1(r=1) | 1:P1/2(r=1) | 2:P1/5(r=1) | 3:P1/4(r=1)] D=5 warning=False policy={'order_oldest_first': [3, 1, 2, 0]}
+   9 P1 page=2 R HIT   frame=1 [0:P1/1(r=1) | 1:P1/2(r=1) | 2:P1/5(r=1) | 3:P1/4(r=1)] D=5 warning=False policy={'order_oldest_first': [3, 2, 0, 1]}
+  10 P1 page=3 R FAULT frame=3 evict=P1/4 [0:P1/1(r=1) | 1:P1/2(r=1) | 2:P1/5(r=1) | 3:P1/3(r=1)] D=5 warning=False policy={'order_oldest_first': [2, 0, 1, 3]}
+  11 P1 page=4 R FAULT frame=2 evict=P1/5 [0:P1/1(r=1) | 1:P1/2(r=1) | 2:P1/4(r=1) | 3:P1/3(r=1)] D=5 warning=False policy={'order_oldest_first': [0, 1, 3, 2]}
+  12 P1 page=5 R FAULT frame=0 evict=P1/1 [0:P1/5(r=1) | 1:P1/2(r=1) | 2:P1/4(r=1) | 3:P1/3(r=1)] D=5 warning=False policy={'order_oldest_first': [1, 3, 2, 0]}
+     COMPLETE P1: freed=[0, 1, 2, 3] flushes=0 D_after=0

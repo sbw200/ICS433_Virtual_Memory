@@ -1,0 +1,11 @@
+{
+  "interpretation": "Observed fault increases at adjacent tested frame counts only.",
+  "increases": [
+    {
+      "smaller_frames": 3,
+      "larger_frames": 4,
+      "smaller_faults": 9,
+      "larger_faults": 10
+    }
+  ]
+}

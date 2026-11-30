@@ -1,0 +1,2 @@
+pid,references,hits,faults,page_ins,eviction_writebacks,completion_flushes,hit_rate,fault_rate
+1,12,4,8,8,0,0,0.3333333333333333,0.6666666666666666

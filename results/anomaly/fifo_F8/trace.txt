@@ -1,0 +1,14 @@
+Frames are sampled before completion cleanup. * = dirty, r = reference bit.
+   1 P1 page=1 R FAULT frame=0 [0:P1/1(r=1) | 1:empty | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=1 warning=False policy={'order_oldest_first': [0]}
+   2 P1 page=2 R FAULT frame=1 [0:P1/1(r=1) | 1:P1/2(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
+   3 P1 page=3 R FAULT frame=2 [0:P1/1(r=1) | 1:P1/2(r=1) | 2:P1/3(r=1) | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=3 warning=False policy={'order_oldest_first': [0, 1, 2]}
+   4 P1 page=4 R FAULT frame=3 [0:P1/1(r=1) | 1:P1/2(r=1) | 2:P1/3(r=1) | 3:P1/4(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'order_oldest_first': [0, 1, 2, 3]}
+   5 P1 page=1 R HIT   frame=0 [0:P1/1(r=1) | 1:P1/2(r=1) | 2:P1/3(r=1) | 3:P1/4(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'order_oldest_first': [0, 1, 2, 3]}
+   6 P1 page=2 R HIT   frame=1 [0:P1/1(r=1) | 1:P1/2(r=1) | 2:P1/3(r=1) | 3:P1/4(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'order_oldest_first': [0, 1, 2, 3]}
+   7 P1 page=5 R FAULT frame=4 [0:P1/1(r=1) | 1:P1/2(r=1) | 2:P1/3(r=1) | 3:P1/4(r=1) | 4:P1/5(r=1) | 5:empty | 6:empty | 7:empty] D=5 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4]}
+   8 P1 page=1 R HIT   frame=0 [0:P1/1(r=1) | 1:P1/2(r=1) | 2:P1/3(r=1) | 3:P1/4(r=1) | 4:P1/5(r=1) | 5:empty | 6:empty | 7:empty] D=5 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4]}
+   9 P1 page=2 R HIT   frame=1 [0:P1/1(r=1) | 1:P1/2(r=1) | 2:P1/3(r=1) | 3:P1/4(r=1) | 4:P1/5(r=1) | 5:empty | 6:empty | 7:empty] D=5 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4]}
+  10 P1 page=3 R HIT   frame=2 [0:P1/1(r=1) | 1:P1/2(r=1) | 2:P1/3(r=1) | 3:P1/4(r=1) | 4:P1/5(r=1) | 5:empty | 6:empty | 7:empty] D=5 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4]}
+  11 P1 page=4 R HIT   frame=3 [0:P1/1(r=1) | 1:P1/2(r=1) | 2:P1/3(r=1) | 3:P1/4(r=1) | 4:P1/5(r=1) | 5:empty | 6:empty | 7:empty] D=5 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4]}
+  12 P1 page=5 R HIT   frame=4 [0:P1/1(r=1) | 1:P1/2(r=1) | 2:P1/3(r=1) | 3:P1/4(r=1) | 4:P1/5(r=1) | 5:empty | 6:empty | 7:empty] D=5 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4]}
+     COMPLETE P1: freed=[0, 1, 2, 3, 4] flushes=0 D_after=0

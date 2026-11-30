@@ -1,0 +1,52 @@
+{
+  "policy": "lru",
+  "frames": 15,
+  "references": 450,
+  "hits": 352,
+  "faults": 98,
+  "page_ins": 98,
+  "eviction_writebacks": 33,
+  "completion_flushes": 13,
+  "hit_rate": 0.7822222222222223,
+  "fault_rate": 0.21777777777777776,
+  "window": 20,
+  "fault_threshold": 0.5,
+  "mean_utilization": 0.9685925925925926,
+  "peak_utilization": 1.0,
+  "warning_reference_steps": 18,
+  "warning_on_transitions": 2,
+  "final_occupied_frames": 0,
+  "settings": {
+    "trace_file": "skewed.csv",
+    "trace_sha256": "59e0d58503848480c69b5622f9edd1738907c193339a8b6c3c63965fa97fc1c0",
+    "simulator_version": "1.1.0",
+    "python_version": "3.12.9",
+    "working_set_window": 20,
+    "fault_rate_window": 20,
+    "fault_threshold": 0.5,
+    "allocation": "global, lowest free frame",
+    "cleanup": "immediately after last reference; sample before cleanup",
+    "workload_metadata": {
+      "workload": "skewed",
+      "counts": [
+        150,
+        150,
+        150
+      ],
+      "hot_pages": [
+        3,
+        3,
+        3
+      ],
+      "cold_pages": [
+        9,
+        9,
+        9
+      ],
+      "hot_probability": 0.8,
+      "seed": 11,
+      "write_probability": 0.3,
+      "interleaving": "ascending-PID round robin"
+    }
+  }
+}

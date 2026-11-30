@@ -1,0 +1,3 @@
+-r requirements.txt
+# Optional alternative test runner; the same tests also run with unittest.
+pytest>=7.4,<10
