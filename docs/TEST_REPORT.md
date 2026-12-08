@@ -2,11 +2,11 @@
 
 ## Verification performed
 
-- Final verification: Python 3.12.9 on Windows 11 (Intel Core i7-1165G7, 16 GB RAM); matplotlib 3.9.2. Phase 2 verification: Python 3.12.14 on Linux, matplotlib 3.10.8.
-- `python -m unittest discover -s tests -v`: **60 tests passed** (44 from Phase 2, 16 added in the final phase). Actual console output is saved in `test_output.txt`.
-- `python run_demo.py`: completed 60 comparison runs (5 workloads x 3 policies x 4 frame counts), a 48-run skewed frame sweep (1 to 16 frames), six chart runs, three window-sensitivity runs and a throughput benchmark. Commands and console output are saved in `../results/demo_output.txt`.
-- The proposal named pytest as the test tool; the suite is written with unittest and was also run with pytest 7.4.4 (`python -m pytest -q`: 60 passed).
-- Running the commands under "Reproduce" below regenerates the same test output and results.
+- The simulator and tests are written in C (C11) and built with gcc 16.1.0 (MSYS2 UCRT64) on Windows 11 with `-Wall -Wextra -pedantic` and no warnings. It was also built and tested on Linux (Ubuntu 24.04 under WSL, gcc 13.3.0): no warnings, 60 tests passed, identical traces.
+- `vmsim` (built with `make test` or `build.ps1 -Test`): **60 tests passed** (31 normal, 15 boundary, 14 error). The actual console output is saved in `output.txt`.
+- The C program was also checked against the earlier Python prototype: for the same seed it generates byte-identical traces, and on all 129 saved runs every summary, per-process count, eviction victim, warning transition and per-step working-set value is identical.
+- Mutation check: deliberately breaking LRU (no stamp update on a hit) or the warning rule (`>=` instead of `>` for demand) makes 3 and 2 tests fail respectively; breaking Clock's bit clearing makes the run never finish, so the tests cannot pass.
+- `run_demo` completed 60 comparison runs (5 workloads x 3 policies x 4 frame counts), a 48-run skewed frame sweep (1 to 16 frames), six chart runs, three window-sensitivity runs and a throughput benchmark. Commands and console output are saved in `../results/demo_output.txt`.
 
 ## Hand-calculated cases
 
@@ -34,30 +34,30 @@ H = hits; M = faults; E = dirty eviction writes; C = completion flushes. All cou
 - Warning logs record transitions only. Working-set histories forget references outside the last 20 entries.
 - Phase-change tests run all three policies, confirm sustained warning under pressure, and require working-set size 2 with warning off at reference 260.
 - An independent list-based FIFO/LRU oracle is compared against 96 seeded combinations: 12 seeds x 4 frame counts x 2 policies, including process completion.
-- Randomized read/write accounting checks all three policies at three frame counts. Engine assertions verify mapping consistency, unique residency, capacity and counter identities before/after cleanup.
+- Randomized read/write accounting checks all three policies at three frame counts. Engine `assert` checks verify unique residency and counter identities before and after cleanup.
 - Dirty write-back attribution, repeated writes, final flushes, utilization sampling, weighted system rates and independent-run resets are tested.
-- Input failures cover missing/wrong headers, blank rows, wrong field counts, invalid PID/page/op, malformed CSV and invalid frame counts. A bad later row must leave no partial run-output directory.
+- Input failures cover missing/wrong headers, blank rows, wrong field counts, invalid PID/page/op, malformed CSV and invalid frame counts. A bad later row must leave no partial run-output folder.
 - CLI checks cover trace generation/metadata, simulation outputs, empty-run rates and error exit status. Workload tests verify reproducibility, unequal process lifetimes and read/write probability endpoints.
 
 ## Tests added in the final phase
 
 | Test | What it checks |
 |---|---|
-| `test_against_independent_clock_oracle` | Engine Clock fault counts equal an independently written second-chance model on 48 seeded multi-process traces (12 seeds x 4 frame counts), including completion |
-| `test_custom_window_size`, `test_custom_threshold` | Window W = 5 starts warning at the 5th reference and forgets older pages; 15/20 faults warn at T = 0.75 but not at T = 0.80 |
-| `test_invalid_analysis_settings`, `test_invalid_settings_rejected` | Window 0, negative, fractional or boolean, and thresholds 0, below 0, above 1 or non-numeric are rejected |
-| `test_defaults_match_proposal`, `test_default_settings_recorded` | Defaults remain W = 20 and T = 0.50 and are recorded in the summary |
-| `test_window_changes_warning_but_not_replacement` | A shorter window detects the phase change earlier without changing fault counts |
-| `test_reproducible_and_in_range`, `test_hot_probability_endpoints`, `test_invalid_settings` (skewed) | Skewed generator is seed-reproducible, stays in each PID's page range, honours probabilities 0 and 1, and rejects bad settings |
-| `test_policies_differ_on_skewed_workload` | On the bundled skewed trace with 12 frames, faults satisfy LRU < Clock < FIFO |
-| `test_cli_generate_skewed_presets`, `test_cli_custom_skewed_requires_cold_pages` | CLI generation of `skewed` and `custom-skewed` traces, metadata, and the missing-argument error |
-| `test_cli_window_and_threshold_recorded`, `test_cli_rejects_invalid_analysis_settings` | `--window`/`--threshold` reach the saved summary; invalid values exit with status 2 |
+| `against_independent_clock_oracle` | Engine Clock fault counts equal an independently written second-chance model on 48 seeded multi-process traces (12 seeds x 4 frame counts), including completion |
+| `custom_window_size`, `custom_threshold` | Window W = 5 starts warning at the 5th reference and forgets older pages; 15/20 faults warn at T = 0.75 but not at T = 0.80 |
+| `invalid_analysis_settings`, `invalid_settings_rejected` | Window 0 or negative, and thresholds 0, below 0, above 1 or not a number are rejected |
+| `defaults_match_proposal`, `default_settings_recorded` | Defaults remain W = 20 and T = 0.50 and are recorded in the summary |
+| `window_changes_warning_but_not_replacement` | A shorter window detects the phase change earlier without changing fault counts |
+| `reproducible_and_in_range`, `hot_probability_endpoints`, `invalid_settings` (skewed) | Skewed generator is seed-reproducible, stays in each PID's page range, honours probabilities 0 and 1, and rejects bad settings |
+| `policies_differ_on_skewed_workload` | On the bundled skewed trace with 12 frames, faults satisfy LRU < Clock < FIFO |
+| `cli_generate_skewed_presets`, `cli_custom_skewed_requires_cold_pages` | CLI generation of `skewed` and `custom-skewed` traces, metadata, and the missing-argument error |
+| `cli_window_and_threshold_recorded`, `cli_rejects_invalid_analysis_settings` | `--window`/`--threshold` reach the saved summary; invalid values exit with status 2 |
 
 ## Reproduce
 
 ```bash
-python -m unittest discover -s tests -v
-python run_demo.py
+make test        # or on Windows: powershell -ExecutionPolicy Bypass -File build.ps1 -Test
+sh run_demo.sh   # or on Windows: powershell -ExecutionPolicy Bypass -File run_demo.ps1
 ```
 
 For algorithm explanations and model assumptions, see `DESIGN.md`. For observed experiment metrics and warning delays, see `../results/RESULTS.md`.

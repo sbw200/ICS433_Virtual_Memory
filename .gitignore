@@ -1,4 +1,11 @@
-# Python
+# Built programs and test scratch files
+vmsim
+vmsim.exe
+test_vmsim
+test_vmsim.exe
+tests/tmp/
+
+# Python (charts only)
 __pycache__/
 *.py[cod]
 .venv/

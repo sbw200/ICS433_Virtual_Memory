@@ -1,2 +1,2 @@
 policy,frames,references,hits,faults,page_ins,eviction_writebacks,completion_flushes,hit_rate,fault_rate,window,fault_threshold,mean_utilization,peak_utilization,warning_reference_steps,warning_on_transitions,final_occupied_frames
-clock,7,450,187,263,263,91,4,0.41555555555555557,0.5844444444444444,20,0.5,0.9888888888888889,1.0,386,13,0
+clock,7,450,187,263,263,91,4,0.41555555555555557,0.5844444444444444,20,0.5,0.9888888888888889,1,386,13,0

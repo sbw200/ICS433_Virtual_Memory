@@ -1,7 +1,7 @@
-$ python -m vmsim generate --workload locality --seed 11 --out traces/locality.csv
-Saved 240 references to traces\locality.csv
-
-$ python -m vmsim compare --trace traces/locality.csv --frames 2 3 4 8 --out results/locality
+﻿
+$ vmsim generate --workload locality --seed 11 --out traces/locality.csv
+Saved 240 references to traces/locality.csv
+$ vmsim compare --trace traces/locality.csv --frames 2 3 4 8 --out results/locality
 fifo  F=  2 faults=  240 hits=    0
 lru   F=  2 faults=  240 hits=    0
 clock F=  2 faults=  240 hits=    0
@@ -15,12 +15,12 @@ fifo  F=  8 faults=    4 hits=  236
 lru   F=  8 faults=    4 hits=  236
 clock F=  8 faults=    4 hits=  236
 FIFO fault-count increases: 0
-Output: results\locality
+Chart: results\locality\fault_comparison.png
+Output: results/locality
 
-$ python -m vmsim generate --workload pressure --seed 11 --out traces/pressure.csv
-Saved 360 references to traces\pressure.csv
-
-$ python -m vmsim compare --trace traces/pressure.csv --frames 2 3 4 8 --out results/pressure
+$ vmsim generate --workload pressure --seed 11 --out traces/pressure.csv
+Saved 360 references to traces/pressure.csv
+$ vmsim compare --trace traces/pressure.csv --frames 2 3 4 8 --out results/pressure
 fifo  F=  2 faults=  360 hits=    0
 lru   F=  2 faults=  360 hits=    0
 clock F=  2 faults=  360 hits=    0
@@ -34,12 +34,12 @@ fifo  F=  8 faults=  360 hits=    0
 lru   F=  8 faults=  360 hits=    0
 clock F=  8 faults=  360 hits=    0
 FIFO fault-count increases: 0
-Output: results\pressure
+Chart: results\pressure\fault_comparison.png
+Output: results/pressure
 
-$ python -m vmsim generate --workload phase --seed 11 --out traces/phase.csv
-Saved 320 references to traces\phase.csv
-
-$ python -m vmsim compare --trace traces/phase.csv --frames 2 3 4 8 --out results/phase
+$ vmsim generate --workload phase --seed 11 --out traces/phase.csv
+Saved 320 references to traces/phase.csv
+$ vmsim compare --trace traces/phase.csv --frames 2 3 4 8 --out results/phase
 fifo  F=  2 faults=  162 hits=  158
 lru   F=  2 faults=  162 hits=  158
 clock F=  2 faults=  162 hits=  158
@@ -53,12 +53,12 @@ fifo  F=  8 faults=    8 hits=  312
 lru   F=  8 faults=    8 hits=  312
 clock F=  8 faults=    8 hits=  312
 FIFO fault-count increases: 0
-Output: results\phase
+Chart: results\phase\fault_comparison.png
+Output: results/phase
 
-$ python -m vmsim generate --workload skewed --seed 11 --out traces/skewed.csv
-Saved 450 references to traces\skewed.csv
-
-$ python -m vmsim compare --trace traces/skewed.csv --frames 2 3 4 8 --out results/skewed
+$ vmsim generate --workload skewed --seed 11 --out traces/skewed.csv
+Saved 450 references to traces/skewed.csv
+$ vmsim compare --trace traces/skewed.csv --frames 2 3 4 8 --out results/skewed
 fifo  F=  2 faults=  450 hits=    0
 lru   F=  2 faults=  450 hits=    0
 clock F=  2 faults=  450 hits=    0
@@ -72,12 +72,12 @@ fifo  F=  8 faults=  243 hits=  207
 lru   F=  8 faults=  232 hits=  218
 clock F=  8 faults=  239 hits=  211
 FIFO fault-count increases: 0
-Output: results\skewed
+Chart: results\skewed\fault_comparison.png
+Output: results/skewed
 
-$ python -m vmsim generate --workload anomaly --seed 11 --out traces/anomaly.csv
-Saved 12 references to traces\anomaly.csv
-
-$ python -m vmsim compare --trace traces/anomaly.csv --frames 2 3 4 8 --out results/anomaly
+$ vmsim generate --workload anomaly --seed 11 --out traces/anomaly.csv
+Saved 12 references to traces/anomaly.csv
+$ vmsim compare --trace traces/anomaly.csv --frames 2 3 4 8 --out results/anomaly
 fifo  F=  2 faults=   12 hits=    0
 lru   F=  2 faults=   12 hits=    0
 clock F=  2 faults=   12 hits=    0
@@ -91,10 +91,11 @@ fifo  F=  8 faults=    5 hits=    7
 lru   F=  8 faults=    5 hits=    7
 clock F=  8 faults=    5 hits=    7
 FIFO fault-count increases: 1
-{'smaller_frames': 3, 'larger_frames': 4, 'smaller_faults': 9, 'larger_faults': 10}
-Output: results\anomaly
+  3 frames: 9 faults -> 4 frames: 10 faults
+Chart: results\anomaly\fault_comparison.png
+Output: results/anomaly
 
-$ python -m vmsim compare --trace traces/skewed.csv --frames 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 --out results/skewed_sweep
+$ vmsim compare --trace traces/skewed.csv --frames 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 --out results/skewed_sweep
 fifo  F=  1 faults=  450 hits=    0
 lru   F=  1 faults=  450 hits=    0
 clock F=  1 faults=  450 hits=    0
@@ -144,40 +145,60 @@ fifo  F= 16 faults=  136 hits=  314
 lru   F= 16 faults=   90 hits=  360
 clock F= 16 faults=  106 hits=  344
 FIFO fault-count increases: 0
-Output: results\skewed_sweep
+Chart: results\skewed_sweep\fault_comparison.png
+Output: results/skewed_sweep
 
-$ python -m vmsim run --trace traces/phase.csv --frames 4 --policy fifo --plot --out results/phase/fifo_F4
+$ vmsim run --trace traces/phase.csv --frames 4 --policy fifo --plot --out results/phase/fifo_F4
+Chart: results\phase\fifo_F4\pressure.png
 FIFO  frames=4 references=320 hits=158 faults=162 fault_rate=50.62% eviction_writes=0 completion_flushes=0
-Output: results\phase\fifo_F4
+Output: results/phase/fifo_F4
 
-$ python -m vmsim run --trace traces/skewed.csv --frames 8 --policy fifo --plot --out results/skewed/fifo_F8
+$ vmsim run --trace traces/skewed.csv --frames 8 --policy fifo --plot --out results/skewed/fifo_F8
+Chart: results\skewed\fifo_F8\pressure.png
 FIFO  frames=8 references=450 hits=207 faults=243 fault_rate=54.00% eviction_writes=87 completion_flushes=6
-Output: results\skewed\fifo_F8
+Output: results/skewed/fifo_F8
 
-$ python -m vmsim run --trace traces/phase.csv --frames 4 --policy lru --plot --out results/phase/lru_F4
+$ vmsim run --trace traces/phase.csv --frames 4 --policy lru --plot --out results/phase/lru_F4
+Chart: results\phase\lru_F4\pressure.png
 LRU   frames=4 references=320 hits=158 faults=162 fault_rate=50.62% eviction_writes=0 completion_flushes=0
-Output: results\phase\lru_F4
+Output: results/phase/lru_F4
 
-$ python -m vmsim run --trace traces/skewed.csv --frames 8 --policy lru --plot --out results/skewed/lru_F8
+$ vmsim run --trace traces/skewed.csv --frames 8 --policy lru --plot --out results/skewed/lru_F8
+Chart: results\skewed\lru_F8\pressure.png
 LRU   frames=8 references=450 hits=218 faults=232 fault_rate=51.56% eviction_writes=83 completion_flushes=4
-Output: results\skewed\lru_F8
+Output: results/skewed/lru_F8
 
-$ python -m vmsim run --trace traces/phase.csv --frames 4 --policy clock --plot --out results/phase/clock_F4
+$ vmsim run --trace traces/phase.csv --frames 4 --policy clock --plot --out results/phase/clock_F4
+Chart: results\phase\clock_F4\pressure.png
 CLOCK frames=4 references=320 hits=158 faults=162 fault_rate=50.62% eviction_writes=0 completion_flushes=0
-Output: results\phase\clock_F4
+Output: results/phase/clock_F4
 
-$ python -m vmsim run --trace traces/skewed.csv --frames 8 --policy clock --plot --out results/skewed/clock_F8
+$ vmsim run --trace traces/skewed.csv --frames 8 --policy clock --plot --out results/skewed/clock_F8
+Chart: results\skewed\clock_F8\pressure.png
 CLOCK frames=8 references=450 hits=211 faults=239 fault_rate=53.11% eviction_writes=84 completion_flushes=5
-Output: results\skewed\clock_F8
+Output: results/skewed/clock_F8
 
-$ python -m vmsim run --trace traces/phase.csv --frames 4 --policy lru --window 10 --plot --out results/sensitivity/lru_F4_W10
+$ vmsim run --trace traces/phase.csv --frames 4 --policy lru --window 10 --plot --out results/sensitivity/lru_F4_W10
+Chart: results\sensitivity\lru_F4_W10\pressure.png
 LRU   frames=4 references=320 hits=158 faults=162 fault_rate=50.62% eviction_writes=0 completion_flushes=0
-Output: results\sensitivity\lru_F4_W10
+Output: results/sensitivity/lru_F4_W10
 
-$ python -m vmsim run --trace traces/phase.csv --frames 4 --policy lru --window 20 --plot --out results/sensitivity/lru_F4_W20
+$ vmsim run --trace traces/phase.csv --frames 4 --policy lru --window 20 --plot --out results/sensitivity/lru_F4_W20
+Chart: results\sensitivity\lru_F4_W20\pressure.png
 LRU   frames=4 references=320 hits=158 faults=162 fault_rate=50.62% eviction_writes=0 completion_flushes=0
-Output: results\sensitivity\lru_F4_W20
+Output: results/sensitivity/lru_F4_W20
 
-$ python -m vmsim run --trace traces/phase.csv --frames 4 --policy lru --window 40 --plot --out results/sensitivity/lru_F4_W40
+$ vmsim run --trace traces/phase.csv --frames 4 --policy lru --window 40 --plot --out results/sensitivity/lru_F4_W40
+Chart: results\sensitivity\lru_F4_W40\pressure.png
 LRU   frames=4 references=320 hits=158 faults=162 fault_rate=50.62% eviction_writes=0 completion_flushes=0
-Output: results\sensitivity\lru_F4_W40
+Output: results/sensitivity/lru_F4_W40
+
+$ vmsim bench --trace traces/skewed.csv --out results/benchmark.csv
+fifo  F= 4 best=0.000870 s (517248 references/s)
+fifo  F=16 best=0.001001 s (449390 references/s)
+lru   F= 4 best=0.000761 s (591488 references/s)
+lru   F=16 best=0.000893 s (504123 references/s)
+clock F= 4 best=0.000662 s (679423 references/s)
+clock F=16 best=0.000904 s (498004 references/s)
+Output: results/benchmark.csv
+

@@ -1,2 +1,2 @@
 policy,frames,references,hits,faults,page_ins,eviction_writebacks,completion_flushes,hit_rate,fault_rate,window,fault_threshold,mean_utilization,peak_utilization,warning_reference_steps,warning_on_transitions,final_occupied_frames
-lru,7,450,197,253,253,87,4,0.43777777777777777,0.5622222222222222,20,0.5,0.9882539682539683,1.0,392,13,0
+lru,7,450,197,253,253,87,4,0.43777777777777777,0.5622222222222222,20,0.5,0.9882539682539683,1,392,13,0

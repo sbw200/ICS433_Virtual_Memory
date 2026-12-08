@@ -1,243 +1,243 @@
 Frames are sampled before completion cleanup. * = dirty, r = reference bit.
-   1 P1 page=0 R FAULT frame=0 [0:P1/0(r=1) | 1:empty | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=1 warning=False policy={'hand': 1}
-   2 P2 page=0 R FAULT frame=1 [0:P1/0(r=1) | 1:P2/0(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'hand': 2}
-   3 P1 page=1 R FAULT frame=2 [0:P1/0(r=1) | 1:P2/0(r=1) | 2:P1/1(r=1) | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=3 warning=False policy={'hand': 3}
-   4 P2 page=1 R FAULT frame=3 [0:P1/0(r=1) | 1:P2/0(r=1) | 2:P1/1(r=1) | 3:P2/1(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-   5 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P2/0(r=1) | 2:P1/1(r=1) | 3:P2/1(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-   6 P2 page=0 R HIT   frame=1 [0:P1/0(r=1) | 1:P2/0(r=1) | 2:P1/1(r=1) | 3:P2/1(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-   7 P1 page=1 W HIT   frame=2 [0:P1/0(r=1) | 1:P2/0(r=1) | 2:P1/1*(r=1) | 3:P2/1(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-   8 P2 page=1 R HIT   frame=3 [0:P1/0(r=1) | 1:P2/0(r=1) | 2:P1/1*(r=1) | 3:P2/1(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-   9 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P2/0(r=1) | 2:P1/1*(r=1) | 3:P2/1(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  10 P2 page=0 R HIT   frame=1 [0:P1/0(r=1) | 1:P2/0(r=1) | 2:P1/1*(r=1) | 3:P2/1(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  11 P1 page=1 W HIT   frame=2 [0:P1/0(r=1) | 1:P2/0(r=1) | 2:P1/1*(r=1) | 3:P2/1(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  12 P2 page=1 R HIT   frame=3 [0:P1/0(r=1) | 1:P2/0(r=1) | 2:P1/1*(r=1) | 3:P2/1(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  13 P1 page=0 W HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0(r=1) | 2:P1/1*(r=1) | 3:P2/1(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  14 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0(r=1) | 2:P1/1*(r=1) | 3:P2/1(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  15 P1 page=1 R HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0(r=1) | 2:P1/1*(r=1) | 3:P2/1(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  16 P2 page=1 W HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  17 P1 page=0 R HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  18 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  19 P1 page=1 R HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  20 P2 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  21 P1 page=0 W HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  22 P2 page=0 W HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  23 P1 page=1 R HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  24 P2 page=1 W HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  25 P1 page=0 W HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  26 P2 page=0 W HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  27 P1 page=1 W HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  28 P2 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  29 P1 page=0 R HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  30 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  31 P1 page=1 R HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  32 P2 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  33 P1 page=0 R HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  34 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  35 P1 page=1 R HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  36 P2 page=1 W HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  37 P1 page=0 R HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  38 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  39 P1 page=1 R HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  40 P2 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  41 P1 page=0 R HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  42 P2 page=0 W HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  43 P1 page=1 W HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  44 P2 page=1 W HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  45 P1 page=0 R HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  46 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  47 P1 page=1 R HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  48 P2 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  49 P1 page=0 R HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  50 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  51 P1 page=1 W HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  52 P2 page=1 W HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  53 P1 page=0 R HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  54 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  55 P1 page=1 R HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  56 P2 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  57 P1 page=0 W HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  58 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  59 P1 page=1 R HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  60 P2 page=1 W HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  61 P1 page=0 W HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  62 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  63 P1 page=1 R HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  64 P2 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  65 P1 page=0 W HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  66 P2 page=0 W HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  67 P1 page=1 W HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  68 P2 page=1 W HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  69 P1 page=0 R HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  70 P2 page=0 W HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  71 P1 page=1 R HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  72 P2 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  73 P1 page=0 W HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  74 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  75 P1 page=1 W HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  76 P2 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  77 P1 page=0 W HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  78 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  79 P1 page=1 W HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  80 P2 page=1 W HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  81 P1 page=0 R HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  82 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  83 P1 page=1 R HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  84 P2 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  85 P1 page=0 W HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  86 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  87 P1 page=1 R HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  88 P2 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  89 P1 page=0 W HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  90 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  91 P1 page=1 W HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  92 P2 page=1 W HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  93 P1 page=0 R HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  94 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  95 P1 page=1 W HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  96 P2 page=1 W HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  97 P1 page=0 W HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  98 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
-  99 P1 page=1 W HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 100 P2 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 101 P1 page=0 R HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 102 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 103 P1 page=1 R HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 104 P2 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 105 P1 page=0 R HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 106 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 107 P1 page=1 W HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 108 P2 page=1 W HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 109 P1 page=0 R HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 110 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 111 P1 page=1 W HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 112 P2 page=1 W HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 113 P1 page=0 R HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 114 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 115 P1 page=1 W HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 116 P2 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 117 P1 page=0 R HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 118 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 119 P1 page=1 R HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 120 P2 page=1 W HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 121 P1 page=0 W HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 122 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 123 P1 page=1 W HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 124 P2 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 125 P1 page=0 W HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 126 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 127 P1 page=1 R HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 128 P2 page=1 W HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 129 P1 page=0 W HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 130 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 131 P1 page=1 W HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 132 P2 page=1 W HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 133 P1 page=0 R HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 134 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 135 P1 page=1 R HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 136 P2 page=1 W HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 137 P1 page=0 R HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 138 P2 page=0 W HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 139 P1 page=1 W HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 140 P2 page=1 W HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 141 P1 page=0 R HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 142 P2 page=0 W HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 143 P1 page=1 W HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 144 P2 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 145 P1 page=0 R HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 146 P2 page=0 W HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 147 P1 page=1 R HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 148 P2 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 149 P1 page=0 R HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 150 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 151 P1 page=1 R HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 152 P2 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 153 P1 page=0 W HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 154 P2 page=0 W HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 155 P1 page=1 W HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 156 P2 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 157 P1 page=0 R HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 158 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 159 P1 page=1 W HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 160 P2 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 161 P1 page=0 R HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 162 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 163 P1 page=1 R HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 164 P2 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 165 P1 page=0 W HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 166 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 167 P1 page=1 R HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 168 P2 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 169 P1 page=0 R HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 170 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 171 P1 page=1 R HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 172 P2 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 173 P1 page=0 R HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 174 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 175 P1 page=1 R HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 176 P2 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 177 P1 page=0 R HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 178 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 179 P1 page=1 R HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 180 P2 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 181 P1 page=0 R HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 182 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 183 P1 page=1 R HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 184 P2 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 185 P1 page=0 W HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 186 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 187 P1 page=1 R HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 188 P2 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 189 P1 page=0 R HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 190 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 191 P1 page=1 R HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 192 P2 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 193 P1 page=0 R HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 194 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 195 P1 page=1 W HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 196 P2 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 197 P1 page=0 W HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 198 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 199 P1 page=1 R HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 200 P2 page=1 W HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 201 P1 page=0 R HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 202 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 203 P1 page=1 R HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 204 P2 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 205 P1 page=0 W HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 206 P2 page=0 W HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 207 P1 page=1 R HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 208 P2 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 209 P1 page=0 W HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 210 P2 page=0 W HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 211 P1 page=1 R HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 212 P2 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 213 P1 page=0 R HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 214 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 215 P1 page=1 R HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 216 P2 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 217 P1 page=0 W HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 218 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 219 P1 page=1 R HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 220 P2 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 221 P1 page=0 R HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 222 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 223 P1 page=1 R HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 224 P2 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 225 P1 page=0 W HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 226 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 227 P1 page=1 R HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 228 P2 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 229 P1 page=0 R HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 230 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 231 P1 page=1 W HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 232 P2 page=1 W HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 233 P1 page=0 R HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 234 P2 page=0 W HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 235 P1 page=1 W HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 236 P2 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 237 P1 page=0 R HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 238 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
- 239 P1 page=1 R HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'hand': 4}
+   1 P1 page=0 R FAULT frame=0 [0:P1/0(r=1) | 1:empty | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=1 warning=off policy=hand=1
+   2 P2 page=0 R FAULT frame=1 [0:P1/0(r=1) | 1:P2/0(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=hand=2
+   3 P1 page=1 R FAULT frame=2 [0:P1/0(r=1) | 1:P2/0(r=1) | 2:P1/1(r=1) | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=3 warning=off policy=hand=3
+   4 P2 page=1 R FAULT frame=3 [0:P1/0(r=1) | 1:P2/0(r=1) | 2:P1/1(r=1) | 3:P2/1(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+   5 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P2/0(r=1) | 2:P1/1(r=1) | 3:P2/1(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+   6 P2 page=0 R HIT   frame=1 [0:P1/0(r=1) | 1:P2/0(r=1) | 2:P1/1(r=1) | 3:P2/1(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+   7 P1 page=1 W HIT   frame=2 [0:P1/0(r=1) | 1:P2/0(r=1) | 2:P1/1*(r=1) | 3:P2/1(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+   8 P2 page=1 R HIT   frame=3 [0:P1/0(r=1) | 1:P2/0(r=1) | 2:P1/1*(r=1) | 3:P2/1(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+   9 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P2/0(r=1) | 2:P1/1*(r=1) | 3:P2/1(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  10 P2 page=0 R HIT   frame=1 [0:P1/0(r=1) | 1:P2/0(r=1) | 2:P1/1*(r=1) | 3:P2/1(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  11 P1 page=1 W HIT   frame=2 [0:P1/0(r=1) | 1:P2/0(r=1) | 2:P1/1*(r=1) | 3:P2/1(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  12 P2 page=1 R HIT   frame=3 [0:P1/0(r=1) | 1:P2/0(r=1) | 2:P1/1*(r=1) | 3:P2/1(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  13 P1 page=0 W HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0(r=1) | 2:P1/1*(r=1) | 3:P2/1(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  14 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0(r=1) | 2:P1/1*(r=1) | 3:P2/1(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  15 P1 page=1 R HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0(r=1) | 2:P1/1*(r=1) | 3:P2/1(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  16 P2 page=1 W HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  17 P1 page=0 R HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  18 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  19 P1 page=1 R HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  20 P2 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  21 P1 page=0 W HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  22 P2 page=0 W HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  23 P1 page=1 R HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  24 P2 page=1 W HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  25 P1 page=0 W HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  26 P2 page=0 W HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  27 P1 page=1 W HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  28 P2 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  29 P1 page=0 R HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  30 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  31 P1 page=1 R HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  32 P2 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  33 P1 page=0 R HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  34 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  35 P1 page=1 R HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  36 P2 page=1 W HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  37 P1 page=0 R HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  38 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  39 P1 page=1 R HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  40 P2 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  41 P1 page=0 R HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  42 P2 page=0 W HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  43 P1 page=1 W HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  44 P2 page=1 W HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  45 P1 page=0 R HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  46 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  47 P1 page=1 R HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  48 P2 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  49 P1 page=0 R HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  50 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  51 P1 page=1 W HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  52 P2 page=1 W HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  53 P1 page=0 R HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  54 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  55 P1 page=1 R HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  56 P2 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  57 P1 page=0 W HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  58 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  59 P1 page=1 R HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  60 P2 page=1 W HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  61 P1 page=0 W HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  62 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  63 P1 page=1 R HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  64 P2 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  65 P1 page=0 W HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  66 P2 page=0 W HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  67 P1 page=1 W HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  68 P2 page=1 W HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  69 P1 page=0 R HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  70 P2 page=0 W HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  71 P1 page=1 R HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  72 P2 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  73 P1 page=0 W HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  74 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  75 P1 page=1 W HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  76 P2 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  77 P1 page=0 W HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  78 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  79 P1 page=1 W HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  80 P2 page=1 W HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  81 P1 page=0 R HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  82 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  83 P1 page=1 R HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  84 P2 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  85 P1 page=0 W HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  86 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  87 P1 page=1 R HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  88 P2 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  89 P1 page=0 W HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  90 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  91 P1 page=1 W HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  92 P2 page=1 W HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  93 P1 page=0 R HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  94 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  95 P1 page=1 W HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  96 P2 page=1 W HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  97 P1 page=0 W HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  98 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+  99 P1 page=1 W HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 100 P2 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 101 P1 page=0 R HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 102 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 103 P1 page=1 R HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 104 P2 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 105 P1 page=0 R HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 106 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 107 P1 page=1 W HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 108 P2 page=1 W HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 109 P1 page=0 R HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 110 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 111 P1 page=1 W HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 112 P2 page=1 W HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 113 P1 page=0 R HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 114 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 115 P1 page=1 W HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 116 P2 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 117 P1 page=0 R HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 118 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 119 P1 page=1 R HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 120 P2 page=1 W HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 121 P1 page=0 W HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 122 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 123 P1 page=1 W HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 124 P2 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 125 P1 page=0 W HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 126 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 127 P1 page=1 R HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 128 P2 page=1 W HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 129 P1 page=0 W HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 130 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 131 P1 page=1 W HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 132 P2 page=1 W HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 133 P1 page=0 R HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 134 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 135 P1 page=1 R HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 136 P2 page=1 W HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 137 P1 page=0 R HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 138 P2 page=0 W HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 139 P1 page=1 W HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 140 P2 page=1 W HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 141 P1 page=0 R HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 142 P2 page=0 W HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 143 P1 page=1 W HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 144 P2 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 145 P1 page=0 R HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 146 P2 page=0 W HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 147 P1 page=1 R HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 148 P2 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 149 P1 page=0 R HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 150 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 151 P1 page=1 R HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 152 P2 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 153 P1 page=0 W HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 154 P2 page=0 W HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 155 P1 page=1 W HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 156 P2 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 157 P1 page=0 R HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 158 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 159 P1 page=1 W HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 160 P2 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 161 P1 page=0 R HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 162 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 163 P1 page=1 R HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 164 P2 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 165 P1 page=0 W HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 166 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 167 P1 page=1 R HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 168 P2 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 169 P1 page=0 R HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 170 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 171 P1 page=1 R HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 172 P2 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 173 P1 page=0 R HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 174 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 175 P1 page=1 R HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 176 P2 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 177 P1 page=0 R HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 178 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 179 P1 page=1 R HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 180 P2 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 181 P1 page=0 R HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 182 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 183 P1 page=1 R HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 184 P2 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 185 P1 page=0 W HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 186 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 187 P1 page=1 R HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 188 P2 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 189 P1 page=0 R HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 190 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 191 P1 page=1 R HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 192 P2 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 193 P1 page=0 R HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 194 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 195 P1 page=1 W HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 196 P2 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 197 P1 page=0 W HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 198 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 199 P1 page=1 R HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 200 P2 page=1 W HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 201 P1 page=0 R HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 202 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 203 P1 page=1 R HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 204 P2 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 205 P1 page=0 W HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 206 P2 page=0 W HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 207 P1 page=1 R HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 208 P2 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 209 P1 page=0 W HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 210 P2 page=0 W HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 211 P1 page=1 R HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 212 P2 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 213 P1 page=0 R HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 214 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 215 P1 page=1 R HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 216 P2 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 217 P1 page=0 W HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 218 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 219 P1 page=1 R HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 220 P2 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 221 P1 page=0 R HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 222 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 223 P1 page=1 R HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 224 P2 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 225 P1 page=0 W HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 226 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 227 P1 page=1 R HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 228 P2 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 229 P1 page=0 R HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 230 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 231 P1 page=1 W HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 232 P2 page=1 W HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 233 P1 page=0 R HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 234 P2 page=0 W HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 235 P1 page=1 W HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 236 P2 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 237 P1 page=0 R HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 238 P2 page=0 R HIT   frame=1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
+ 239 P1 page=1 R HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P1/1*(r=1) | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=hand=4
      COMPLETE P1: freed=[0, 2] flushes=2 D_after=2
- 240 P2 page=1 R HIT   frame=3 [0:empty | 1:P2/0*(r=1) | 2:empty | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'hand': 4}
+ 240 P2 page=1 R HIT   frame=3 [0:empty | 1:P2/0*(r=1) | 2:empty | 3:P2/1*(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=hand=4
      COMPLETE P2: freed=[1, 3] flushes=2 D_after=0

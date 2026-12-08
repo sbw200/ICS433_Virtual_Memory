@@ -1,15 +1,7 @@
 {
   "workload": "pressure",
-  "counts": [
-    120,
-    120,
-    120
-  ],
-  "pages": [
-    6,
-    6,
-    6
-  ],
+  "counts": [120, 120, 120],
+  "pages": [6, 6, 6],
   "seed": 11,
   "write_probability": 0.3,
   "interleaving": "ascending-PID round robin"

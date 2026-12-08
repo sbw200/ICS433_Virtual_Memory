@@ -1,13 +1,7 @@
 {
   "workload": "locality",
-  "counts": [
-    120,
-    120
-  ],
-  "pages": [
-    2,
-    2
-  ],
+  "counts": [120, 120],
+  "pages": [2, 2],
   "seed": 11,
   "write_probability": 0.3,
   "interleaving": "ascending-PID round robin"

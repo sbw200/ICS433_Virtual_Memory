@@ -1,243 +1,243 @@
 Frames are sampled before completion cleanup. * = dirty, r = reference bit.
-   1 P1 page=0 R FAULT frame=0 [0:P1/0(r=1) | 1:empty] D=1 warning=False policy={'hand': 1}
-   2 P2 page=0 R FAULT frame=1 [0:P1/0(r=1) | 1:P2/0(r=1)] D=2 warning=False policy={'hand': 0}
-   3 P1 page=1 R FAULT frame=0 evict=P1/0 [0:P1/1(r=1) | 1:P2/0(r=0)] D=3 warning=False policy={'hand': 1}
-   4 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1(r=1) | 1:P2/1(r=1)] D=4 warning=False policy={'hand': 0}
-   5 P1 page=0 R FAULT frame=0 evict=P1/1 [0:P1/0(r=1) | 1:P2/1(r=0)] D=4 warning=False policy={'hand': 1}
-   6 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0(r=1) | 1:P2/0(r=1)] D=4 warning=False policy={'hand': 0}
-   7 P1 page=1 W FAULT frame=0 evict=P1/0 [0:P1/1*(r=1) | 1:P2/0(r=0)] D=4 warning=False policy={'hand': 1}
-   8 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1*(r=1) | 1:P2/1(r=1)] D=4 warning=False policy={'hand': 0}
-   9 P1 page=0 R FAULT frame=0 evict=P1/1 [0:P1/0(r=1) | 1:P2/1(r=0)] D=4 warning=False policy={'hand': 1}
-  10 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0(r=1) | 1:P2/0(r=1)] D=4 warning=False policy={'hand': 0}
-  11 P1 page=1 W FAULT frame=0 evict=P1/0 [0:P1/1*(r=1) | 1:P2/0(r=0)] D=4 warning=False policy={'hand': 1}
-  12 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1*(r=1) | 1:P2/1(r=1)] D=4 warning=False policy={'hand': 0}
-  13 P1 page=0 W FAULT frame=0 evict=P1/1 [0:P1/0*(r=1) | 1:P2/1(r=0)] D=4 warning=False policy={'hand': 1}
-  14 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0*(r=1) | 1:P2/0(r=1)] D=4 warning=False policy={'hand': 0}
-  15 P1 page=1 R FAULT frame=0 evict=P1/0 [0:P1/1(r=1) | 1:P2/0(r=0)] D=4 warning=False policy={'hand': 1}
-  16 P2 page=1 W FAULT frame=1 evict=P2/0 [0:P1/1(r=1) | 1:P2/1*(r=1)] D=4 warning=False policy={'hand': 0}
-  17 P1 page=0 R FAULT frame=0 evict=P1/1 [0:P1/0(r=1) | 1:P2/1*(r=0)] D=4 warning=False policy={'hand': 1}
-  18 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0(r=1) | 1:P2/0(r=1)] D=4 warning=False policy={'hand': 0}
-  19 P1 page=1 R FAULT frame=0 evict=P1/0 [0:P1/1(r=1) | 1:P2/0(r=0)] D=4 warning=False policy={'hand': 1}
-  20 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1(r=1) | 1:P2/1(r=1)] D=4 warning=False policy={'hand': 0}
-  21 P1 page=0 W FAULT frame=0 evict=P1/1 [0:P1/0*(r=1) | 1:P2/1(r=0)] D=4 warning=False policy={'hand': 1}
-  22 P2 page=0 W FAULT frame=1 evict=P2/1 [0:P1/0*(r=1) | 1:P2/0*(r=1)] D=4 warning=False policy={'hand': 0}
-  23 P1 page=1 R FAULT frame=0 evict=P1/0 [0:P1/1(r=1) | 1:P2/0*(r=0)] D=4 warning=False policy={'hand': 1}
-  24 P2 page=1 W FAULT frame=1 evict=P2/0 [0:P1/1(r=1) | 1:P2/1*(r=1)] D=4 warning=False policy={'hand': 0}
-  25 P1 page=0 W FAULT frame=0 evict=P1/1 [0:P1/0*(r=1) | 1:P2/1*(r=0)] D=4 warning=False policy={'hand': 1}
-  26 P2 page=0 W FAULT frame=1 evict=P2/1 [0:P1/0*(r=1) | 1:P2/0*(r=1)] D=4 warning=False policy={'hand': 0}
-  27 P1 page=1 W FAULT frame=0 evict=P1/0 [0:P1/1*(r=1) | 1:P2/0*(r=0)] D=4 warning=False policy={'hand': 1}
-  28 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1*(r=1) | 1:P2/1(r=1)] D=4 warning=False policy={'hand': 0}
-  29 P1 page=0 R FAULT frame=0 evict=P1/1 [0:P1/0(r=1) | 1:P2/1(r=0)] D=4 warning=False policy={'hand': 1}
-  30 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0(r=1) | 1:P2/0(r=1)] D=4 warning=False policy={'hand': 0}
-  31 P1 page=1 R FAULT frame=0 evict=P1/0 [0:P1/1(r=1) | 1:P2/0(r=0)] D=4 warning=False policy={'hand': 1}
-  32 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1(r=1) | 1:P2/1(r=1)] D=4 warning=False policy={'hand': 0}
-  33 P1 page=0 R FAULT frame=0 evict=P1/1 [0:P1/0(r=1) | 1:P2/1(r=0)] D=4 warning=False policy={'hand': 1}
-  34 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0(r=1) | 1:P2/0(r=1)] D=4 warning=False policy={'hand': 0}
-  35 P1 page=1 R FAULT frame=0 evict=P1/0 [0:P1/1(r=1) | 1:P2/0(r=0)] D=4 warning=False policy={'hand': 1}
-  36 P2 page=1 W FAULT frame=1 evict=P2/0 [0:P1/1(r=1) | 1:P2/1*(r=1)] D=4 warning=False policy={'hand': 0}
-  37 P1 page=0 R FAULT frame=0 evict=P1/1 [0:P1/0(r=1) | 1:P2/1*(r=0)] D=4 warning=False policy={'hand': 1}
-  38 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0(r=1) | 1:P2/0(r=1)] D=4 warning=False policy={'hand': 0}
-  39 P1 page=1 R FAULT frame=0 evict=P1/0 [0:P1/1(r=1) | 1:P2/0(r=0)] D=4 warning=True policy={'hand': 1}
-  40 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1(r=1) | 1:P2/1(r=1)] D=4 warning=True policy={'hand': 0}
-  41 P1 page=0 R FAULT frame=0 evict=P1/1 [0:P1/0(r=1) | 1:P2/1(r=0)] D=4 warning=True policy={'hand': 1}
-  42 P2 page=0 W FAULT frame=1 evict=P2/1 [0:P1/0(r=1) | 1:P2/0*(r=1)] D=4 warning=True policy={'hand': 0}
-  43 P1 page=1 W FAULT frame=0 evict=P1/0 [0:P1/1*(r=1) | 1:P2/0*(r=0)] D=4 warning=True policy={'hand': 1}
-  44 P2 page=1 W FAULT frame=1 evict=P2/0 [0:P1/1*(r=1) | 1:P2/1*(r=1)] D=4 warning=True policy={'hand': 0}
-  45 P1 page=0 R FAULT frame=0 evict=P1/1 [0:P1/0(r=1) | 1:P2/1*(r=0)] D=4 warning=True policy={'hand': 1}
-  46 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0(r=1) | 1:P2/0(r=1)] D=4 warning=True policy={'hand': 0}
-  47 P1 page=1 R FAULT frame=0 evict=P1/0 [0:P1/1(r=1) | 1:P2/0(r=0)] D=4 warning=True policy={'hand': 1}
-  48 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1(r=1) | 1:P2/1(r=1)] D=4 warning=True policy={'hand': 0}
-  49 P1 page=0 R FAULT frame=0 evict=P1/1 [0:P1/0(r=1) | 1:P2/1(r=0)] D=4 warning=True policy={'hand': 1}
-  50 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0(r=1) | 1:P2/0(r=1)] D=4 warning=True policy={'hand': 0}
-  51 P1 page=1 W FAULT frame=0 evict=P1/0 [0:P1/1*(r=1) | 1:P2/0(r=0)] D=4 warning=True policy={'hand': 1}
-  52 P2 page=1 W FAULT frame=1 evict=P2/0 [0:P1/1*(r=1) | 1:P2/1*(r=1)] D=4 warning=True policy={'hand': 0}
-  53 P1 page=0 R FAULT frame=0 evict=P1/1 [0:P1/0(r=1) | 1:P2/1*(r=0)] D=4 warning=True policy={'hand': 1}
-  54 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0(r=1) | 1:P2/0(r=1)] D=4 warning=True policy={'hand': 0}
-  55 P1 page=1 R FAULT frame=0 evict=P1/0 [0:P1/1(r=1) | 1:P2/0(r=0)] D=4 warning=True policy={'hand': 1}
-  56 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1(r=1) | 1:P2/1(r=1)] D=4 warning=True policy={'hand': 0}
-  57 P1 page=0 W FAULT frame=0 evict=P1/1 [0:P1/0*(r=1) | 1:P2/1(r=0)] D=4 warning=True policy={'hand': 1}
-  58 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0*(r=1) | 1:P2/0(r=1)] D=4 warning=True policy={'hand': 0}
-  59 P1 page=1 R FAULT frame=0 evict=P1/0 [0:P1/1(r=1) | 1:P2/0(r=0)] D=4 warning=True policy={'hand': 1}
-  60 P2 page=1 W FAULT frame=1 evict=P2/0 [0:P1/1(r=1) | 1:P2/1*(r=1)] D=4 warning=True policy={'hand': 0}
-  61 P1 page=0 W FAULT frame=0 evict=P1/1 [0:P1/0*(r=1) | 1:P2/1*(r=0)] D=4 warning=True policy={'hand': 1}
-  62 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0*(r=1) | 1:P2/0(r=1)] D=4 warning=True policy={'hand': 0}
-  63 P1 page=1 R FAULT frame=0 evict=P1/0 [0:P1/1(r=1) | 1:P2/0(r=0)] D=4 warning=True policy={'hand': 1}
-  64 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1(r=1) | 1:P2/1(r=1)] D=4 warning=True policy={'hand': 0}
-  65 P1 page=0 W FAULT frame=0 evict=P1/1 [0:P1/0*(r=1) | 1:P2/1(r=0)] D=4 warning=True policy={'hand': 1}
-  66 P2 page=0 W FAULT frame=1 evict=P2/1 [0:P1/0*(r=1) | 1:P2/0*(r=1)] D=4 warning=True policy={'hand': 0}
-  67 P1 page=1 W FAULT frame=0 evict=P1/0 [0:P1/1*(r=1) | 1:P2/0*(r=0)] D=4 warning=True policy={'hand': 1}
-  68 P2 page=1 W FAULT frame=1 evict=P2/0 [0:P1/1*(r=1) | 1:P2/1*(r=1)] D=4 warning=True policy={'hand': 0}
-  69 P1 page=0 R FAULT frame=0 evict=P1/1 [0:P1/0(r=1) | 1:P2/1*(r=0)] D=4 warning=True policy={'hand': 1}
-  70 P2 page=0 W FAULT frame=1 evict=P2/1 [0:P1/0(r=1) | 1:P2/0*(r=1)] D=4 warning=True policy={'hand': 0}
-  71 P1 page=1 R FAULT frame=0 evict=P1/0 [0:P1/1(r=1) | 1:P2/0*(r=0)] D=4 warning=True policy={'hand': 1}
-  72 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1(r=1) | 1:P2/1(r=1)] D=4 warning=True policy={'hand': 0}
-  73 P1 page=0 W FAULT frame=0 evict=P1/1 [0:P1/0*(r=1) | 1:P2/1(r=0)] D=4 warning=True policy={'hand': 1}
-  74 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0*(r=1) | 1:P2/0(r=1)] D=4 warning=True policy={'hand': 0}
-  75 P1 page=1 W FAULT frame=0 evict=P1/0 [0:P1/1*(r=1) | 1:P2/0(r=0)] D=4 warning=True policy={'hand': 1}
-  76 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1*(r=1) | 1:P2/1(r=1)] D=4 warning=True policy={'hand': 0}
-  77 P1 page=0 W FAULT frame=0 evict=P1/1 [0:P1/0*(r=1) | 1:P2/1(r=0)] D=4 warning=True policy={'hand': 1}
-  78 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0*(r=1) | 1:P2/0(r=1)] D=4 warning=True policy={'hand': 0}
-  79 P1 page=1 W FAULT frame=0 evict=P1/0 [0:P1/1*(r=1) | 1:P2/0(r=0)] D=4 warning=True policy={'hand': 1}
-  80 P2 page=1 W FAULT frame=1 evict=P2/0 [0:P1/1*(r=1) | 1:P2/1*(r=1)] D=4 warning=True policy={'hand': 0}
-  81 P1 page=0 R FAULT frame=0 evict=P1/1 [0:P1/0(r=1) | 1:P2/1*(r=0)] D=4 warning=True policy={'hand': 1}
-  82 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0(r=1) | 1:P2/0(r=1)] D=4 warning=True policy={'hand': 0}
-  83 P1 page=1 R FAULT frame=0 evict=P1/0 [0:P1/1(r=1) | 1:P2/0(r=0)] D=4 warning=True policy={'hand': 1}
-  84 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1(r=1) | 1:P2/1(r=1)] D=4 warning=True policy={'hand': 0}
-  85 P1 page=0 W FAULT frame=0 evict=P1/1 [0:P1/0*(r=1) | 1:P2/1(r=0)] D=4 warning=True policy={'hand': 1}
-  86 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0*(r=1) | 1:P2/0(r=1)] D=4 warning=True policy={'hand': 0}
-  87 P1 page=1 R FAULT frame=0 evict=P1/0 [0:P1/1(r=1) | 1:P2/0(r=0)] D=4 warning=True policy={'hand': 1}
-  88 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1(r=1) | 1:P2/1(r=1)] D=4 warning=True policy={'hand': 0}
-  89 P1 page=0 W FAULT frame=0 evict=P1/1 [0:P1/0*(r=1) | 1:P2/1(r=0)] D=4 warning=True policy={'hand': 1}
-  90 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0*(r=1) | 1:P2/0(r=1)] D=4 warning=True policy={'hand': 0}
-  91 P1 page=1 W FAULT frame=0 evict=P1/0 [0:P1/1*(r=1) | 1:P2/0(r=0)] D=4 warning=True policy={'hand': 1}
-  92 P2 page=1 W FAULT frame=1 evict=P2/0 [0:P1/1*(r=1) | 1:P2/1*(r=1)] D=4 warning=True policy={'hand': 0}
-  93 P1 page=0 R FAULT frame=0 evict=P1/1 [0:P1/0(r=1) | 1:P2/1*(r=0)] D=4 warning=True policy={'hand': 1}
-  94 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0(r=1) | 1:P2/0(r=1)] D=4 warning=True policy={'hand': 0}
-  95 P1 page=1 W FAULT frame=0 evict=P1/0 [0:P1/1*(r=1) | 1:P2/0(r=0)] D=4 warning=True policy={'hand': 1}
-  96 P2 page=1 W FAULT frame=1 evict=P2/0 [0:P1/1*(r=1) | 1:P2/1*(r=1)] D=4 warning=True policy={'hand': 0}
-  97 P1 page=0 W FAULT frame=0 evict=P1/1 [0:P1/0*(r=1) | 1:P2/1*(r=0)] D=4 warning=True policy={'hand': 1}
-  98 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0*(r=1) | 1:P2/0(r=1)] D=4 warning=True policy={'hand': 0}
-  99 P1 page=1 W FAULT frame=0 evict=P1/0 [0:P1/1*(r=1) | 1:P2/0(r=0)] D=4 warning=True policy={'hand': 1}
- 100 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1*(r=1) | 1:P2/1(r=1)] D=4 warning=True policy={'hand': 0}
- 101 P1 page=0 R FAULT frame=0 evict=P1/1 [0:P1/0(r=1) | 1:P2/1(r=0)] D=4 warning=True policy={'hand': 1}
- 102 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0(r=1) | 1:P2/0(r=1)] D=4 warning=True policy={'hand': 0}
- 103 P1 page=1 R FAULT frame=0 evict=P1/0 [0:P1/1(r=1) | 1:P2/0(r=0)] D=4 warning=True policy={'hand': 1}
- 104 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1(r=1) | 1:P2/1(r=1)] D=4 warning=True policy={'hand': 0}
- 105 P1 page=0 R FAULT frame=0 evict=P1/1 [0:P1/0(r=1) | 1:P2/1(r=0)] D=4 warning=True policy={'hand': 1}
- 106 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0(r=1) | 1:P2/0(r=1)] D=4 warning=True policy={'hand': 0}
- 107 P1 page=1 W FAULT frame=0 evict=P1/0 [0:P1/1*(r=1) | 1:P2/0(r=0)] D=4 warning=True policy={'hand': 1}
- 108 P2 page=1 W FAULT frame=1 evict=P2/0 [0:P1/1*(r=1) | 1:P2/1*(r=1)] D=4 warning=True policy={'hand': 0}
- 109 P1 page=0 R FAULT frame=0 evict=P1/1 [0:P1/0(r=1) | 1:P2/1*(r=0)] D=4 warning=True policy={'hand': 1}
- 110 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0(r=1) | 1:P2/0(r=1)] D=4 warning=True policy={'hand': 0}
- 111 P1 page=1 W FAULT frame=0 evict=P1/0 [0:P1/1*(r=1) | 1:P2/0(r=0)] D=4 warning=True policy={'hand': 1}
- 112 P2 page=1 W FAULT frame=1 evict=P2/0 [0:P1/1*(r=1) | 1:P2/1*(r=1)] D=4 warning=True policy={'hand': 0}
- 113 P1 page=0 R FAULT frame=0 evict=P1/1 [0:P1/0(r=1) | 1:P2/1*(r=0)] D=4 warning=True policy={'hand': 1}
- 114 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0(r=1) | 1:P2/0(r=1)] D=4 warning=True policy={'hand': 0}
- 115 P1 page=1 W FAULT frame=0 evict=P1/0 [0:P1/1*(r=1) | 1:P2/0(r=0)] D=4 warning=True policy={'hand': 1}
- 116 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1*(r=1) | 1:P2/1(r=1)] D=4 warning=True policy={'hand': 0}
- 117 P1 page=0 R FAULT frame=0 evict=P1/1 [0:P1/0(r=1) | 1:P2/1(r=0)] D=4 warning=True policy={'hand': 1}
- 118 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0(r=1) | 1:P2/0(r=1)] D=4 warning=True policy={'hand': 0}
- 119 P1 page=1 R FAULT frame=0 evict=P1/0 [0:P1/1(r=1) | 1:P2/0(r=0)] D=4 warning=True policy={'hand': 1}
- 120 P2 page=1 W FAULT frame=1 evict=P2/0 [0:P1/1(r=1) | 1:P2/1*(r=1)] D=4 warning=True policy={'hand': 0}
- 121 P1 page=0 W FAULT frame=0 evict=P1/1 [0:P1/0*(r=1) | 1:P2/1*(r=0)] D=4 warning=True policy={'hand': 1}
- 122 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0*(r=1) | 1:P2/0(r=1)] D=4 warning=True policy={'hand': 0}
- 123 P1 page=1 W FAULT frame=0 evict=P1/0 [0:P1/1*(r=1) | 1:P2/0(r=0)] D=4 warning=True policy={'hand': 1}
- 124 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1*(r=1) | 1:P2/1(r=1)] D=4 warning=True policy={'hand': 0}
- 125 P1 page=0 W FAULT frame=0 evict=P1/1 [0:P1/0*(r=1) | 1:P2/1(r=0)] D=4 warning=True policy={'hand': 1}
- 126 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0*(r=1) | 1:P2/0(r=1)] D=4 warning=True policy={'hand': 0}
- 127 P1 page=1 R FAULT frame=0 evict=P1/0 [0:P1/1(r=1) | 1:P2/0(r=0)] D=4 warning=True policy={'hand': 1}
- 128 P2 page=1 W FAULT frame=1 evict=P2/0 [0:P1/1(r=1) | 1:P2/1*(r=1)] D=4 warning=True policy={'hand': 0}
- 129 P1 page=0 W FAULT frame=0 evict=P1/1 [0:P1/0*(r=1) | 1:P2/1*(r=0)] D=4 warning=True policy={'hand': 1}
- 130 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0*(r=1) | 1:P2/0(r=1)] D=4 warning=True policy={'hand': 0}
- 131 P1 page=1 W FAULT frame=0 evict=P1/0 [0:P1/1*(r=1) | 1:P2/0(r=0)] D=4 warning=True policy={'hand': 1}
- 132 P2 page=1 W FAULT frame=1 evict=P2/0 [0:P1/1*(r=1) | 1:P2/1*(r=1)] D=4 warning=True policy={'hand': 0}
- 133 P1 page=0 R FAULT frame=0 evict=P1/1 [0:P1/0(r=1) | 1:P2/1*(r=0)] D=4 warning=True policy={'hand': 1}
- 134 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0(r=1) | 1:P2/0(r=1)] D=4 warning=True policy={'hand': 0}
- 135 P1 page=1 R FAULT frame=0 evict=P1/0 [0:P1/1(r=1) | 1:P2/0(r=0)] D=4 warning=True policy={'hand': 1}
- 136 P2 page=1 W FAULT frame=1 evict=P2/0 [0:P1/1(r=1) | 1:P2/1*(r=1)] D=4 warning=True policy={'hand': 0}
- 137 P1 page=0 R FAULT frame=0 evict=P1/1 [0:P1/0(r=1) | 1:P2/1*(r=0)] D=4 warning=True policy={'hand': 1}
- 138 P2 page=0 W FAULT frame=1 evict=P2/1 [0:P1/0(r=1) | 1:P2/0*(r=1)] D=4 warning=True policy={'hand': 0}
- 139 P1 page=1 W FAULT frame=0 evict=P1/0 [0:P1/1*(r=1) | 1:P2/0*(r=0)] D=4 warning=True policy={'hand': 1}
- 140 P2 page=1 W FAULT frame=1 evict=P2/0 [0:P1/1*(r=1) | 1:P2/1*(r=1)] D=4 warning=True policy={'hand': 0}
- 141 P1 page=0 R FAULT frame=0 evict=P1/1 [0:P1/0(r=1) | 1:P2/1*(r=0)] D=4 warning=True policy={'hand': 1}
- 142 P2 page=0 W FAULT frame=1 evict=P2/1 [0:P1/0(r=1) | 1:P2/0*(r=1)] D=4 warning=True policy={'hand': 0}
- 143 P1 page=1 W FAULT frame=0 evict=P1/0 [0:P1/1*(r=1) | 1:P2/0*(r=0)] D=4 warning=True policy={'hand': 1}
- 144 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1*(r=1) | 1:P2/1(r=1)] D=4 warning=True policy={'hand': 0}
- 145 P1 page=0 R FAULT frame=0 evict=P1/1 [0:P1/0(r=1) | 1:P2/1(r=0)] D=4 warning=True policy={'hand': 1}
- 146 P2 page=0 W FAULT frame=1 evict=P2/1 [0:P1/0(r=1) | 1:P2/0*(r=1)] D=4 warning=True policy={'hand': 0}
- 147 P1 page=1 R FAULT frame=0 evict=P1/0 [0:P1/1(r=1) | 1:P2/0*(r=0)] D=4 warning=True policy={'hand': 1}
- 148 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1(r=1) | 1:P2/1(r=1)] D=4 warning=True policy={'hand': 0}
- 149 P1 page=0 R FAULT frame=0 evict=P1/1 [0:P1/0(r=1) | 1:P2/1(r=0)] D=4 warning=True policy={'hand': 1}
- 150 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0(r=1) | 1:P2/0(r=1)] D=4 warning=True policy={'hand': 0}
- 151 P1 page=1 R FAULT frame=0 evict=P1/0 [0:P1/1(r=1) | 1:P2/0(r=0)] D=4 warning=True policy={'hand': 1}
- 152 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1(r=1) | 1:P2/1(r=1)] D=4 warning=True policy={'hand': 0}
- 153 P1 page=0 W FAULT frame=0 evict=P1/1 [0:P1/0*(r=1) | 1:P2/1(r=0)] D=4 warning=True policy={'hand': 1}
- 154 P2 page=0 W FAULT frame=1 evict=P2/1 [0:P1/0*(r=1) | 1:P2/0*(r=1)] D=4 warning=True policy={'hand': 0}
- 155 P1 page=1 W FAULT frame=0 evict=P1/0 [0:P1/1*(r=1) | 1:P2/0*(r=0)] D=4 warning=True policy={'hand': 1}
- 156 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1*(r=1) | 1:P2/1(r=1)] D=4 warning=True policy={'hand': 0}
- 157 P1 page=0 R FAULT frame=0 evict=P1/1 [0:P1/0(r=1) | 1:P2/1(r=0)] D=4 warning=True policy={'hand': 1}
- 158 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0(r=1) | 1:P2/0(r=1)] D=4 warning=True policy={'hand': 0}
- 159 P1 page=1 W FAULT frame=0 evict=P1/0 [0:P1/1*(r=1) | 1:P2/0(r=0)] D=4 warning=True policy={'hand': 1}
- 160 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1*(r=1) | 1:P2/1(r=1)] D=4 warning=True policy={'hand': 0}
- 161 P1 page=0 R FAULT frame=0 evict=P1/1 [0:P1/0(r=1) | 1:P2/1(r=0)] D=4 warning=True policy={'hand': 1}
- 162 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0(r=1) | 1:P2/0(r=1)] D=4 warning=True policy={'hand': 0}
- 163 P1 page=1 R FAULT frame=0 evict=P1/0 [0:P1/1(r=1) | 1:P2/0(r=0)] D=4 warning=True policy={'hand': 1}
- 164 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1(r=1) | 1:P2/1(r=1)] D=4 warning=True policy={'hand': 0}
- 165 P1 page=0 W FAULT frame=0 evict=P1/1 [0:P1/0*(r=1) | 1:P2/1(r=0)] D=4 warning=True policy={'hand': 1}
- 166 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0*(r=1) | 1:P2/0(r=1)] D=4 warning=True policy={'hand': 0}
- 167 P1 page=1 R FAULT frame=0 evict=P1/0 [0:P1/1(r=1) | 1:P2/0(r=0)] D=4 warning=True policy={'hand': 1}
- 168 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1(r=1) | 1:P2/1(r=1)] D=4 warning=True policy={'hand': 0}
- 169 P1 page=0 R FAULT frame=0 evict=P1/1 [0:P1/0(r=1) | 1:P2/1(r=0)] D=4 warning=True policy={'hand': 1}
- 170 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0(r=1) | 1:P2/0(r=1)] D=4 warning=True policy={'hand': 0}
- 171 P1 page=1 R FAULT frame=0 evict=P1/0 [0:P1/1(r=1) | 1:P2/0(r=0)] D=4 warning=True policy={'hand': 1}
- 172 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1(r=1) | 1:P2/1(r=1)] D=4 warning=True policy={'hand': 0}
- 173 P1 page=0 R FAULT frame=0 evict=P1/1 [0:P1/0(r=1) | 1:P2/1(r=0)] D=4 warning=True policy={'hand': 1}
- 174 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0(r=1) | 1:P2/0(r=1)] D=4 warning=True policy={'hand': 0}
- 175 P1 page=1 R FAULT frame=0 evict=P1/0 [0:P1/1(r=1) | 1:P2/0(r=0)] D=4 warning=True policy={'hand': 1}
- 176 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1(r=1) | 1:P2/1(r=1)] D=4 warning=True policy={'hand': 0}
- 177 P1 page=0 R FAULT frame=0 evict=P1/1 [0:P1/0(r=1) | 1:P2/1(r=0)] D=4 warning=True policy={'hand': 1}
- 178 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0(r=1) | 1:P2/0(r=1)] D=4 warning=True policy={'hand': 0}
- 179 P1 page=1 R FAULT frame=0 evict=P1/0 [0:P1/1(r=1) | 1:P2/0(r=0)] D=4 warning=True policy={'hand': 1}
- 180 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1(r=1) | 1:P2/1(r=1)] D=4 warning=True policy={'hand': 0}
- 181 P1 page=0 R FAULT frame=0 evict=P1/1 [0:P1/0(r=1) | 1:P2/1(r=0)] D=4 warning=True policy={'hand': 1}
- 182 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0(r=1) | 1:P2/0(r=1)] D=4 warning=True policy={'hand': 0}
- 183 P1 page=1 R FAULT frame=0 evict=P1/0 [0:P1/1(r=1) | 1:P2/0(r=0)] D=4 warning=True policy={'hand': 1}
- 184 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1(r=1) | 1:P2/1(r=1)] D=4 warning=True policy={'hand': 0}
- 185 P1 page=0 W FAULT frame=0 evict=P1/1 [0:P1/0*(r=1) | 1:P2/1(r=0)] D=4 warning=True policy={'hand': 1}
- 186 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0*(r=1) | 1:P2/0(r=1)] D=4 warning=True policy={'hand': 0}
- 187 P1 page=1 R FAULT frame=0 evict=P1/0 [0:P1/1(r=1) | 1:P2/0(r=0)] D=4 warning=True policy={'hand': 1}
- 188 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1(r=1) | 1:P2/1(r=1)] D=4 warning=True policy={'hand': 0}
- 189 P1 page=0 R FAULT frame=0 evict=P1/1 [0:P1/0(r=1) | 1:P2/1(r=0)] D=4 warning=True policy={'hand': 1}
- 190 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0(r=1) | 1:P2/0(r=1)] D=4 warning=True policy={'hand': 0}
- 191 P1 page=1 R FAULT frame=0 evict=P1/0 [0:P1/1(r=1) | 1:P2/0(r=0)] D=4 warning=True policy={'hand': 1}
- 192 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1(r=1) | 1:P2/1(r=1)] D=4 warning=True policy={'hand': 0}
- 193 P1 page=0 R FAULT frame=0 evict=P1/1 [0:P1/0(r=1) | 1:P2/1(r=0)] D=4 warning=True policy={'hand': 1}
- 194 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0(r=1) | 1:P2/0(r=1)] D=4 warning=True policy={'hand': 0}
- 195 P1 page=1 W FAULT frame=0 evict=P1/0 [0:P1/1*(r=1) | 1:P2/0(r=0)] D=4 warning=True policy={'hand': 1}
- 196 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1*(r=1) | 1:P2/1(r=1)] D=4 warning=True policy={'hand': 0}
- 197 P1 page=0 W FAULT frame=0 evict=P1/1 [0:P1/0*(r=1) | 1:P2/1(r=0)] D=4 warning=True policy={'hand': 1}
- 198 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0*(r=1) | 1:P2/0(r=1)] D=4 warning=True policy={'hand': 0}
- 199 P1 page=1 R FAULT frame=0 evict=P1/0 [0:P1/1(r=1) | 1:P2/0(r=0)] D=4 warning=True policy={'hand': 1}
- 200 P2 page=1 W FAULT frame=1 evict=P2/0 [0:P1/1(r=1) | 1:P2/1*(r=1)] D=4 warning=True policy={'hand': 0}
- 201 P1 page=0 R FAULT frame=0 evict=P1/1 [0:P1/0(r=1) | 1:P2/1*(r=0)] D=4 warning=True policy={'hand': 1}
- 202 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0(r=1) | 1:P2/0(r=1)] D=4 warning=True policy={'hand': 0}
- 203 P1 page=1 R FAULT frame=0 evict=P1/0 [0:P1/1(r=1) | 1:P2/0(r=0)] D=4 warning=True policy={'hand': 1}
- 204 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1(r=1) | 1:P2/1(r=1)] D=4 warning=True policy={'hand': 0}
- 205 P1 page=0 W FAULT frame=0 evict=P1/1 [0:P1/0*(r=1) | 1:P2/1(r=0)] D=4 warning=True policy={'hand': 1}
- 206 P2 page=0 W FAULT frame=1 evict=P2/1 [0:P1/0*(r=1) | 1:P2/0*(r=1)] D=4 warning=True policy={'hand': 0}
- 207 P1 page=1 R FAULT frame=0 evict=P1/0 [0:P1/1(r=1) | 1:P2/0*(r=0)] D=4 warning=True policy={'hand': 1}
- 208 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1(r=1) | 1:P2/1(r=1)] D=4 warning=True policy={'hand': 0}
- 209 P1 page=0 W FAULT frame=0 evict=P1/1 [0:P1/0*(r=1) | 1:P2/1(r=0)] D=4 warning=True policy={'hand': 1}
- 210 P2 page=0 W FAULT frame=1 evict=P2/1 [0:P1/0*(r=1) | 1:P2/0*(r=1)] D=4 warning=True policy={'hand': 0}
- 211 P1 page=1 R FAULT frame=0 evict=P1/0 [0:P1/1(r=1) | 1:P2/0*(r=0)] D=4 warning=True policy={'hand': 1}
- 212 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1(r=1) | 1:P2/1(r=1)] D=4 warning=True policy={'hand': 0}
- 213 P1 page=0 R FAULT frame=0 evict=P1/1 [0:P1/0(r=1) | 1:P2/1(r=0)] D=4 warning=True policy={'hand': 1}
- 214 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0(r=1) | 1:P2/0(r=1)] D=4 warning=True policy={'hand': 0}
- 215 P1 page=1 R FAULT frame=0 evict=P1/0 [0:P1/1(r=1) | 1:P2/0(r=0)] D=4 warning=True policy={'hand': 1}
- 216 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1(r=1) | 1:P2/1(r=1)] D=4 warning=True policy={'hand': 0}
- 217 P1 page=0 W FAULT frame=0 evict=P1/1 [0:P1/0*(r=1) | 1:P2/1(r=0)] D=4 warning=True policy={'hand': 1}
- 218 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0*(r=1) | 1:P2/0(r=1)] D=4 warning=True policy={'hand': 0}
- 219 P1 page=1 R FAULT frame=0 evict=P1/0 [0:P1/1(r=1) | 1:P2/0(r=0)] D=4 warning=True policy={'hand': 1}
- 220 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1(r=1) | 1:P2/1(r=1)] D=4 warning=True policy={'hand': 0}
- 221 P1 page=0 R FAULT frame=0 evict=P1/1 [0:P1/0(r=1) | 1:P2/1(r=0)] D=4 warning=True policy={'hand': 1}
- 222 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0(r=1) | 1:P2/0(r=1)] D=4 warning=True policy={'hand': 0}
- 223 P1 page=1 R FAULT frame=0 evict=P1/0 [0:P1/1(r=1) | 1:P2/0(r=0)] D=4 warning=True policy={'hand': 1}
- 224 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1(r=1) | 1:P2/1(r=1)] D=4 warning=True policy={'hand': 0}
- 225 P1 page=0 W FAULT frame=0 evict=P1/1 [0:P1/0*(r=1) | 1:P2/1(r=0)] D=4 warning=True policy={'hand': 1}
- 226 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0*(r=1) | 1:P2/0(r=1)] D=4 warning=True policy={'hand': 0}
- 227 P1 page=1 R FAULT frame=0 evict=P1/0 [0:P1/1(r=1) | 1:P2/0(r=0)] D=4 warning=True policy={'hand': 1}
- 228 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1(r=1) | 1:P2/1(r=1)] D=4 warning=True policy={'hand': 0}
- 229 P1 page=0 R FAULT frame=0 evict=P1/1 [0:P1/0(r=1) | 1:P2/1(r=0)] D=4 warning=True policy={'hand': 1}
- 230 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0(r=1) | 1:P2/0(r=1)] D=4 warning=True policy={'hand': 0}
- 231 P1 page=1 W FAULT frame=0 evict=P1/0 [0:P1/1*(r=1) | 1:P2/0(r=0)] D=4 warning=True policy={'hand': 1}
- 232 P2 page=1 W FAULT frame=1 evict=P2/0 [0:P1/1*(r=1) | 1:P2/1*(r=1)] D=4 warning=True policy={'hand': 0}
- 233 P1 page=0 R FAULT frame=0 evict=P1/1 [0:P1/0(r=1) | 1:P2/1*(r=0)] D=4 warning=True policy={'hand': 1}
- 234 P2 page=0 W FAULT frame=1 evict=P2/1 [0:P1/0(r=1) | 1:P2/0*(r=1)] D=4 warning=True policy={'hand': 0}
- 235 P1 page=1 W FAULT frame=0 evict=P1/0 [0:P1/1*(r=1) | 1:P2/0*(r=0)] D=4 warning=True policy={'hand': 1}
- 236 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1*(r=1) | 1:P2/1(r=1)] D=4 warning=True policy={'hand': 0}
- 237 P1 page=0 R FAULT frame=0 evict=P1/1 [0:P1/0(r=1) | 1:P2/1(r=0)] D=4 warning=True policy={'hand': 1}
- 238 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0(r=1) | 1:P2/0(r=1)] D=4 warning=True policy={'hand': 0}
- 239 P1 page=1 R FAULT frame=0 evict=P1/0 [0:P1/1(r=1) | 1:P2/0(r=0)] D=4 warning=True policy={'hand': 1}
+   1 P1 page=0 R FAULT frame=0 [0:P1/0(r=1) | 1:empty] D=1 warning=off policy=hand=1
+   2 P2 page=0 R FAULT frame=1 [0:P1/0(r=1) | 1:P2/0(r=1)] D=2 warning=off policy=hand=0
+   3 P1 page=1 R FAULT frame=0 evict=P1/0 [0:P1/1(r=1) | 1:P2/0(r=0)] D=3 warning=off policy=hand=1
+   4 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1(r=1) | 1:P2/1(r=1)] D=4 warning=off policy=hand=0
+   5 P1 page=0 R FAULT frame=0 evict=P1/1 [0:P1/0(r=1) | 1:P2/1(r=0)] D=4 warning=off policy=hand=1
+   6 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0(r=1) | 1:P2/0(r=1)] D=4 warning=off policy=hand=0
+   7 P1 page=1 W FAULT frame=0 evict=P1/0 [0:P1/1*(r=1) | 1:P2/0(r=0)] D=4 warning=off policy=hand=1
+   8 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1*(r=1) | 1:P2/1(r=1)] D=4 warning=off policy=hand=0
+   9 P1 page=0 R FAULT frame=0 evict=P1/1 [0:P1/0(r=1) | 1:P2/1(r=0)] D=4 warning=off policy=hand=1
+  10 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0(r=1) | 1:P2/0(r=1)] D=4 warning=off policy=hand=0
+  11 P1 page=1 W FAULT frame=0 evict=P1/0 [0:P1/1*(r=1) | 1:P2/0(r=0)] D=4 warning=off policy=hand=1
+  12 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1*(r=1) | 1:P2/1(r=1)] D=4 warning=off policy=hand=0
+  13 P1 page=0 W FAULT frame=0 evict=P1/1 [0:P1/0*(r=1) | 1:P2/1(r=0)] D=4 warning=off policy=hand=1
+  14 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0*(r=1) | 1:P2/0(r=1)] D=4 warning=off policy=hand=0
+  15 P1 page=1 R FAULT frame=0 evict=P1/0 [0:P1/1(r=1) | 1:P2/0(r=0)] D=4 warning=off policy=hand=1
+  16 P2 page=1 W FAULT frame=1 evict=P2/0 [0:P1/1(r=1) | 1:P2/1*(r=1)] D=4 warning=off policy=hand=0
+  17 P1 page=0 R FAULT frame=0 evict=P1/1 [0:P1/0(r=1) | 1:P2/1*(r=0)] D=4 warning=off policy=hand=1
+  18 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0(r=1) | 1:P2/0(r=1)] D=4 warning=off policy=hand=0
+  19 P1 page=1 R FAULT frame=0 evict=P1/0 [0:P1/1(r=1) | 1:P2/0(r=0)] D=4 warning=off policy=hand=1
+  20 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1(r=1) | 1:P2/1(r=1)] D=4 warning=off policy=hand=0
+  21 P1 page=0 W FAULT frame=0 evict=P1/1 [0:P1/0*(r=1) | 1:P2/1(r=0)] D=4 warning=off policy=hand=1
+  22 P2 page=0 W FAULT frame=1 evict=P2/1 [0:P1/0*(r=1) | 1:P2/0*(r=1)] D=4 warning=off policy=hand=0
+  23 P1 page=1 R FAULT frame=0 evict=P1/0 [0:P1/1(r=1) | 1:P2/0*(r=0)] D=4 warning=off policy=hand=1
+  24 P2 page=1 W FAULT frame=1 evict=P2/0 [0:P1/1(r=1) | 1:P2/1*(r=1)] D=4 warning=off policy=hand=0
+  25 P1 page=0 W FAULT frame=0 evict=P1/1 [0:P1/0*(r=1) | 1:P2/1*(r=0)] D=4 warning=off policy=hand=1
+  26 P2 page=0 W FAULT frame=1 evict=P2/1 [0:P1/0*(r=1) | 1:P2/0*(r=1)] D=4 warning=off policy=hand=0
+  27 P1 page=1 W FAULT frame=0 evict=P1/0 [0:P1/1*(r=1) | 1:P2/0*(r=0)] D=4 warning=off policy=hand=1
+  28 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1*(r=1) | 1:P2/1(r=1)] D=4 warning=off policy=hand=0
+  29 P1 page=0 R FAULT frame=0 evict=P1/1 [0:P1/0(r=1) | 1:P2/1(r=0)] D=4 warning=off policy=hand=1
+  30 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0(r=1) | 1:P2/0(r=1)] D=4 warning=off policy=hand=0
+  31 P1 page=1 R FAULT frame=0 evict=P1/0 [0:P1/1(r=1) | 1:P2/0(r=0)] D=4 warning=off policy=hand=1
+  32 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1(r=1) | 1:P2/1(r=1)] D=4 warning=off policy=hand=0
+  33 P1 page=0 R FAULT frame=0 evict=P1/1 [0:P1/0(r=1) | 1:P2/1(r=0)] D=4 warning=off policy=hand=1
+  34 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0(r=1) | 1:P2/0(r=1)] D=4 warning=off policy=hand=0
+  35 P1 page=1 R FAULT frame=0 evict=P1/0 [0:P1/1(r=1) | 1:P2/0(r=0)] D=4 warning=off policy=hand=1
+  36 P2 page=1 W FAULT frame=1 evict=P2/0 [0:P1/1(r=1) | 1:P2/1*(r=1)] D=4 warning=off policy=hand=0
+  37 P1 page=0 R FAULT frame=0 evict=P1/1 [0:P1/0(r=1) | 1:P2/1*(r=0)] D=4 warning=off policy=hand=1
+  38 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0(r=1) | 1:P2/0(r=1)] D=4 warning=off policy=hand=0
+  39 P1 page=1 R FAULT frame=0 evict=P1/0 [0:P1/1(r=1) | 1:P2/0(r=0)] D=4 warning=on policy=hand=1
+  40 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1(r=1) | 1:P2/1(r=1)] D=4 warning=on policy=hand=0
+  41 P1 page=0 R FAULT frame=0 evict=P1/1 [0:P1/0(r=1) | 1:P2/1(r=0)] D=4 warning=on policy=hand=1
+  42 P2 page=0 W FAULT frame=1 evict=P2/1 [0:P1/0(r=1) | 1:P2/0*(r=1)] D=4 warning=on policy=hand=0
+  43 P1 page=1 W FAULT frame=0 evict=P1/0 [0:P1/1*(r=1) | 1:P2/0*(r=0)] D=4 warning=on policy=hand=1
+  44 P2 page=1 W FAULT frame=1 evict=P2/0 [0:P1/1*(r=1) | 1:P2/1*(r=1)] D=4 warning=on policy=hand=0
+  45 P1 page=0 R FAULT frame=0 evict=P1/1 [0:P1/0(r=1) | 1:P2/1*(r=0)] D=4 warning=on policy=hand=1
+  46 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0(r=1) | 1:P2/0(r=1)] D=4 warning=on policy=hand=0
+  47 P1 page=1 R FAULT frame=0 evict=P1/0 [0:P1/1(r=1) | 1:P2/0(r=0)] D=4 warning=on policy=hand=1
+  48 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1(r=1) | 1:P2/1(r=1)] D=4 warning=on policy=hand=0
+  49 P1 page=0 R FAULT frame=0 evict=P1/1 [0:P1/0(r=1) | 1:P2/1(r=0)] D=4 warning=on policy=hand=1
+  50 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0(r=1) | 1:P2/0(r=1)] D=4 warning=on policy=hand=0
+  51 P1 page=1 W FAULT frame=0 evict=P1/0 [0:P1/1*(r=1) | 1:P2/0(r=0)] D=4 warning=on policy=hand=1
+  52 P2 page=1 W FAULT frame=1 evict=P2/0 [0:P1/1*(r=1) | 1:P2/1*(r=1)] D=4 warning=on policy=hand=0
+  53 P1 page=0 R FAULT frame=0 evict=P1/1 [0:P1/0(r=1) | 1:P2/1*(r=0)] D=4 warning=on policy=hand=1
+  54 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0(r=1) | 1:P2/0(r=1)] D=4 warning=on policy=hand=0
+  55 P1 page=1 R FAULT frame=0 evict=P1/0 [0:P1/1(r=1) | 1:P2/0(r=0)] D=4 warning=on policy=hand=1
+  56 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1(r=1) | 1:P2/1(r=1)] D=4 warning=on policy=hand=0
+  57 P1 page=0 W FAULT frame=0 evict=P1/1 [0:P1/0*(r=1) | 1:P2/1(r=0)] D=4 warning=on policy=hand=1
+  58 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0*(r=1) | 1:P2/0(r=1)] D=4 warning=on policy=hand=0
+  59 P1 page=1 R FAULT frame=0 evict=P1/0 [0:P1/1(r=1) | 1:P2/0(r=0)] D=4 warning=on policy=hand=1
+  60 P2 page=1 W FAULT frame=1 evict=P2/0 [0:P1/1(r=1) | 1:P2/1*(r=1)] D=4 warning=on policy=hand=0
+  61 P1 page=0 W FAULT frame=0 evict=P1/1 [0:P1/0*(r=1) | 1:P2/1*(r=0)] D=4 warning=on policy=hand=1
+  62 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0*(r=1) | 1:P2/0(r=1)] D=4 warning=on policy=hand=0
+  63 P1 page=1 R FAULT frame=0 evict=P1/0 [0:P1/1(r=1) | 1:P2/0(r=0)] D=4 warning=on policy=hand=1
+  64 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1(r=1) | 1:P2/1(r=1)] D=4 warning=on policy=hand=0
+  65 P1 page=0 W FAULT frame=0 evict=P1/1 [0:P1/0*(r=1) | 1:P2/1(r=0)] D=4 warning=on policy=hand=1
+  66 P2 page=0 W FAULT frame=1 evict=P2/1 [0:P1/0*(r=1) | 1:P2/0*(r=1)] D=4 warning=on policy=hand=0
+  67 P1 page=1 W FAULT frame=0 evict=P1/0 [0:P1/1*(r=1) | 1:P2/0*(r=0)] D=4 warning=on policy=hand=1
+  68 P2 page=1 W FAULT frame=1 evict=P2/0 [0:P1/1*(r=1) | 1:P2/1*(r=1)] D=4 warning=on policy=hand=0
+  69 P1 page=0 R FAULT frame=0 evict=P1/1 [0:P1/0(r=1) | 1:P2/1*(r=0)] D=4 warning=on policy=hand=1
+  70 P2 page=0 W FAULT frame=1 evict=P2/1 [0:P1/0(r=1) | 1:P2/0*(r=1)] D=4 warning=on policy=hand=0
+  71 P1 page=1 R FAULT frame=0 evict=P1/0 [0:P1/1(r=1) | 1:P2/0*(r=0)] D=4 warning=on policy=hand=1
+  72 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1(r=1) | 1:P2/1(r=1)] D=4 warning=on policy=hand=0
+  73 P1 page=0 W FAULT frame=0 evict=P1/1 [0:P1/0*(r=1) | 1:P2/1(r=0)] D=4 warning=on policy=hand=1
+  74 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0*(r=1) | 1:P2/0(r=1)] D=4 warning=on policy=hand=0
+  75 P1 page=1 W FAULT frame=0 evict=P1/0 [0:P1/1*(r=1) | 1:P2/0(r=0)] D=4 warning=on policy=hand=1
+  76 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1*(r=1) | 1:P2/1(r=1)] D=4 warning=on policy=hand=0
+  77 P1 page=0 W FAULT frame=0 evict=P1/1 [0:P1/0*(r=1) | 1:P2/1(r=0)] D=4 warning=on policy=hand=1
+  78 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0*(r=1) | 1:P2/0(r=1)] D=4 warning=on policy=hand=0
+  79 P1 page=1 W FAULT frame=0 evict=P1/0 [0:P1/1*(r=1) | 1:P2/0(r=0)] D=4 warning=on policy=hand=1
+  80 P2 page=1 W FAULT frame=1 evict=P2/0 [0:P1/1*(r=1) | 1:P2/1*(r=1)] D=4 warning=on policy=hand=0
+  81 P1 page=0 R FAULT frame=0 evict=P1/1 [0:P1/0(r=1) | 1:P2/1*(r=0)] D=4 warning=on policy=hand=1
+  82 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0(r=1) | 1:P2/0(r=1)] D=4 warning=on policy=hand=0
+  83 P1 page=1 R FAULT frame=0 evict=P1/0 [0:P1/1(r=1) | 1:P2/0(r=0)] D=4 warning=on policy=hand=1
+  84 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1(r=1) | 1:P2/1(r=1)] D=4 warning=on policy=hand=0
+  85 P1 page=0 W FAULT frame=0 evict=P1/1 [0:P1/0*(r=1) | 1:P2/1(r=0)] D=4 warning=on policy=hand=1
+  86 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0*(r=1) | 1:P2/0(r=1)] D=4 warning=on policy=hand=0
+  87 P1 page=1 R FAULT frame=0 evict=P1/0 [0:P1/1(r=1) | 1:P2/0(r=0)] D=4 warning=on policy=hand=1
+  88 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1(r=1) | 1:P2/1(r=1)] D=4 warning=on policy=hand=0
+  89 P1 page=0 W FAULT frame=0 evict=P1/1 [0:P1/0*(r=1) | 1:P2/1(r=0)] D=4 warning=on policy=hand=1
+  90 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0*(r=1) | 1:P2/0(r=1)] D=4 warning=on policy=hand=0
+  91 P1 page=1 W FAULT frame=0 evict=P1/0 [0:P1/1*(r=1) | 1:P2/0(r=0)] D=4 warning=on policy=hand=1
+  92 P2 page=1 W FAULT frame=1 evict=P2/0 [0:P1/1*(r=1) | 1:P2/1*(r=1)] D=4 warning=on policy=hand=0
+  93 P1 page=0 R FAULT frame=0 evict=P1/1 [0:P1/0(r=1) | 1:P2/1*(r=0)] D=4 warning=on policy=hand=1
+  94 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0(r=1) | 1:P2/0(r=1)] D=4 warning=on policy=hand=0
+  95 P1 page=1 W FAULT frame=0 evict=P1/0 [0:P1/1*(r=1) | 1:P2/0(r=0)] D=4 warning=on policy=hand=1
+  96 P2 page=1 W FAULT frame=1 evict=P2/0 [0:P1/1*(r=1) | 1:P2/1*(r=1)] D=4 warning=on policy=hand=0
+  97 P1 page=0 W FAULT frame=0 evict=P1/1 [0:P1/0*(r=1) | 1:P2/1*(r=0)] D=4 warning=on policy=hand=1
+  98 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0*(r=1) | 1:P2/0(r=1)] D=4 warning=on policy=hand=0
+  99 P1 page=1 W FAULT frame=0 evict=P1/0 [0:P1/1*(r=1) | 1:P2/0(r=0)] D=4 warning=on policy=hand=1
+ 100 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1*(r=1) | 1:P2/1(r=1)] D=4 warning=on policy=hand=0
+ 101 P1 page=0 R FAULT frame=0 evict=P1/1 [0:P1/0(r=1) | 1:P2/1(r=0)] D=4 warning=on policy=hand=1
+ 102 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0(r=1) | 1:P2/0(r=1)] D=4 warning=on policy=hand=0
+ 103 P1 page=1 R FAULT frame=0 evict=P1/0 [0:P1/1(r=1) | 1:P2/0(r=0)] D=4 warning=on policy=hand=1
+ 104 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1(r=1) | 1:P2/1(r=1)] D=4 warning=on policy=hand=0
+ 105 P1 page=0 R FAULT frame=0 evict=P1/1 [0:P1/0(r=1) | 1:P2/1(r=0)] D=4 warning=on policy=hand=1
+ 106 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0(r=1) | 1:P2/0(r=1)] D=4 warning=on policy=hand=0
+ 107 P1 page=1 W FAULT frame=0 evict=P1/0 [0:P1/1*(r=1) | 1:P2/0(r=0)] D=4 warning=on policy=hand=1
+ 108 P2 page=1 W FAULT frame=1 evict=P2/0 [0:P1/1*(r=1) | 1:P2/1*(r=1)] D=4 warning=on policy=hand=0
+ 109 P1 page=0 R FAULT frame=0 evict=P1/1 [0:P1/0(r=1) | 1:P2/1*(r=0)] D=4 warning=on policy=hand=1
+ 110 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0(r=1) | 1:P2/0(r=1)] D=4 warning=on policy=hand=0
+ 111 P1 page=1 W FAULT frame=0 evict=P1/0 [0:P1/1*(r=1) | 1:P2/0(r=0)] D=4 warning=on policy=hand=1
+ 112 P2 page=1 W FAULT frame=1 evict=P2/0 [0:P1/1*(r=1) | 1:P2/1*(r=1)] D=4 warning=on policy=hand=0
+ 113 P1 page=0 R FAULT frame=0 evict=P1/1 [0:P1/0(r=1) | 1:P2/1*(r=0)] D=4 warning=on policy=hand=1
+ 114 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0(r=1) | 1:P2/0(r=1)] D=4 warning=on policy=hand=0
+ 115 P1 page=1 W FAULT frame=0 evict=P1/0 [0:P1/1*(r=1) | 1:P2/0(r=0)] D=4 warning=on policy=hand=1
+ 116 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1*(r=1) | 1:P2/1(r=1)] D=4 warning=on policy=hand=0
+ 117 P1 page=0 R FAULT frame=0 evict=P1/1 [0:P1/0(r=1) | 1:P2/1(r=0)] D=4 warning=on policy=hand=1
+ 118 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0(r=1) | 1:P2/0(r=1)] D=4 warning=on policy=hand=0
+ 119 P1 page=1 R FAULT frame=0 evict=P1/0 [0:P1/1(r=1) | 1:P2/0(r=0)] D=4 warning=on policy=hand=1
+ 120 P2 page=1 W FAULT frame=1 evict=P2/0 [0:P1/1(r=1) | 1:P2/1*(r=1)] D=4 warning=on policy=hand=0
+ 121 P1 page=0 W FAULT frame=0 evict=P1/1 [0:P1/0*(r=1) | 1:P2/1*(r=0)] D=4 warning=on policy=hand=1
+ 122 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0*(r=1) | 1:P2/0(r=1)] D=4 warning=on policy=hand=0
+ 123 P1 page=1 W FAULT frame=0 evict=P1/0 [0:P1/1*(r=1) | 1:P2/0(r=0)] D=4 warning=on policy=hand=1
+ 124 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1*(r=1) | 1:P2/1(r=1)] D=4 warning=on policy=hand=0
+ 125 P1 page=0 W FAULT frame=0 evict=P1/1 [0:P1/0*(r=1) | 1:P2/1(r=0)] D=4 warning=on policy=hand=1
+ 126 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0*(r=1) | 1:P2/0(r=1)] D=4 warning=on policy=hand=0
+ 127 P1 page=1 R FAULT frame=0 evict=P1/0 [0:P1/1(r=1) | 1:P2/0(r=0)] D=4 warning=on policy=hand=1
+ 128 P2 page=1 W FAULT frame=1 evict=P2/0 [0:P1/1(r=1) | 1:P2/1*(r=1)] D=4 warning=on policy=hand=0
+ 129 P1 page=0 W FAULT frame=0 evict=P1/1 [0:P1/0*(r=1) | 1:P2/1*(r=0)] D=4 warning=on policy=hand=1
+ 130 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0*(r=1) | 1:P2/0(r=1)] D=4 warning=on policy=hand=0
+ 131 P1 page=1 W FAULT frame=0 evict=P1/0 [0:P1/1*(r=1) | 1:P2/0(r=0)] D=4 warning=on policy=hand=1
+ 132 P2 page=1 W FAULT frame=1 evict=P2/0 [0:P1/1*(r=1) | 1:P2/1*(r=1)] D=4 warning=on policy=hand=0
+ 133 P1 page=0 R FAULT frame=0 evict=P1/1 [0:P1/0(r=1) | 1:P2/1*(r=0)] D=4 warning=on policy=hand=1
+ 134 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0(r=1) | 1:P2/0(r=1)] D=4 warning=on policy=hand=0
+ 135 P1 page=1 R FAULT frame=0 evict=P1/0 [0:P1/1(r=1) | 1:P2/0(r=0)] D=4 warning=on policy=hand=1
+ 136 P2 page=1 W FAULT frame=1 evict=P2/0 [0:P1/1(r=1) | 1:P2/1*(r=1)] D=4 warning=on policy=hand=0
+ 137 P1 page=0 R FAULT frame=0 evict=P1/1 [0:P1/0(r=1) | 1:P2/1*(r=0)] D=4 warning=on policy=hand=1
+ 138 P2 page=0 W FAULT frame=1 evict=P2/1 [0:P1/0(r=1) | 1:P2/0*(r=1)] D=4 warning=on policy=hand=0
+ 139 P1 page=1 W FAULT frame=0 evict=P1/0 [0:P1/1*(r=1) | 1:P2/0*(r=0)] D=4 warning=on policy=hand=1
+ 140 P2 page=1 W FAULT frame=1 evict=P2/0 [0:P1/1*(r=1) | 1:P2/1*(r=1)] D=4 warning=on policy=hand=0
+ 141 P1 page=0 R FAULT frame=0 evict=P1/1 [0:P1/0(r=1) | 1:P2/1*(r=0)] D=4 warning=on policy=hand=1
+ 142 P2 page=0 W FAULT frame=1 evict=P2/1 [0:P1/0(r=1) | 1:P2/0*(r=1)] D=4 warning=on policy=hand=0
+ 143 P1 page=1 W FAULT frame=0 evict=P1/0 [0:P1/1*(r=1) | 1:P2/0*(r=0)] D=4 warning=on policy=hand=1
+ 144 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1*(r=1) | 1:P2/1(r=1)] D=4 warning=on policy=hand=0
+ 145 P1 page=0 R FAULT frame=0 evict=P1/1 [0:P1/0(r=1) | 1:P2/1(r=0)] D=4 warning=on policy=hand=1
+ 146 P2 page=0 W FAULT frame=1 evict=P2/1 [0:P1/0(r=1) | 1:P2/0*(r=1)] D=4 warning=on policy=hand=0
+ 147 P1 page=1 R FAULT frame=0 evict=P1/0 [0:P1/1(r=1) | 1:P2/0*(r=0)] D=4 warning=on policy=hand=1
+ 148 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1(r=1) | 1:P2/1(r=1)] D=4 warning=on policy=hand=0
+ 149 P1 page=0 R FAULT frame=0 evict=P1/1 [0:P1/0(r=1) | 1:P2/1(r=0)] D=4 warning=on policy=hand=1
+ 150 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0(r=1) | 1:P2/0(r=1)] D=4 warning=on policy=hand=0
+ 151 P1 page=1 R FAULT frame=0 evict=P1/0 [0:P1/1(r=1) | 1:P2/0(r=0)] D=4 warning=on policy=hand=1
+ 152 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1(r=1) | 1:P2/1(r=1)] D=4 warning=on policy=hand=0
+ 153 P1 page=0 W FAULT frame=0 evict=P1/1 [0:P1/0*(r=1) | 1:P2/1(r=0)] D=4 warning=on policy=hand=1
+ 154 P2 page=0 W FAULT frame=1 evict=P2/1 [0:P1/0*(r=1) | 1:P2/0*(r=1)] D=4 warning=on policy=hand=0
+ 155 P1 page=1 W FAULT frame=0 evict=P1/0 [0:P1/1*(r=1) | 1:P2/0*(r=0)] D=4 warning=on policy=hand=1
+ 156 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1*(r=1) | 1:P2/1(r=1)] D=4 warning=on policy=hand=0
+ 157 P1 page=0 R FAULT frame=0 evict=P1/1 [0:P1/0(r=1) | 1:P2/1(r=0)] D=4 warning=on policy=hand=1
+ 158 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0(r=1) | 1:P2/0(r=1)] D=4 warning=on policy=hand=0
+ 159 P1 page=1 W FAULT frame=0 evict=P1/0 [0:P1/1*(r=1) | 1:P2/0(r=0)] D=4 warning=on policy=hand=1
+ 160 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1*(r=1) | 1:P2/1(r=1)] D=4 warning=on policy=hand=0
+ 161 P1 page=0 R FAULT frame=0 evict=P1/1 [0:P1/0(r=1) | 1:P2/1(r=0)] D=4 warning=on policy=hand=1
+ 162 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0(r=1) | 1:P2/0(r=1)] D=4 warning=on policy=hand=0
+ 163 P1 page=1 R FAULT frame=0 evict=P1/0 [0:P1/1(r=1) | 1:P2/0(r=0)] D=4 warning=on policy=hand=1
+ 164 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1(r=1) | 1:P2/1(r=1)] D=4 warning=on policy=hand=0
+ 165 P1 page=0 W FAULT frame=0 evict=P1/1 [0:P1/0*(r=1) | 1:P2/1(r=0)] D=4 warning=on policy=hand=1
+ 166 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0*(r=1) | 1:P2/0(r=1)] D=4 warning=on policy=hand=0
+ 167 P1 page=1 R FAULT frame=0 evict=P1/0 [0:P1/1(r=1) | 1:P2/0(r=0)] D=4 warning=on policy=hand=1
+ 168 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1(r=1) | 1:P2/1(r=1)] D=4 warning=on policy=hand=0
+ 169 P1 page=0 R FAULT frame=0 evict=P1/1 [0:P1/0(r=1) | 1:P2/1(r=0)] D=4 warning=on policy=hand=1
+ 170 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0(r=1) | 1:P2/0(r=1)] D=4 warning=on policy=hand=0
+ 171 P1 page=1 R FAULT frame=0 evict=P1/0 [0:P1/1(r=1) | 1:P2/0(r=0)] D=4 warning=on policy=hand=1
+ 172 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1(r=1) | 1:P2/1(r=1)] D=4 warning=on policy=hand=0
+ 173 P1 page=0 R FAULT frame=0 evict=P1/1 [0:P1/0(r=1) | 1:P2/1(r=0)] D=4 warning=on policy=hand=1
+ 174 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0(r=1) | 1:P2/0(r=1)] D=4 warning=on policy=hand=0
+ 175 P1 page=1 R FAULT frame=0 evict=P1/0 [0:P1/1(r=1) | 1:P2/0(r=0)] D=4 warning=on policy=hand=1
+ 176 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1(r=1) | 1:P2/1(r=1)] D=4 warning=on policy=hand=0
+ 177 P1 page=0 R FAULT frame=0 evict=P1/1 [0:P1/0(r=1) | 1:P2/1(r=0)] D=4 warning=on policy=hand=1
+ 178 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0(r=1) | 1:P2/0(r=1)] D=4 warning=on policy=hand=0
+ 179 P1 page=1 R FAULT frame=0 evict=P1/0 [0:P1/1(r=1) | 1:P2/0(r=0)] D=4 warning=on policy=hand=1
+ 180 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1(r=1) | 1:P2/1(r=1)] D=4 warning=on policy=hand=0
+ 181 P1 page=0 R FAULT frame=0 evict=P1/1 [0:P1/0(r=1) | 1:P2/1(r=0)] D=4 warning=on policy=hand=1
+ 182 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0(r=1) | 1:P2/0(r=1)] D=4 warning=on policy=hand=0
+ 183 P1 page=1 R FAULT frame=0 evict=P1/0 [0:P1/1(r=1) | 1:P2/0(r=0)] D=4 warning=on policy=hand=1
+ 184 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1(r=1) | 1:P2/1(r=1)] D=4 warning=on policy=hand=0
+ 185 P1 page=0 W FAULT frame=0 evict=P1/1 [0:P1/0*(r=1) | 1:P2/1(r=0)] D=4 warning=on policy=hand=1
+ 186 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0*(r=1) | 1:P2/0(r=1)] D=4 warning=on policy=hand=0
+ 187 P1 page=1 R FAULT frame=0 evict=P1/0 [0:P1/1(r=1) | 1:P2/0(r=0)] D=4 warning=on policy=hand=1
+ 188 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1(r=1) | 1:P2/1(r=1)] D=4 warning=on policy=hand=0
+ 189 P1 page=0 R FAULT frame=0 evict=P1/1 [0:P1/0(r=1) | 1:P2/1(r=0)] D=4 warning=on policy=hand=1
+ 190 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0(r=1) | 1:P2/0(r=1)] D=4 warning=on policy=hand=0
+ 191 P1 page=1 R FAULT frame=0 evict=P1/0 [0:P1/1(r=1) | 1:P2/0(r=0)] D=4 warning=on policy=hand=1
+ 192 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1(r=1) | 1:P2/1(r=1)] D=4 warning=on policy=hand=0
+ 193 P1 page=0 R FAULT frame=0 evict=P1/1 [0:P1/0(r=1) | 1:P2/1(r=0)] D=4 warning=on policy=hand=1
+ 194 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0(r=1) | 1:P2/0(r=1)] D=4 warning=on policy=hand=0
+ 195 P1 page=1 W FAULT frame=0 evict=P1/0 [0:P1/1*(r=1) | 1:P2/0(r=0)] D=4 warning=on policy=hand=1
+ 196 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1*(r=1) | 1:P2/1(r=1)] D=4 warning=on policy=hand=0
+ 197 P1 page=0 W FAULT frame=0 evict=P1/1 [0:P1/0*(r=1) | 1:P2/1(r=0)] D=4 warning=on policy=hand=1
+ 198 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0*(r=1) | 1:P2/0(r=1)] D=4 warning=on policy=hand=0
+ 199 P1 page=1 R FAULT frame=0 evict=P1/0 [0:P1/1(r=1) | 1:P2/0(r=0)] D=4 warning=on policy=hand=1
+ 200 P2 page=1 W FAULT frame=1 evict=P2/0 [0:P1/1(r=1) | 1:P2/1*(r=1)] D=4 warning=on policy=hand=0
+ 201 P1 page=0 R FAULT frame=0 evict=P1/1 [0:P1/0(r=1) | 1:P2/1*(r=0)] D=4 warning=on policy=hand=1
+ 202 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0(r=1) | 1:P2/0(r=1)] D=4 warning=on policy=hand=0
+ 203 P1 page=1 R FAULT frame=0 evict=P1/0 [0:P1/1(r=1) | 1:P2/0(r=0)] D=4 warning=on policy=hand=1
+ 204 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1(r=1) | 1:P2/1(r=1)] D=4 warning=on policy=hand=0
+ 205 P1 page=0 W FAULT frame=0 evict=P1/1 [0:P1/0*(r=1) | 1:P2/1(r=0)] D=4 warning=on policy=hand=1
+ 206 P2 page=0 W FAULT frame=1 evict=P2/1 [0:P1/0*(r=1) | 1:P2/0*(r=1)] D=4 warning=on policy=hand=0
+ 207 P1 page=1 R FAULT frame=0 evict=P1/0 [0:P1/1(r=1) | 1:P2/0*(r=0)] D=4 warning=on policy=hand=1
+ 208 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1(r=1) | 1:P2/1(r=1)] D=4 warning=on policy=hand=0
+ 209 P1 page=0 W FAULT frame=0 evict=P1/1 [0:P1/0*(r=1) | 1:P2/1(r=0)] D=4 warning=on policy=hand=1
+ 210 P2 page=0 W FAULT frame=1 evict=P2/1 [0:P1/0*(r=1) | 1:P2/0*(r=1)] D=4 warning=on policy=hand=0
+ 211 P1 page=1 R FAULT frame=0 evict=P1/0 [0:P1/1(r=1) | 1:P2/0*(r=0)] D=4 warning=on policy=hand=1
+ 212 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1(r=1) | 1:P2/1(r=1)] D=4 warning=on policy=hand=0
+ 213 P1 page=0 R FAULT frame=0 evict=P1/1 [0:P1/0(r=1) | 1:P2/1(r=0)] D=4 warning=on policy=hand=1
+ 214 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0(r=1) | 1:P2/0(r=1)] D=4 warning=on policy=hand=0
+ 215 P1 page=1 R FAULT frame=0 evict=P1/0 [0:P1/1(r=1) | 1:P2/0(r=0)] D=4 warning=on policy=hand=1
+ 216 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1(r=1) | 1:P2/1(r=1)] D=4 warning=on policy=hand=0
+ 217 P1 page=0 W FAULT frame=0 evict=P1/1 [0:P1/0*(r=1) | 1:P2/1(r=0)] D=4 warning=on policy=hand=1
+ 218 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0*(r=1) | 1:P2/0(r=1)] D=4 warning=on policy=hand=0
+ 219 P1 page=1 R FAULT frame=0 evict=P1/0 [0:P1/1(r=1) | 1:P2/0(r=0)] D=4 warning=on policy=hand=1
+ 220 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1(r=1) | 1:P2/1(r=1)] D=4 warning=on policy=hand=0
+ 221 P1 page=0 R FAULT frame=0 evict=P1/1 [0:P1/0(r=1) | 1:P2/1(r=0)] D=4 warning=on policy=hand=1
+ 222 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0(r=1) | 1:P2/0(r=1)] D=4 warning=on policy=hand=0
+ 223 P1 page=1 R FAULT frame=0 evict=P1/0 [0:P1/1(r=1) | 1:P2/0(r=0)] D=4 warning=on policy=hand=1
+ 224 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1(r=1) | 1:P2/1(r=1)] D=4 warning=on policy=hand=0
+ 225 P1 page=0 W FAULT frame=0 evict=P1/1 [0:P1/0*(r=1) | 1:P2/1(r=0)] D=4 warning=on policy=hand=1
+ 226 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0*(r=1) | 1:P2/0(r=1)] D=4 warning=on policy=hand=0
+ 227 P1 page=1 R FAULT frame=0 evict=P1/0 [0:P1/1(r=1) | 1:P2/0(r=0)] D=4 warning=on policy=hand=1
+ 228 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1(r=1) | 1:P2/1(r=1)] D=4 warning=on policy=hand=0
+ 229 P1 page=0 R FAULT frame=0 evict=P1/1 [0:P1/0(r=1) | 1:P2/1(r=0)] D=4 warning=on policy=hand=1
+ 230 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0(r=1) | 1:P2/0(r=1)] D=4 warning=on policy=hand=0
+ 231 P1 page=1 W FAULT frame=0 evict=P1/0 [0:P1/1*(r=1) | 1:P2/0(r=0)] D=4 warning=on policy=hand=1
+ 232 P2 page=1 W FAULT frame=1 evict=P2/0 [0:P1/1*(r=1) | 1:P2/1*(r=1)] D=4 warning=on policy=hand=0
+ 233 P1 page=0 R FAULT frame=0 evict=P1/1 [0:P1/0(r=1) | 1:P2/1*(r=0)] D=4 warning=on policy=hand=1
+ 234 P2 page=0 W FAULT frame=1 evict=P2/1 [0:P1/0(r=1) | 1:P2/0*(r=1)] D=4 warning=on policy=hand=0
+ 235 P1 page=1 W FAULT frame=0 evict=P1/0 [0:P1/1*(r=1) | 1:P2/0*(r=0)] D=4 warning=on policy=hand=1
+ 236 P2 page=1 R FAULT frame=1 evict=P2/0 [0:P1/1*(r=1) | 1:P2/1(r=1)] D=4 warning=on policy=hand=0
+ 237 P1 page=0 R FAULT frame=0 evict=P1/1 [0:P1/0(r=1) | 1:P2/1(r=0)] D=4 warning=on policy=hand=1
+ 238 P2 page=0 R FAULT frame=1 evict=P2/1 [0:P1/0(r=1) | 1:P2/0(r=1)] D=4 warning=on policy=hand=0
+ 239 P1 page=1 R FAULT frame=0 evict=P1/0 [0:P1/1(r=1) | 1:P2/0(r=0)] D=4 warning=on policy=hand=1
      COMPLETE P1: freed=[0] flushes=0 D_after=2
- 240 P2 page=1 R FAULT frame=0 [0:P2/1(r=1) | 1:P2/0(r=0)] D=2 warning=False policy={'hand': 1}
+ 240 P2 page=1 R FAULT frame=0 [0:P2/1(r=1) | 1:P2/0(r=0)] D=2 warning=off policy=hand=1
      COMPLETE P2: freed=[0, 1] flushes=0 D_after=0

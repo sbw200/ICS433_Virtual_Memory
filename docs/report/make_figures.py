@@ -1,4 +1,4 @@
-"""Build the report-only figures from the saved results (run after run_demo.py).
+"""Build the report-only figures from the saved results (run after run_demo.sh / run_demo.ps1).
 
 Usage (from the project root):  python docs/report/make_figures.py
 """
@@ -48,19 +48,19 @@ def architecture():
     for y, label in [(5.85, "Input layer"), (4.35, "Control layer"), (2.6, "Simulation core"), (0.75, "Reporting layer")]:
         ax.text(0.05, y, label, rotation=90, ha="left", va="center", fontsize=8, color="#666666")
     box(ax, 2.1, 5.85, 2.9, 0.8, "CSV trace file\npid,page,op", "#fff6e0", "#b9770e")
-    box(ax, 5.2, 5.85, 2.7, 0.8, "workloads.py\nseeded generator\n(cyclic, phase, skewed, anomaly)", "#fff6e0", "#b9770e", size=8)
-    box(ax, 8.3, 5.85, 2.5, 0.8, "Command line\nrun / compare / generate", "#fff6e0", "#b9770e", size=8.5)
-    box(ax, 2.1, 4.35, 2.9, 0.8, "traceio.py\nstrict validation\n(all rows before simulation)", size=8)
-    box(ax, 6.7, 4.35, 4.4, 0.8, "cli.py  (argparse)\nargument checks, exit status 2 on error,\ndispatch to engine or experiment runner", size=8)
+    box(ax, 5.2, 5.85, 2.7, 0.8, "workload.c + rng.c\nseeded generator\n(cyclic, phase, skewed, anomaly)", "#fff6e0", "#b9770e", size=8)
+    box(ax, 8.3, 5.85, 2.5, 0.8, "Command line\nrun / compare /\ngenerate / bench", "#fff6e0", "#b9770e", size=8.5)
+    box(ax, 2.1, 4.35, 2.9, 0.8, "trace.c\nstrict validation\n(all rows before simulation)", size=8)
+    box(ax, 6.7, 4.35, 4.4, 0.8, "cli.c\nargument checks, exit status 2 on error,\nrun / compare / generate / bench", size=8)
     box(ax, 4.0, 2.6, 3.6, 1.5, "", "#eef7ee", "#2e8b57")
-    ax.text(4.0, 3.15, "engine.py: simulate()", ha="center", fontsize=9.5, fontweight="bold")
-    ax.text(4.0, 2.5, "frame table (list of Frame | None)\npage table  {(pid, page) -> frame}\nper-process Counters, dirty/ref bits\nprocess completion + invariant checks",
+    ax.text(4.0, 3.15, "engine.c: simulate()", ha="center", fontsize=9.5, fontweight="bold")
+    ax.text(4.0, 2.5, "frame table (array of Frame)\nsearched by (pid, page)\nper-process Counters, dirty/ref bits\nprocess completion + invariant checks",
             ha="center", va="center", fontsize=8)
-    box(ax, 8.4, 3.1, 2.6, 0.75, "policies.py\nFIFO / LRU (OrderedDict)\nClock (hand + ref bits)", "#eef7ee", "#2e8b57", size=8)
-    box(ax, 8.4, 2.0, 2.6, 0.75, "analysis.py\nWorkingSets: per-PID windows,\ndemand D, warnings", "#eef7ee", "#2e8b57", size=8)
-    box(ax, 1.15, 2.6, 1.5, 0.9, "model.py\nReference\nFrame\nCounters", "#eef7ee", "#2e8b57", size=8)
-    box(ax, 3.2, 0.75, 3.6, 0.85, "output.py\nsummary.json/csv, processes.csv,\nevents.csv, warnings.csv, trace.txt", "#f4ecf7", "#7d3c98", size=8)
-    box(ax, 7.6, 0.75, 3.8, 0.85, "experiments.py\ncompare all policies x frame counts,\nFIFO anomaly check, PNG charts", "#f4ecf7", "#7d3c98", size=8)
+    box(ax, 8.4, 3.1, 2.6, 0.75, "policy.c\nFIFO / LRU (smallest stamp)\nClock (hand + ref bits)", "#eef7ee", "#2e8b57", size=8)
+    box(ax, 8.4, 2.0, 2.6, 0.75, "analysis.c\nWorkingSets: per-PID windows,\ndemand D, warnings", "#eef7ee", "#2e8b57", size=8)
+    box(ax, 1.15, 2.6, 1.5, 0.9, "vmsim.h\nRef, Frame\nMemory\nCounters", "#eef7ee", "#2e8b57", size=8)
+    box(ax, 3.2, 0.75, 3.6, 0.85, "output.c\nsummary.json/csv, processes.csv, events.csv,\npressure.csv, warnings.csv, trace.txt", "#f4ecf7", "#7d3c98", size=8)
+    box(ax, 7.6, 0.75, 3.8, 0.85, "cli.c compare + visualize.py\nall policies x frame counts, FIFO\nanomaly check; Python draws PNG charts", "#f4ecf7", "#7d3c98", size=8)
     arrow(ax, 2.1, 5.45, 2.1, 4.75)
     arrow(ax, 5.2, 5.45, 3.4, 4.75, "saved trace", offset=(0.15, 0.05))
     arrow(ax, 8.3, 5.45, 7.6, 4.75)
@@ -84,21 +84,21 @@ def workflow():
     c = 4.2
     step = "#e8f0fb"
     dec = "#fff6e0"
-    box(ax, c, 11.7, 3.2, 0.5, "Start: python -m vmsim run ...", "#dddddd", "#555555", bold=True)
+    box(ax, c, 11.7, 3.2, 0.5, "Start: vmsim run ...", "#dddddd", "#555555", bold=True)
     box(ax, c, 10.85, 4.4, 0.7, "Validate arguments and the whole CSV trace\n(header, 3 fields, digits, R/W)", step)
     box(ax, 8.4, 10.85, 2.6, 0.7, "Print error naming row/argument\nexit status 2, no output files", "#fbe3e3", "#c0392b", size=8)
-    box(ax, c, 9.95, 4.4, 0.6, "Initialise empty frames, page table, policy,\ncounters, per-PID windows; precompute last refs", step, size=8.5)
-    box(ax, c, 9.05, 3.6, 0.6, "Next reference (pid, page, op)\nlook up (pid, page) in page table", dec, "#b9770e", size=8.5)
+    box(ax, c, 9.95, 4.4, 0.6, "Initialise empty frames, policy state,\ncounters, per-PID windows; precompute last refs", step, size=8.5)
+    box(ax, c, 9.05, 3.6, 0.6, "Next reference (pid, page, op)\nsearch frames for (pid, page)", dec, "#b9770e", size=8.5)
     # hit branch (left) and fault branch (right)
-    box(ax, 1.65, 7.95, 2.3, 0.95, "HIT\nset reference bit;\nW sets dirty;\nLRU moves to MRU end", "#eef7ee", "#2e8b57", size=8)
+    box(ax, 1.65, 7.95, 2.3, 0.95, "HIT\nset reference bit;\nW sets dirty;\nLRU renews stamp", "#eef7ee", "#2e8b57", size=8)
     box(ax, 6.2, 8.05, 3.4, 0.7, "FAULT: count fault + page-in\nfree frame available?", dec, "#b9770e", size=8.5)
     box(ax, 4.7, 6.9, 2.4, 0.7, "use lowest-index\nfree frame", step, size=8.5)
-    box(ax, 8.2, 6.9, 3.0, 0.95, "policy.victim(): FIFO oldest,\nLRU least recent, Clock scan;\ndirty victim -> 1 write-back\n(charged to owner); unmap", step, size=8)
-    box(ax, 6.2, 5.75, 3.6, 0.6, "load page into frame (dirty if W),\nmap in page table, policy.insert()", step, size=8.5)
+    box(ax, 8.2, 6.9, 3.0, 0.95, "policy_victim(): FIFO oldest,\nLRU least recent, Clock scan;\ndirty victim -> 1 write-back\n(charged to owner)", step, size=8)
+    box(ax, 6.2, 5.75, 3.6, 0.6, "load page into frame (dirty if W),\npolicy_insert() sets stamp / hand", step, size=8.5)
     box(ax, c, 4.75, 5.0, 0.65, "Record page + fault flag in this PID's window;\nre-evaluate D and every active PID's warning", step, size=8.5)
     box(ax, c, 3.85, 5.0, 0.6, "Snapshot event (frames, policy state, D, warnings)\nsampled BEFORE cleanup; assert invariants", step, size=8.5)
     box(ax, c, 2.95, 3.6, 0.55, "Last reference of this PID?", dec, "#b9770e", size=8.5)
-    box(ax, 8.4, 2.95, 2.8, 0.95, "Completion: flush dirty pages\n(completion flushes), free frames,\ndrop policy metadata, remove from D,\nre-evaluate warnings (cleanup)", "#eef7ee", "#2e8b57", size=7.6)
+    box(ax, 8.4, 2.95, 2.8, 0.95, "Completion: flush dirty pages\n(completion flushes), free frames,\nremove from D,\nre-evaluate warnings (cleanup)", "#eef7ee", "#2e8b57", size=7.6)
     box(ax, c, 2.05, 3.0, 0.5, "More references?", dec, "#b9770e", size=8.5)
     box(ax, c, 1.1, 5.0, 0.6, "Aggregate totals, utilisation; write summary/process/\nevent/warning CSV+JSON, trace.txt, optional chart", "#f4ecf7", "#7d3c98", size=8.5)
     box(ax, c, 0.35, 1.6, 0.4, "End", "#dddddd", "#555555", bold=True)
@@ -170,7 +170,7 @@ def sensitivity():
     for i, (w, color) in enumerate([(10, "#2e8b57"), (20, "#1f5fa8"), (40, "#c0392b")]):
         events = rows(f"results/sensitivity/lru_F4_W{w}/events.csv")
         x = [int(e["step"]) for e in events]
-        y = [(1 if e["system_warning_pre"] == "True" else 0) * 0.8 + 2 * i for e in events]
+        y = [(1 if e["system_warning_pre"] == "1" else 0) * 0.8 + 2 * i for e in events]
         ax.step(x, y, where="post", color=color, label=f"W = {w}")
         ax.fill_between(x, 2 * i, y, step="post", color=color, alpha=.15)
     for edge in (80.5, 240.5):

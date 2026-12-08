@@ -1,322 +1,322 @@
 Frames are sampled before completion cleanup. * = dirty, r = reference bit.
-   1 P1 page=0 R FAULT frame=0 [0:P1/0(r=1) | 1:empty | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=1 warning=False policy={'order_oldest_first': [0]}
-   2 P1 page=1 R FAULT frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-   3 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-   4 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-   5 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-   6 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-   7 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-   8 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-   9 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-  10 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-  11 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-  12 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-  13 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-  14 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-  15 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-  16 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-  17 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-  18 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-  19 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-  20 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-  21 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-  22 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-  23 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-  24 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-  25 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-  26 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-  27 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-  28 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-  29 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-  30 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-  31 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-  32 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-  33 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-  34 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-  35 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-  36 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-  37 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-  38 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-  39 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-  40 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-  41 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-  42 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-  43 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-  44 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-  45 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-  46 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-  47 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-  48 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-  49 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-  50 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-  51 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-  52 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-  53 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-  54 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-  55 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-  56 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-  57 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-  58 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-  59 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-  60 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-  61 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-  62 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-  63 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-  64 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-  65 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-  66 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-  67 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-  68 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-  69 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-  70 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-  71 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-  72 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-  73 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-  74 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-  75 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-  76 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-  77 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-  78 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-  79 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-  80 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-  81 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-  82 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-  83 P1 page=2 R FAULT frame=2 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=3 warning=False policy={'order_oldest_first': [0, 1, 2]}
-  84 P1 page=3 R FAULT frame=3 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=False policy={'order_oldest_first': [0, 1, 2, 3]}
-  85 P1 page=4 R FAULT frame=4 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:empty | 6:empty | 7:empty] D=5 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4]}
-  86 P1 page=5 R FAULT frame=5 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:empty | 7:empty] D=6 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5]}
-  87 P1 page=6 R FAULT frame=6 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:empty] D=7 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6]}
-  88 P1 page=7 R FAULT frame=7 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
-  89 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
-  90 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
-  91 P1 page=2 R HIT   frame=2 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
-  92 P1 page=3 R HIT   frame=3 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
-  93 P1 page=4 R HIT   frame=4 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
-  94 P1 page=5 R HIT   frame=5 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
-  95 P1 page=6 R HIT   frame=6 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
-  96 P1 page=7 R HIT   frame=7 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
-  97 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
-  98 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
-  99 P1 page=2 R HIT   frame=2 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 100 P1 page=3 R HIT   frame=3 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 101 P1 page=4 R HIT   frame=4 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 102 P1 page=5 R HIT   frame=5 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 103 P1 page=6 R HIT   frame=6 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 104 P1 page=7 R HIT   frame=7 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 105 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 106 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 107 P1 page=2 R HIT   frame=2 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 108 P1 page=3 R HIT   frame=3 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 109 P1 page=4 R HIT   frame=4 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 110 P1 page=5 R HIT   frame=5 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 111 P1 page=6 R HIT   frame=6 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 112 P1 page=7 R HIT   frame=7 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 113 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 114 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 115 P1 page=2 R HIT   frame=2 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 116 P1 page=3 R HIT   frame=3 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 117 P1 page=4 R HIT   frame=4 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 118 P1 page=5 R HIT   frame=5 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 119 P1 page=6 R HIT   frame=6 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 120 P1 page=7 R HIT   frame=7 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 121 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 122 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 123 P1 page=2 R HIT   frame=2 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 124 P1 page=3 R HIT   frame=3 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 125 P1 page=4 R HIT   frame=4 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 126 P1 page=5 R HIT   frame=5 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 127 P1 page=6 R HIT   frame=6 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 128 P1 page=7 R HIT   frame=7 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 129 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 130 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 131 P1 page=2 R HIT   frame=2 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 132 P1 page=3 R HIT   frame=3 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 133 P1 page=4 R HIT   frame=4 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 134 P1 page=5 R HIT   frame=5 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 135 P1 page=6 R HIT   frame=6 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 136 P1 page=7 R HIT   frame=7 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 137 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 138 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 139 P1 page=2 R HIT   frame=2 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 140 P1 page=3 R HIT   frame=3 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 141 P1 page=4 R HIT   frame=4 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 142 P1 page=5 R HIT   frame=5 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 143 P1 page=6 R HIT   frame=6 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 144 P1 page=7 R HIT   frame=7 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 145 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 146 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 147 P1 page=2 R HIT   frame=2 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 148 P1 page=3 R HIT   frame=3 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 149 P1 page=4 R HIT   frame=4 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 150 P1 page=5 R HIT   frame=5 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 151 P1 page=6 R HIT   frame=6 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 152 P1 page=7 R HIT   frame=7 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 153 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 154 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 155 P1 page=2 R HIT   frame=2 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 156 P1 page=3 R HIT   frame=3 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 157 P1 page=4 R HIT   frame=4 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 158 P1 page=5 R HIT   frame=5 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 159 P1 page=6 R HIT   frame=6 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 160 P1 page=7 R HIT   frame=7 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 161 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 162 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 163 P1 page=2 R HIT   frame=2 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 164 P1 page=3 R HIT   frame=3 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 165 P1 page=4 R HIT   frame=4 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 166 P1 page=5 R HIT   frame=5 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 167 P1 page=6 R HIT   frame=6 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 168 P1 page=7 R HIT   frame=7 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 169 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 170 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 171 P1 page=2 R HIT   frame=2 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 172 P1 page=3 R HIT   frame=3 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 173 P1 page=4 R HIT   frame=4 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 174 P1 page=5 R HIT   frame=5 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 175 P1 page=6 R HIT   frame=6 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 176 P1 page=7 R HIT   frame=7 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 177 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 178 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 179 P1 page=2 R HIT   frame=2 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 180 P1 page=3 R HIT   frame=3 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 181 P1 page=4 R HIT   frame=4 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 182 P1 page=5 R HIT   frame=5 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 183 P1 page=6 R HIT   frame=6 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 184 P1 page=7 R HIT   frame=7 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 185 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 186 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 187 P1 page=2 R HIT   frame=2 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 188 P1 page=3 R HIT   frame=3 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 189 P1 page=4 R HIT   frame=4 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 190 P1 page=5 R HIT   frame=5 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 191 P1 page=6 R HIT   frame=6 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 192 P1 page=7 R HIT   frame=7 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 193 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 194 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 195 P1 page=2 R HIT   frame=2 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 196 P1 page=3 R HIT   frame=3 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 197 P1 page=4 R HIT   frame=4 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 198 P1 page=5 R HIT   frame=5 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 199 P1 page=6 R HIT   frame=6 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 200 P1 page=7 R HIT   frame=7 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 201 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 202 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 203 P1 page=2 R HIT   frame=2 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 204 P1 page=3 R HIT   frame=3 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 205 P1 page=4 R HIT   frame=4 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 206 P1 page=5 R HIT   frame=5 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 207 P1 page=6 R HIT   frame=6 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 208 P1 page=7 R HIT   frame=7 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 209 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 210 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 211 P1 page=2 R HIT   frame=2 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 212 P1 page=3 R HIT   frame=3 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 213 P1 page=4 R HIT   frame=4 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 214 P1 page=5 R HIT   frame=5 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 215 P1 page=6 R HIT   frame=6 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 216 P1 page=7 R HIT   frame=7 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 217 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 218 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 219 P1 page=2 R HIT   frame=2 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 220 P1 page=3 R HIT   frame=3 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 221 P1 page=4 R HIT   frame=4 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 222 P1 page=5 R HIT   frame=5 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 223 P1 page=6 R HIT   frame=6 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 224 P1 page=7 R HIT   frame=7 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 225 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 226 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 227 P1 page=2 R HIT   frame=2 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 228 P1 page=3 R HIT   frame=3 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 229 P1 page=4 R HIT   frame=4 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 230 P1 page=5 R HIT   frame=5 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 231 P1 page=6 R HIT   frame=6 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 232 P1 page=7 R HIT   frame=7 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 233 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 234 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 235 P1 page=2 R HIT   frame=2 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 236 P1 page=3 R HIT   frame=3 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 237 P1 page=4 R HIT   frame=4 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 238 P1 page=5 R HIT   frame=5 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 239 P1 page=6 R HIT   frame=6 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 240 P1 page=7 R HIT   frame=7 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 241 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 242 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 243 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 244 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 245 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 246 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 247 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 248 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 249 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 250 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 251 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 252 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 253 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 254 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 255 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=7 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 256 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=6 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 257 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=5 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 258 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=4 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 259 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=3 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 260 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 261 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 262 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 263 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 264 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 265 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 266 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 267 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 268 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 269 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 270 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 271 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 272 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 273 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 274 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 275 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 276 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 277 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 278 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 279 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 280 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 281 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 282 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 283 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 284 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 285 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 286 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 287 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 288 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 289 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 290 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 291 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 292 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 293 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 294 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 295 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 296 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 297 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 298 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 299 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 300 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 301 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 302 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 303 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 304 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 305 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 306 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 307 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 308 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 309 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 310 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 311 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 312 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 313 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 314 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 315 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 316 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 317 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 318 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 319 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
- 320 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=False policy={'order_oldest_first': [0, 1, 2, 3, 4, 5, 6, 7]}
+   1 P1 page=0 R FAULT frame=0 [0:P1/0(r=1) | 1:empty | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=1 warning=off policy=order=[0]
+   2 P1 page=1 R FAULT frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+   3 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+   4 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+   5 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+   6 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+   7 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+   8 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+   9 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+  10 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+  11 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+  12 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+  13 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+  14 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+  15 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+  16 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+  17 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+  18 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+  19 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+  20 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+  21 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+  22 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+  23 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+  24 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+  25 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+  26 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+  27 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+  28 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+  29 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+  30 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+  31 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+  32 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+  33 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+  34 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+  35 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+  36 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+  37 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+  38 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+  39 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+  40 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+  41 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+  42 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+  43 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+  44 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+  45 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+  46 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+  47 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+  48 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+  49 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+  50 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+  51 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+  52 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+  53 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+  54 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+  55 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+  56 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+  57 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+  58 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+  59 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+  60 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+  61 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+  62 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+  63 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+  64 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+  65 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+  66 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+  67 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+  68 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+  69 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+  70 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+  71 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+  72 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+  73 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+  74 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+  75 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+  76 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+  77 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+  78 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+  79 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+  80 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+  81 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+  82 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:empty | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=2 warning=off policy=order=[0, 1]
+  83 P1 page=2 R FAULT frame=2 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:empty | 4:empty | 5:empty | 6:empty | 7:empty] D=3 warning=off policy=order=[0, 1, 2]
+  84 P1 page=3 R FAULT frame=3 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:empty | 5:empty | 6:empty | 7:empty] D=4 warning=off policy=order=[0, 1, 2, 3]
+  85 P1 page=4 R FAULT frame=4 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:empty | 6:empty | 7:empty] D=5 warning=off policy=order=[0, 1, 2, 3, 4]
+  86 P1 page=5 R FAULT frame=5 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:empty | 7:empty] D=6 warning=off policy=order=[0, 1, 2, 3, 4, 5]
+  87 P1 page=6 R FAULT frame=6 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:empty] D=7 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6]
+  88 P1 page=7 R FAULT frame=7 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+  89 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+  90 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+  91 P1 page=2 R HIT   frame=2 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+  92 P1 page=3 R HIT   frame=3 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+  93 P1 page=4 R HIT   frame=4 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+  94 P1 page=5 R HIT   frame=5 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+  95 P1 page=6 R HIT   frame=6 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+  96 P1 page=7 R HIT   frame=7 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+  97 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+  98 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+  99 P1 page=2 R HIT   frame=2 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 100 P1 page=3 R HIT   frame=3 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 101 P1 page=4 R HIT   frame=4 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 102 P1 page=5 R HIT   frame=5 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 103 P1 page=6 R HIT   frame=6 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 104 P1 page=7 R HIT   frame=7 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 105 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 106 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 107 P1 page=2 R HIT   frame=2 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 108 P1 page=3 R HIT   frame=3 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 109 P1 page=4 R HIT   frame=4 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 110 P1 page=5 R HIT   frame=5 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 111 P1 page=6 R HIT   frame=6 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 112 P1 page=7 R HIT   frame=7 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 113 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 114 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 115 P1 page=2 R HIT   frame=2 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 116 P1 page=3 R HIT   frame=3 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 117 P1 page=4 R HIT   frame=4 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 118 P1 page=5 R HIT   frame=5 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 119 P1 page=6 R HIT   frame=6 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 120 P1 page=7 R HIT   frame=7 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 121 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 122 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 123 P1 page=2 R HIT   frame=2 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 124 P1 page=3 R HIT   frame=3 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 125 P1 page=4 R HIT   frame=4 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 126 P1 page=5 R HIT   frame=5 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 127 P1 page=6 R HIT   frame=6 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 128 P1 page=7 R HIT   frame=7 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 129 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 130 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 131 P1 page=2 R HIT   frame=2 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 132 P1 page=3 R HIT   frame=3 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 133 P1 page=4 R HIT   frame=4 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 134 P1 page=5 R HIT   frame=5 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 135 P1 page=6 R HIT   frame=6 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 136 P1 page=7 R HIT   frame=7 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 137 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 138 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 139 P1 page=2 R HIT   frame=2 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 140 P1 page=3 R HIT   frame=3 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 141 P1 page=4 R HIT   frame=4 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 142 P1 page=5 R HIT   frame=5 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 143 P1 page=6 R HIT   frame=6 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 144 P1 page=7 R HIT   frame=7 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 145 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 146 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 147 P1 page=2 R HIT   frame=2 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 148 P1 page=3 R HIT   frame=3 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 149 P1 page=4 R HIT   frame=4 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 150 P1 page=5 R HIT   frame=5 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 151 P1 page=6 R HIT   frame=6 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 152 P1 page=7 R HIT   frame=7 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 153 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 154 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 155 P1 page=2 R HIT   frame=2 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 156 P1 page=3 R HIT   frame=3 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 157 P1 page=4 R HIT   frame=4 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 158 P1 page=5 R HIT   frame=5 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 159 P1 page=6 R HIT   frame=6 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 160 P1 page=7 R HIT   frame=7 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 161 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 162 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 163 P1 page=2 R HIT   frame=2 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 164 P1 page=3 R HIT   frame=3 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 165 P1 page=4 R HIT   frame=4 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 166 P1 page=5 R HIT   frame=5 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 167 P1 page=6 R HIT   frame=6 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 168 P1 page=7 R HIT   frame=7 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 169 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 170 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 171 P1 page=2 R HIT   frame=2 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 172 P1 page=3 R HIT   frame=3 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 173 P1 page=4 R HIT   frame=4 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 174 P1 page=5 R HIT   frame=5 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 175 P1 page=6 R HIT   frame=6 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 176 P1 page=7 R HIT   frame=7 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 177 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 178 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 179 P1 page=2 R HIT   frame=2 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 180 P1 page=3 R HIT   frame=3 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 181 P1 page=4 R HIT   frame=4 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 182 P1 page=5 R HIT   frame=5 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 183 P1 page=6 R HIT   frame=6 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 184 P1 page=7 R HIT   frame=7 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 185 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 186 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 187 P1 page=2 R HIT   frame=2 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 188 P1 page=3 R HIT   frame=3 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 189 P1 page=4 R HIT   frame=4 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 190 P1 page=5 R HIT   frame=5 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 191 P1 page=6 R HIT   frame=6 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 192 P1 page=7 R HIT   frame=7 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 193 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 194 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 195 P1 page=2 R HIT   frame=2 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 196 P1 page=3 R HIT   frame=3 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 197 P1 page=4 R HIT   frame=4 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 198 P1 page=5 R HIT   frame=5 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 199 P1 page=6 R HIT   frame=6 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 200 P1 page=7 R HIT   frame=7 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 201 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 202 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 203 P1 page=2 R HIT   frame=2 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 204 P1 page=3 R HIT   frame=3 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 205 P1 page=4 R HIT   frame=4 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 206 P1 page=5 R HIT   frame=5 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 207 P1 page=6 R HIT   frame=6 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 208 P1 page=7 R HIT   frame=7 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 209 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 210 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 211 P1 page=2 R HIT   frame=2 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 212 P1 page=3 R HIT   frame=3 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 213 P1 page=4 R HIT   frame=4 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 214 P1 page=5 R HIT   frame=5 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 215 P1 page=6 R HIT   frame=6 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 216 P1 page=7 R HIT   frame=7 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 217 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 218 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 219 P1 page=2 R HIT   frame=2 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 220 P1 page=3 R HIT   frame=3 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 221 P1 page=4 R HIT   frame=4 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 222 P1 page=5 R HIT   frame=5 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 223 P1 page=6 R HIT   frame=6 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 224 P1 page=7 R HIT   frame=7 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 225 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 226 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 227 P1 page=2 R HIT   frame=2 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 228 P1 page=3 R HIT   frame=3 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 229 P1 page=4 R HIT   frame=4 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 230 P1 page=5 R HIT   frame=5 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 231 P1 page=6 R HIT   frame=6 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 232 P1 page=7 R HIT   frame=7 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 233 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 234 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 235 P1 page=2 R HIT   frame=2 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 236 P1 page=3 R HIT   frame=3 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 237 P1 page=4 R HIT   frame=4 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 238 P1 page=5 R HIT   frame=5 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 239 P1 page=6 R HIT   frame=6 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 240 P1 page=7 R HIT   frame=7 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 241 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 242 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 243 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 244 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 245 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 246 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 247 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 248 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 249 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 250 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 251 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 252 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 253 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 254 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=8 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 255 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=7 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 256 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=6 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 257 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=5 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 258 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=4 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 259 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=3 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 260 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 261 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 262 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 263 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 264 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 265 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 266 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 267 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 268 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 269 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 270 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 271 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 272 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 273 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 274 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 275 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 276 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 277 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 278 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 279 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 280 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 281 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 282 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 283 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 284 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 285 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 286 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 287 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 288 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 289 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 290 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 291 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 292 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 293 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 294 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 295 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 296 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 297 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 298 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 299 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 300 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 301 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 302 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 303 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 304 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 305 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 306 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 307 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 308 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 309 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 310 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 311 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 312 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 313 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 314 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 315 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 316 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 317 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 318 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 319 P1 page=0 R HIT   frame=0 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
+ 320 P1 page=1 R HIT   frame=1 [0:P1/0(r=1) | 1:P1/1(r=1) | 2:P1/2(r=1) | 3:P1/3(r=1) | 4:P1/4(r=1) | 5:P1/5(r=1) | 6:P1/6(r=1) | 7:P1/7(r=1)] D=2 warning=off policy=order=[0, 1, 2, 3, 4, 5, 6, 7]
      COMPLETE P1: freed=[0, 1, 2, 3, 4, 5, 6, 7] flushes=0 D_after=0

@@ -1,6 +1,6 @@
 """Build docs/FINAL_REPORT.docx (and .pdf through Microsoft Word, when available).
 
-Run from the project root after `python run_demo.py` and `python docs/report/make_figures.py`:
+Run from the project root after run_demo.sh / run_demo.ps1 and `python docs/report/make_figures.py`:
 
     python docs/report/build_report.py
 
@@ -52,7 +52,8 @@ def warning_steps(path, recovery_start=241):
     return on, off
 
 
-ENV = summary("results/environment.json")
+ENV = (ROOT / "results/environment.txt").read_text(encoding="utf-8-sig").splitlines()
+GCC, OS_NAME = ENV[0].strip(), ENV[1].strip()
 BENCH = rows("results/benchmark.csv")
 SWEEP = rows("results/skewed_sweep/comparison.csv")
 
@@ -61,19 +62,16 @@ def sweep(frames, policy, field="faults"):
     return int(next(r[field] for r in SWEEP if r["policy"] == policy and r["frames"] == str(frames)))
 
 
-def count_tests():
-    return sum(len(re.findall(r"^\s+def test_", p.read_text(encoding="utf-8"), re.M))
-               for p in (ROOT / "tests").glob("test_*.py"))
-
-
-N_TESTS = count_tests()
-try:
-    import pytest
-    PYTEST = pytest.__version__
-except ImportError:
-    PYTEST = "(not installed)"
-SRC_LINES = sum(len(p.read_text(encoding="utf-8").splitlines()) for p in (ROOT / "vmsim").glob("*.py"))
-TEST_LINES = sum(len(p.read_text(encoding="utf-8").splitlines()) for p in (ROOT / "tests").glob("*.py"))
+TEST_FILE = ROOT / "tests" / "test_vmsim.c"
+TEST_ROWS = re.findall(r"\{'([AEC])', \"(\w+)\", (NORMAL|BOUNDARY|ERROR),", TEST_FILE.read_text(encoding="utf-8"))
+N_TESTS = len(TEST_ROWS)
+SRC_FILES = sorted((ROOT / "src").glob("*.[ch]"))
+SRC_LINES = sum(len(p.read_text(encoding="utf-8").splitlines()) for p in SRC_FILES)
+TEST_LINES = len(TEST_FILE.read_text(encoding="utf-8").splitlines())
+import platform
+import matplotlib
+PYTHON_VERSION = platform.python_version()
+MPL_VERSION = matplotlib.__version__
 
 
 # --------------------------------------------------------------------------- docx helpers
@@ -284,52 +282,10 @@ def field(paragraph, instruction, placeholder=""):
         run._r.append(element)
 
 
-CATEGORY = {
-    # test_analysis.py
-    "test_nineteen_vs_twenty_references": "Boundary", "test_demand_equal_vs_greater_than_frames": "Boundary",
-    "test_fault_threshold_below_vs_equal": "Boundary", "test_windows_are_per_process": "Normal",
-    "test_cleanup_clears_other_process_warning": "Normal", "test_new_process_can_enable_other_warning": "Normal",
-    "test_only_transitions_logged": "Normal", "test_defaults_match_proposal": "Normal",
-    "test_custom_window_size": "Boundary", "test_custom_threshold": "Boundary",
-    "test_invalid_analysis_settings": "Error", "test_working_set_forgets_old_pages": "Normal",
-    # test_engine.py
-    "test_one_frame_clean_evictions": "Boundary", "test_repeated_page_dirty_preserved_on_read": "Normal",
-    "test_dirty_eviction": "Normal", "test_multiple_writes_only_one_writeback": "Normal",
-    "test_fifo_vs_lru": "Normal", "test_clock_bits_and_hand": "Normal", "test_separate_page_identities": "Normal",
-    "test_completion_frees_before_next_process": "Boundary", "test_writeback_attributed_to_page_owner": "Normal",
-    "test_clock_hand_retained_and_lowest_free_frame": "Boundary", "test_clock_cleanup_does_not_reset_hand": "Boundary",
-    "test_empty_trace": "Boundary", "test_invalid_frame_counts": "Error", "test_invalid_policy": "Error",
-    "test_invalid_reference": "Error", "test_fifo_anomaly": "Normal",
-    "test_utilization_sampled_before_cleanup": "Boundary", "test_rates_weighted_by_counts": "Normal",
-    "test_runs_reset_all_state": "Normal", "test_phase_change_recovery": "Normal",
-    "test_against_independent_fifo_lru_oracle": "Normal", "test_randomized_accounting_for_all_policies": "Normal",
-    "test_against_independent_clock_oracle": "Normal", "test_default_settings_recorded": "Normal",
-    "test_window_changes_warning_but_not_replacement": "Normal", "test_invalid_settings_rejected": "Error",
-    "test_reproducible_and_in_range": "Normal", "test_hot_probability_endpoints": "Boundary",
-    "test_invalid_settings": "Error", "test_policies_differ_on_skewed_workload": "Normal",
-    # test_io_cli.py
-    "test_header_only": "Boundary", "test_missing_wrong_headers": "Error", "test_invalid_rows": "Error",
-    "test_csv_roundtrip": "Normal", "test_generator_reproducible": "Normal",
-    "test_generator_unequal_lifetimes": "Boundary", "test_generator_invalid_settings": "Error",
-    "test_cli_run_writes_outputs": "Normal", "test_invalid_trace_creates_no_partial_output": "Error",
-    "test_cli_rejects_invalid_frames": "Error", "test_cli_generate_custom_metadata": "Normal",
-    "test_cli_generate_extension_validation": "Error", "test_empty_run_files": "Boundary",
-    "test_cli_generate_skewed_presets": "Normal", "test_cli_custom_skewed_requires_cold_pages": "Error",
-    "test_cli_window_and_threshold_recorded": "Normal", "test_cli_rejects_invalid_analysis_settings": "Error",
-    "test_anomaly_detection_adjacent_sorted_counts": "Normal",
-}
-PREFIX = {"test_analysis.py": "A", "test_engine.py": "E", "test_io_cli.py": "C"}
-
-
 def categorised_tests():
     cats = {"Normal": [], "Boundary": [], "Error": []}
-    seen = 0
-    for path in sorted((ROOT / "tests").glob("test_*.py")):
-        for name in re.findall(r"^\s+def (test_\w+)", path.read_text(encoding="utf-8"), re.M):
-            assert name in CATEGORY, f"uncategorised test {name}"
-            cats[CATEGORY[name]].append(f"{PREFIX[path.name]}: {name[5:]}")
-            seen += 1
-    assert seen == N_TESTS
+    for group, name, category in TEST_ROWS:
+        cats[category.capitalize()].append(f"{group}: {name}")
     return cats
 
 
@@ -397,7 +353,7 @@ def abstract():
     para(
         "Physical memory is smaller than the combined virtual address spaces of the processes an operating "
         "system runs, so the kernel must choose which pages stay resident and which are replaced. This project "
-        "builds a deterministic, trace-driven virtual-memory simulator in Python that runs interleaved page "
+        "builds a deterministic, trace-driven virtual-memory simulator in C that runs interleaved page "
         "references from several simulated processes through one shared pool of physical frames under "
         "global demand allocation. It implements FIFO, LRU and Clock (second-chance) replacement on the same "
         "memory model, with per-process page identity, dirty-bit write-back accounting, explicit process "
@@ -437,14 +393,10 @@ def introduction():
         "saved trace can be replayed under FIFO, LRU and Clock with any number of frames, so differences in "
         "the results are caused only by the policy and the memory size.")
     para(
-        "The project went through three phases: an approved proposal (revised after reviewer feedback), a "
-        "Phase 2 core implementation with 44 passing tests, and this final phase, which completes the items "
-        "planned in the progress report (a non-cyclic workload that separates the policies, configurable "
-        "analysis parameters, a broader test suite and full re-verification) and documents the whole system. "
-        "Section 2 defines the problem and objectives, Section 3 reviews the background, Section 4 presents "
-        "the design, Section 5 the implementation, Section 6 the test methodology, Section 7 the results, "
-        "Section 8 discusses them, and Sections 9 and 10 cover limitations and conclusions.")
-
+        "The rest of the report is organised as follows. Section 2 defines the problem and objectives, "
+        "Section 3 reviews the background, Section 4 presents the design, Section 5 the implementation, "
+        "Section 6 the test methodology, Section 7 the results, Section 8 discusses them, and Sections 9 "
+        "and 10 cover limitations and conclusions.")
 
 def problem():
     heading("2. Problem Definition and Objectives", 1)
@@ -457,16 +409,16 @@ def problem():
     para("The objectives below are taken from the approved proposal; Table {T:objectives} traces each one to its "
          "implementation and evidence.", keep=True)
     table("objectives", ["#", "Objective (approved proposal)", "Implementation", "Evidence"], [
-        ["O1", "Implement and test FIFO, LRU and Clock using the same memory model", "`engine.py`, `policies.py`",
+        ["O1", "Implement and test FIFO, LRU and Clock using the same memory model", "`engine.c`, `policy.c`",
          "Hand-calculated tests; FIFO/LRU and Clock oracle tests; Sections 7.1 to 7.3"],
         ["O2", "Support multi-process CSV traces, seeded workload generation and explicit process cleanup",
-         "`traceio.py`, `workloads.py`, completion logic in `engine.py`", "Input/CLI tests; completion tests; `traces/*.json` metadata"],
+         "`trace.c`, `workload.c`, completion logic in `engine.c`", "Input/CLI tests; completion tests; `traces/*.json` metadata"],
         ["O3", "Measure per-process and system faults, hits, write-backs, occupancy and working-set demand",
-         "`model.Counters`, event snapshots, `output.py`", "`summary.json`, `processes.csv`, `events.csv` per run; Tables {T:f4}, {T:perproc}"],
-        ["O4", "Estimate working sets and flag high fault rate combined with excess demand", "`analysis.WorkingSets`",
+         "`Counters`, event snapshots, `output.c`", "`summary.json`, `processes.csv`, `events.csv` per run; Tables {T:f4}, {T:perproc}"],
+        ["O4", "Estimate working sets and flag high fault rate combined with excess demand", "`analysis.c` (`WorkingSets`)",
          "Window/threshold tests; phase-change results (Fig. {F:phase}, Fig. {F:sens})"],
         ["O5", "Compare policies automatically and check whether FIFO faults increase with more frames",
-         "`experiments.compare`, `find_fifo_increases`", "`comparison.csv`, `fifo_anomalies.json`; Fig. {F:belady}"],
+         "`compare` command in `cli.c`", "`comparison.csv`, `fifo_anomalies.json`; Fig. {F:belady}"],
     ], "Project objectives and where each is satisfied.", [1.0, 5.6, 4.2, 5.6], 8.5)
     para("**Scope.** The simulator models page-level memory management only. It does not modify a kernel, "
          "run real processes, model CPU scheduling, a TLB, byte-offset address translation, copy-on-write, "
@@ -498,12 +450,12 @@ def background():
     ])
     heading("3.3 Locality, working sets and thrashing", 2)
     para(
-        "Programs exhibit locality of reference: over a short interval they touch a small subset of their "
-        "pages. Denning defined the working set W(t, Δ) as the set of distinct pages referenced in the last Δ "
-        "references of a process [6], [12]. If the sum of the working-set sizes of all active processes "
-        "exceeds physical memory, processes continually steal each other's pages and the fault rate rises "
-        "sharply. This is thrashing [7]. Classic remedies are working-set based load control and page-fault-frequency "
-        "control; this project implements the detection side as an explicit heuristic.")
+        "Programs tend to reuse a small group of pages for a while before moving on to others. This is "
+        "called locality. The working set of a process is the set of different pages it used in its last "
+        "few references [6], [12]. If the working sets of all running processes together need more frames "
+        "than memory has, the processes keep taking frames from each other and almost every reference "
+        "becomes a fault. This is called thrashing [7]. This project detects that situation with a simple "
+        "warning rule (Section 4.4).")
     heading("3.4 Global versus local replacement", 2)
     para(
         "With global replacement a faulting process may evict a page belonging to any process, so allocations "
@@ -516,100 +468,109 @@ def methodology():
     heading("4. Methodology and System Design", 1)
     heading("4.1 Overall system architecture", 2)
     para(
-        "The simulator is a Python package, `vmsim`, organised in four layers (Fig. {F:arch}). The **input layer** "
+        "The simulator is a C program, `vmsim`, organised in four layers (Fig. {F:arch}). The **input layer** "
         "provides a trace either from a user CSV file or from the seeded workload generator. The **control "
         "layer** validates every row and every argument before anything runs and dispatches the command. The "
         "**simulation core** contains the engine, which owns all memory state, plus two plug-in collaborators: "
         "the replacement policy, which only chooses victims, and the working-set analyser, which only observes "
-        "references. The **reporting layer** turns a run result into CSV/JSON/text files and charts, and "
-        "runs multi-policy comparisons.")
+        "references. The **reporting layer** turns a run result into CSV/JSON/text files and runs multi-policy "
+        "comparisons; a short Python script draws the charts from those files.")
     figure("arch", "fig_architecture.png", "Block diagram of the simulator. Arrows show data flow; each box is one "
-           "Python module of the `vmsim` package.", 16.2)
+           "C source file (charts are drawn by `visualize.py`).", 16.2)
     heading("4.2 System workflow", 2)
     para(
         "Fig. {F:flow} shows how one `run` command proceeds from input to output. Validation is atomic: the complete "
         "trace and all arguments are checked first, and an error produces a message naming the bad row or "
         "argument, exit status 2, and no output files. The engine then processes references strictly in file "
-        "order. For each reference it looks up the key (PID, page) in the page table. A hit updates the "
+        "order. For each reference it searches the frame table for (PID, page). A hit updates the "
         "reference and dirty bits and informs the policy. A fault counts a page-in, takes the lowest-index "
-        "free frame or asks the policy for a victim (writing it back if dirty), loads the page and maps it. "
+        "free frame or asks the policy for a victim (writing it back if dirty) and loads the page. "
         "The analyser then records the reference in the requesting process's windows and re-evaluates every "
         "active process's warning. The event is snapshotted *before* any cleanup. If this was the process's "
-        "last reference, its dirty pages are flushed, its frames are freed, it is removed from policy metadata "
-        "and from total demand, and warnings are re-evaluated again. After the last reference the totals are "
+        "last reference, its dirty pages are flushed, its frames are freed, it is removed "
+        "from total demand, and warnings are re-evaluated again. After the last reference the totals are "
         "aggregated and written out. The `compare` command repeats this for every policy and frame count with "
         "a fresh engine each time.")
     figure("flow", "fig_workflow.png", "Per-run workflow, from argument and trace validation through per-reference "
            "processing and process completion to output generation.", 13.5)
     heading("4.3 Module description", 2)
-    para("Table {T:modules} summarises the responsibility of each module. Every module has a single "
-         "concern: the policies never touch page tables or counters, the analyser never changes memory "
+    para("Table {T:modules} summarises the responsibility of each source file. Every file has a single "
+         "concern: the policies only pick victims, the analyser never changes memory "
          "state, and only the CLI and output modules perform file I/O, so each part can be tested in isolation.", keep=True)
-    table("modules", ["Module", "Responsibility", "Key elements"], [
-        ["`model.py`", "Shared data types", "`Reference(pid, page, op)` (immutable, self-validating); `Frame` (owner, page, dirty, referenced); `Counters`"],
-        ["`traceio.py`", "Strict CSV input/output", "Exact header `pid,page,op`; 3 fields; decimal digits; uppercase R/W; row numbers in errors"],
-        ["`workloads.py`", "Reproducible traces", "Cyclic, phase-change, skewed hot/cold and Belady traces; `random.Random(seed)`; ascending-PID round robin"],
-        ["`engine.py`", "Memory simulation", "Frame table, page table, fault/hit handling, write-back accounting, completion cleanup, invariant checks"],
-        ["`policies.py`", "Victim selection only", "`OrderedPolicy` (FIFO, LRU via `OrderedDict`); `Clock` (hand, reference bits)"],
-        ["`analysis.py`", "Working sets and warnings", "Per-PID `deque(maxlen=W)` of pages and fault flags; total demand D; warning transitions"],
-        ["`output.py`", "Result files", "summary/process/event/warning CSV and JSON, readable `trace.txt`, trace SHA-256 and settings metadata"],
-        ["`experiments.py`", "Comparisons and charts", "All policies × frame counts on one trace; FIFO-increase detector; matplotlib charts"],
-        ["`cli.py`", "Command-line interface", "`generate`, `run`, `compare`; argument validation; exit status 2 on error"],
-    ], "Modules of the `vmsim` package.", [2.6, 3.6, 10.2], 8.5)
+    table("modules", ["File", "Responsibility", "Key elements"], [
+        ["`vmsim.h`", "Shared types and declarations", "`Ref {pid, page, op}`; `Frame` (used, owner, page, dirty, referenced, stamp); `Memory`; `Counters`; `Event`; `RunResult`"],
+        ["`trace.c`", "Strict CSV input/output", "Exact header `pid,page,op`; 3 fields; decimal digits; uppercase R/W; row numbers in errors"],
+        ["`workload.c`, `rng.c`", "Reproducible traces", "Cyclic, phase-change, skewed hot/cold and Belady traces; Mersenne Twister seeded generator; ascending-PID round robin"],
+        ["`engine.c`", "Memory simulation", "Frame table search, fault/hit handling, write-back accounting, completion cleanup, `assert` checks"],
+        ["`policy.c`", "Victim selection only", "FIFO and LRU: smallest stamp; Clock: hand and reference bits"],
+        ["`analysis.c`", "Working sets and warnings", "Per-PID circular buffers of the last W pages and fault flags; total demand D; warning transitions"],
+        ["`output.c`", "Result files", "summary/process/event/pressure/warning CSV and JSON, readable `trace.txt`"],
+        ["`cli.c`, `main.c`", "Command-line interface", "`generate`, `run`, `compare`, `bench`; option checking; exit status 2 on error"],
+        ["`util.c`", "Helpers", "Error messages; memory allocation that stops cleanly if memory runs out"],
+        ["`visualize.py`", "Charts (Python)", "Reads the CSV output and draws `fault_comparison.png` and `pressure.png`; writes `results/RESULTS.md`"],
+    ], "Source files of the simulator.", [2.8, 3.6, 10.0], 8.5)
     heading("4.4 Algorithms and techniques", 2)
-    para("**Reference processing.** Let F be the number of frames. For reference r = (p, v, op):", keep=True)
+    para("**Reference processing.** Each line of the trace says which process (PID) uses which page, and "
+         "whether it reads (R) or writes (W). For each reference:", keep=True)
     bullets([
-        "If (p, v) is in the page table → **hit**: set the frame's reference bit; if op = W set its dirty bit; "
-        "call `policy.hit`.",
-        "Otherwise → **fault**: increment faults and page-ins of p. If a frame is free, use the lowest index. "
-        "Else i = `policy.victim()`; if frame i is dirty, increment the eviction write-backs of the page's "
-        "*owner*; unmap it. Load (p, v) into frame i with dirty = (op = W) and reference bit 1; call `policy.insert`.",
+        "**Hit** (the page is already in memory): set the frame's reference bit, set its dirty bit if the "
+        "reference is a write, and tell the policy so it can update its order.",
+        "**Fault** (the page is not in memory): count a fault. If there is an empty frame, use the first one. "
+        "Otherwise ask the policy for a victim frame. If the victim page is dirty, count one write-back for "
+        "the process that owns that page. Then load the new page into the frame.",
     ])
     para(
-        "**FIFO** keeps resident frame indices in insertion order; the victim is the oldest entry and hits do "
-        "not change the order. **LRU** uses the same ordered structure but moves an entry to the most-recent "
-        "end on every hit. **Clock** keeps a hand, initially 0. Every reference sets the frame's bit to 1. "
-        "When memory is full the hand clears each 1-bit and advances until it reaches a 0-bit frame, which is "
-        "the victim. After any insertion, including into a free frame, the hand moves to the frame after the "
-        "inserted one; hits never move it and process completion never resets it. Each replacement scans at "
-        "most F frames before finding a 0 bit.")
+        "**FIFO** gives a frame a stamp (an increasing counter) when a page is loaded into it and replaces the "
+        "frame with the smallest (oldest) stamp. **LRU** also renews the stamp every time the page is used, so "
+        "the victim is the page that has not been used for the longest time. **Clock** gives every frame a reference bit that "
+        "is set to 1 when the page is used. A hand moves around the frames: a frame with bit 1 gets a second "
+        "chance (its bit is set to 0 and the hand moves on), and the first frame with bit 0 is replaced. "
+        "After a page is loaded the hand points to the next frame.")
     para(
-        "**Working sets and warnings.** For each process the analyser keeps its last W own references "
-        "(default W = 20) and a parallel window of fault flags. The working-set size ws(p) is the number of "
-        "distinct pages in the window; total demand D = Σ ws(p) over active processes. After every reference, "
-        "process p warns exactly when (i) its window holds W references, (ii) D > F, and (iii) its window "
-        "fault rate is at least T (default T = 0.50). All active processes are re-evaluated because one "
-        "process's reference can change D and toggle another process's warning. Only transitions are logged.")
+        "**Working sets and warnings.** For each process the simulator remembers its last W pages (default "
+        "W = 20) and whether each of those references was a fault. The working-set size of a process is the "
+        "number of different pages in that list. Adding the working-set sizes of all running processes gives "
+        "the total demand D. A process gets a warning when all three of these are true: (1) it has made at "
+        "least W references, (2) D is larger than the number of frames F, and (3) at least T of its last W "
+        "references were faults (default T = 0.50, i.e. half). The check is repeated for every process "
+        "after each reference, because one process's references change D for everyone.")
     para(
-        "**Belady check.** For each tested frame count in ascending order, the comparison runner reports any "
-        "pair of adjacent counts where FIFO's faults increase.")
+        "**Belady check.** The comparison tool runs FIFO with each frame count in increasing order and "
+        "reports any case where more frames gave more faults.")
     heading("4.5 Design decisions", 2)
-    para("Table {T:design} lists the main design choices, the alternatives we considered and why we chose as we did.", keep=True)
+    para("Table {T:design} lists the main choices we made, the other options we considered, and why we picked ours.", keep=True)
     table("design", ["Decision", "Alternatives considered", "Reason for choice"], [
-        ["Global demand allocation, lowest free frame first", "Local replacement; fixed equal quotas",
-         "Defined precisely in the revised proposal; shows inter-process competition; local/adaptive allocation left as future work"],
-        ["Page identity = (PID, page)", "Shared global page numbers", "Processes have private address spaces; P1/page 0 and P2/page 0 must be distinct"],
-        ["`OrderedDict` for FIFO and LRU", "Python list (O(F) removal); timestamps + min-scan or heap",
-         "O(1) average insert, hit update (`move_to_end`), victim and removal"],
-        ["Clock as array + hand over frame list", "Linked circular list", "Frames are already an indexed array, so the hand is just an index"],
-        ["Policy chooses victims only; engine owns mappings and dirty bits", "Each policy manages its own page table",
-         "One memory model for all policies, so differences are caused only by victim choice"],
-        ["Completion after a PID's last reference (precomputed)", "Explicit exit rows in the trace",
-         "Keeps the trace format minimal; frames return to the pool; documented as a simulator assumption"],
-        ["Per-process windows of own references", "Global window of last W system references",
-         "Matches Denning's per-process virtual time; one process's activity does not age another's window"],
-        ["Validate whole trace before simulating", "Streaming validation", "No partial results for bad input; clear row-numbered errors"],
-        ["Snapshot every reference", "Aggregate counters only", "Full traceability for teaching and testing, at O(F) extra memory per reference"],
-        ["Standard library + matplotlib only", "pandas, numpy, Streamlit", "Minimal dependencies; simulation and tests need no third-party package"],
+        ["All processes share one pool of frames (global replacement)", "Each process gets a fixed number of frames",
+         "Simple and clearly defined in the proposal; shows processes competing for memory"],
+        ["A page is identified by (PID, page)", "Page numbers shared by all processes",
+         "Each process has its own address space, so page 0 of P1 and page 0 of P2 are different pages"],
+        ["One stamp per frame for FIFO and LRU; evict the smallest", "A linked list or queue ordered by age or use",
+         "One simple rule for both policies; finding the smallest stamp scans F frames, which is fast for lab-sized memory"],
+        ["Find a page by searching the frame table (inverted page table)", "A per-process page table or a hash table",
+         "Very little code and easy to check; with at most a few dozen frames a scan is fast"],
+        ["Clock hand is an index into the frame array", "A separate circular linked list",
+         "The frames are already an array, so the hand is just a number"],
+        ["Policies only choose the victim; the engine does everything else", "Each policy keeps its own copy of memory",
+         "All policies share the same memory code, so differences in results come only from the policy"],
+        ["A process finishes after its last reference in the trace", "Special exit lines in the trace",
+         "Keeps the trace format simple; its frames are freed for other processes"],
+        ["Each process has its own window of references", "One window for the whole system",
+         "Each process is judged only on its own behaviour"],
+        ["Check the whole trace before running", "Check rows while running",
+         "Bad input never produces half-finished results; the error names the bad row"],
+        ["Save the state after every reference", "Save only the final totals",
+         "Every step can be inspected and tested, at the cost of more memory"],
+        ["C with only the standard library; Python only for charts", "C++; Python for everything",
+         "C is the language of the lab and shows the memory structures directly; charts are much easier with matplotlib"],
     ], "Design decisions and alternatives.", [4.4, 4.4, 7.6], 8.5)
     heading("4.6 Operating-systems concepts demonstrated", 2)
     bullets([
         "**Virtual memory and demand paging**: pages are loaded only on first reference; every fault is one page-in.",
-        "**Page tables and frame tables**: a mapping from (PID, virtual page) to frame and its inverse, kept consistent by invariant checks.",
+        "**Page tables and frame tables**: the frame table records which (PID, page) each frame holds; searching it gives the page-to-frame mapping (an inverted page table).",
         "**Page replacement**: FIFO, LRU and Clock with identical surrounding machinery.",
         "**Hardware bits**: the reference bit (Clock) and the dirty bit (write-back cost).",
         "**Dirty-page write-back**: counted once per dirty eviction, charged to the page owner; completion flushes counted separately.",
-        "**Process lifetime and memory release**: on completion a process's frames are freed and its metadata removed.",
+        "**Process lifetime and memory release**: on completion a process's frames are freed and it leaves the demand total.",
         "**Locality, working sets and thrashing**: per-process working sets, total demand vs. memory size, and a fault-rate-based warning.",
         "**Global replacement and memory competition**: one process's faults can evict another process's pages.",
         "**Belady's anomaly and stack algorithms**: reproduced and detected automatically.",
@@ -630,93 +591,140 @@ def methodology():
 def implementation():
     heading("5. Implementation Details", 1)
     para(
-        f"The project is implemented in Python (version {ENV['python']} for the final verification) as the "
-        f"`vmsim` package ({SRC_LINES} lines of source in 11 modules) plus {TEST_LINES} lines of tests. It runs as "
-        "`python -m vmsim <command>`. The only third-party dependency is matplotlib, used for charts.")
+        f"The simulator is written in C (C11) as the program `vmsim` ({SRC_LINES} lines in {len(SRC_FILES)} source "
+        f"files) plus {TEST_LINES} lines of tests [10]. It uses only the C standard library, is built with `make` (or "
+        "`build.ps1` on Windows), and runs as `vmsim <command>`. Charts are drawn by a short Python script, "
+        "`visualize.py`, that only reads the CSV files the simulator writes [11]. The Phase 2 prototype was written "
+        "in Python; for the final submission the simulator was rewritten in C. Because the C version uses the same "
+        "random number generator (Mersenne Twister [13]) and the same rules, it produces byte-identical traces and "
+        "identical results on all 129 saved runs.")
     heading("5.1 Core data structures", 2)
     code('''
-@dataclass(frozen=True)
-class Reference:              # one validated trace row
-    pid: int; page: int; op: str = "R"
-    key = (pid, page)         # property: page identity includes the PID
+typedef struct { int pid; int page; char op; } Ref;   /* one trace row */
 
-@dataclass
-class Frame:                  # one physical frame's contents
-    pid: int; page: int; dirty: bool = False; referenced: bool = True
+typedef struct {
+    int used;         /* 0 = free frame */
+    int pid, page;    /* page identity includes the PID */
+    int dirty;        /* written since it was loaded */
+    int referenced;   /* Clock's reference bit */
+    long stamp;       /* FIFO: load time, LRU: last use time */
+} Frame;
 
-frames = [None] * F           # frame table, index = physical frame number
-page_table = {}               # (pid, page) -> frame index
+typedef struct {
+    Frame *frames;    /* frame table, index = physical frame number */
+    int frame_count;
+    Policy policy;    /* FIFO, LRU or CLOCK */
+    int hand;         /* Clock hand */
+    long tick;        /* counter used for stamps */
+} Memory;
 ''')
     heading("5.2 Fault handling in the engine", 2)
-    para("The hit and fault handlers below (abridged from `engine.simulate`) show that policies only choose "
-         "victims, while the engine updates mappings and charges write-backs to the evicted page's owner:", keep=True)
+    para("The hit and fault handlers below (from `engine.c`, slightly abridged) show that policies only choose "
+         "victims, while the engine loads pages and charges write-backs to the evicted page's owner:", keep=True)
     code('''
-def handle_hit(ref, c):
-    c.hits += 1
-    index = page_table[ref.key]
-    frames[index].referenced = True
-    if ref.op == "W":
-        frames[index].dirty = True
-    policy.hit(index, frames)
+static void handle_hit(Memory *m, int index, const Ref *ref, Counters *c)
+{
+    c->hits++;
+    if (ref->op == 'W')
+        m->frames[index].dirty = 1;
+    policy_hit(m, index);                  /* reference bit; LRU renews its stamp */
+}
 
-def handle_fault(ref, c):
-    c.faults += 1; c.page_ins += 1
-    if None in frames:
-        index = frames.index(None)                          # lowest free frame
-    else:
-        index = policy.victim(frames)
-        old = frames[index]
-        if old.dirty:
-            counts[old.pid].eviction_writebacks += 1        # charged to the page owner
-        del page_table[old.key]; policy.remove(index)
-    frames[index] = Frame(ref.pid, ref.page, dirty=ref.op == "W")
-    page_table[ref.key] = index; policy.insert(index, frames)
+static int handle_fault(Memory *m, RunResult *r, const Ref *ref, Counters *c, Event *e)
+{
+    int i, index = -1;
+    c->faults++;
+    c->page_ins++;
+    for (i = 0; i < m->frame_count && index < 0; i++)
+        if (!m->frames[i].used)
+            index = i;                     /* lowest free frame */
+    if (index < 0) {
+        Frame *old;
+        index = policy_victim(m);
+        old = &m->frames[index];
+        if (old->dirty)                    /* charged to the page owner */
+            r->counts[process_index(r, old->pid)].eviction_writebacks++;
+    }
+    m->frames[index].used = 1;
+    m->frames[index].pid = ref->pid;
+    m->frames[index].page = ref->page;
+    m->frames[index].dirty = ref->op == 'W';
+    policy_insert(m, index);
+    return index;
+}
 ''')
     heading("5.3 Replacement policies", 2)
     code('''
-class OrderedPolicy:                         # FIFO (lru=False) and LRU (lru=True)
-    def hit(self, index, frames):
-        if self.lru: self.order.move_to_end(index)     # refresh recency
-    def insert(self, index, frames): self.order[index] = None
-    def victim(self, frames): return next(iter(self.order))   # oldest entry
+void policy_hit(Memory *m, int index)
+{
+    if (m->policy == LRU)
+        m->frames[index].stamp = ++m->tick;          /* refresh recency */
+    m->frames[index].referenced = 1;
+}
 
-class Clock:
-    def insert(self, index, frames):
-        frames[index].referenced = True
-        self.hand = (index + 1) % self.frame_count
-    def victim(self, frames):                # called only when memory is full
-        while frames[self.hand].referenced:  # second chance
-            frames[self.hand].referenced = False
-            self.hand = (self.hand + 1) % self.frame_count
-        return self.hand
+void policy_insert(Memory *m, int index)
+{
+    m->frames[index].stamp = ++m->tick;
+    m->frames[index].referenced = 1;
+    if (m->policy == CLOCK)
+        m->hand = (index + 1) % m->frame_count;
+}
+
+int policy_victim(Memory *m)                         /* only called when memory is full */
+{
+    int i, best = 0;
+    if (m->policy == CLOCK) {
+        while (m->frames[m->hand].referenced) {      /* second chance */
+            m->frames[m->hand].referenced = 0;
+            m->hand = (m->hand + 1) % m->frame_count;
+        }
+        return m->hand;
+    }
+    for (i = 1; i < m->frame_count; i++)             /* FIFO and LRU: smallest stamp */
+        if (m->frames[i].stamp < m->frames[best].stamp)
+            best = i;
+    return best;
+}
 ''')
     heading("5.4 Working-set analysis", 2)
     code('''
-def evaluate(self, step, stage):
-    demand = sum(len(set(self.pages[p])) for p in self.active)          # D
-    for pid in sorted(self.warnings):
-        faults = self.faults[pid]
-        on = (pid in self.active and len(faults) == self.window          # full window
-              and demand > self.frame_count                               # D > F
-              and sum(faults) / len(faults) >= self.threshold)            # rate >= T
-        if on != self.warnings[pid]:
-            self.transitions.append({"step": step, "stage": stage, "pid": pid,
-                                     "warning": on, "demand": demand})
-            self.warnings[pid] = on
-    return demand
+int ws_evaluate(WorkingSets *ws, int step, int stage)
+{
+    int i, demand = 0;
+    for (i = 0; i < ws->process_count; i++)
+        if (ws->procs[i].active)
+            demand += working_set_size(&ws->procs[i]);          /* D */
+    for (i = 0; i < ws->process_count; i++) {
+        ProcessWindow *p = &ws->procs[i];
+        int on;
+        if (!p->seen)
+            continue;
+        on = p->active && p->count == ws->window                 /* full window */
+             && demand > ws->frame_count                         /* D > F */
+             && window_fault_rate(p) >= ws->threshold;           /* rate >= T */
+        if (on != p->warning) {
+            add_transition(ws, step, stage, p->pid, on, demand);
+            p->warning = on;
+        }
+    }
+    return demand;
+}
 ''')
     heading("5.5 Correctness safeguards and error handling", 2)
     bullets([
-        "**Invariants** are asserted after every reference and every cleanup: frame table and page table agree, "
-        "no (PID, page) is resident twice, occupancy ≤ F, hits + faults = references and page-ins = faults per "
-        "process; at the end all frames are free.",
-        "**Input validation** rejects a zero-byte file, wrong or missing header, blank rows, wrong field count, "
-        "non-digit or negative PID/page, PID 0, and any operation other than uppercase R or W, naming the row.",
-        "**Argument validation** rejects non-positive or non-integer frame counts, windows ≤ 0, thresholds "
-        "outside (0, 1], probabilities outside [0, 1], wrong output extensions and missing custom-workload "
-        "options. All CLI errors exit with status 2; a missing chart dependency is reported before any output is written.",
-        "**Reproducibility metadata**: every run records the trace SHA-256, workload seed and settings, window, "
-        "threshold, simulator and Python versions.",
+        "**Self-checks.** After every reference the program checks (with C `assert`) that no page is loaded "
+        "twice and that, for each process, hits plus faults equal references and page-ins equal faults. At "
+        "the end every frame must be free. If a check fails, the program stops.",
+        "**Input checks.** The program rejects an empty file, a wrong or missing header, blank rows, rows "
+        "with the wrong number of fields, invalid PIDs or page numbers, and any operation other than R or W. "
+        "The error message names the bad row.",
+        "**Argument checks.** Frame counts and windows must be positive whole numbers, the threshold must be "
+        "above 0 and at most 1, and probabilities must be between 0 and 1. Every error exits with status 2 "
+        "and writes no output files.",
+        "**Memory safety.** Every allocation is checked, every buffer is sized from the input, and the "
+        "program compiles with `-Wall -Wextra -pedantic` without warnings.",
+        "**Reproducibility metadata**: every run records the trace name, workload seed and settings, window, "
+        "threshold and simulator version.",
     ])
     heading("5.6 Work completed in the final phase", 2)
     para("The Phase 2 report listed five next steps. Table {T:phase2} shows their status.", keep=True)
@@ -724,11 +732,12 @@ def evaluate(self, step, stage):
         ["1. Non-cyclic workload where FIFO, LRU and Clock differ", "Done: seeded skewed hot/cold generator (`skewed`, `custom-skewed`); added to all comparisons and a 1 to 16 frame sweep"],
         ["2. Configurable window size and fault threshold (optional)", "Done: `--window` and `--threshold` on `run` and `compare`; defaults unchanged (20, 0.50); recorded in outputs"],
         ["3. Basic Streamlit page (optional)", "Not implemented. The proposal lists it as optional; the effort went into testing and evaluation. The CLI exposes every feature"],
-        ["4. Re-run all tests and experiments; finalise documents", f"Done: {N_TESTS} tests pass on Windows 11 / Python {ENV['python']} (44 also passed on Linux / Python 3.12.14 in Phase 2); all results regenerated"],
+        ["4. Re-run all tests and experiments; finalise documents", f"Done: rewritten in C; {N_TESTS} tests pass ({GCC}, Windows 11); all results regenerated"],
         ["5. Prepare the final demonstration", "Done: `docs/DEMO.md` updated with the skewed comparison and window-sensitivity steps"],
     ], "Status of the work planned at the end of Phase 2.", [6.0, 10.4], 8.5)
     para(
-        "Additional final-phase work: an independent Clock reference model in the tests (FIFO and LRU already had "
+        "Additional final-phase work: the rewrite of the simulator and its tests from Python to C (Python is now "
+        "used only for charts), an independent Clock reference model in the tests (FIFO and LRU already had "
         "one), a throughput benchmark, and report figures generated from the saved results "
         "(`docs/report/make_figures.py`). No Phase 2 feature was removed or changed in behaviour; all Phase 2 "
         "results are reproduced exactly.")
@@ -757,19 +766,19 @@ def experimental_setup():
          "fault, hit and write-back counts are independent of the hardware; only the throughput figures in "
          "Table {T:bench} depend on it.")
     heading("6.2 Software environment", 2)
-    para("Table {T:env} lists the software used for the final verification. The simulator itself uses only "
-         "the Python standard library (`argparse`, `csv`, `json`, `collections`, `random`, `hashlib`); "
-         "matplotlib is needed only for charts. No configuration files are required: all settings are "
-         "command-line options with documented defaults.", keep=True)
+    para("Table {T:env} lists the software used for the final verification. The simulator uses only the C "
+         "standard library (`stdio`, `stdlib`, `string`, `math`, `time`); Python with matplotlib is needed only "
+         "for charts. No configuration files are required: all settings are command-line options with "
+         "documented defaults.", keep=True)
     table("env", ["Component", "Version / setting"], [
-        ["Operating system", f"{ENV['platform']} (Windows 11 Home)"],
-        ["Python", f"{ENV['python']} (CPython); Phase 2 also verified on Linux with Python 3.12.14"],
-        ["matplotlib", f"{ENV['matplotlib']} (charts only)"],
-        ["Test runner", f"unittest (standard library): {N_TESTS} passed; also pytest {PYTEST}: {N_TESTS} passed"],
-        ["Simulator", f"vmsim {ENV['simulator']}"],
+        ["Operating system", OS_NAME],
+        ["C compiler", f"{GCC}; flags `-std=c11 -O2 -Wall -Wextra -pedantic` (no warnings)"],
+        ["Charts", f"Python {PYTHON_VERSION} with matplotlib {MPL_VERSION} (`visualize.py` only)"],
+        ["Test runner", f"`test_vmsim` (own C test program): {N_TESTS} passed"],
+        ["Simulator", "vmsim 2.0.0"],
     ], "Software environment.", [5.0, 11.4], 9)
     heading("6.3 Test inputs and workloads", 2)
-    para("Five workloads were generated once with `python -m vmsim generate` and saved, with their "
+    para("Five workloads were generated once with `vmsim generate` and saved, with their "
          "settings, under `traces/`. Every policy and frame count replays the same saved file (Table {T:workloads}).", keep=True)
     table("workloads", ["Workload", "Processes and references", "Access pattern", "Purpose"], [
         ["locality", "2 PIDs × 120", "Each PID cycles over 2 pages; writes with p = 0.30", "Good locality: fits once F ≥ 4"],
@@ -780,8 +789,8 @@ def experimental_setup():
     ], "Saved workloads (seed 11, ascending-PID round-robin interleaving).", [2.0, 3.0, 6.6, 4.8], 8.5)
     heading("6.4 Test scenarios", 2)
     para(
-        f"Testing is automated with {N_TESTS} unittest cases in three files (`test_engine.py`, "
-        "`test_analysis.py`, `test_io_cli.py`). Table {T:testcats} groups them into normal, boundary and "
+        f"Testing is automated with {N_TESTS} tests in `tests/test_vmsim.c`, in three groups (analysis, engine "
+        "and policies, files and command line). Table {T:testcats} groups them into normal, boundary and "
         "error scenarios; Appendix C lists every test by category.", keep=True)
     cats = categorised_tests()
     table("testcats", ["Category", "Tests", "Representative scenarios", "Result"], [
@@ -821,24 +830,25 @@ def experimental_setup():
         "**Throughput**: references simulated per second (informational).",
     ])
     heading("6.6 Reproducibility", 2)
-    para("From the project root, after installing `requirements.txt`, the following commands regenerate every "
+    para("From the project root (with gcc, and Python with `requirements.txt` for charts), the following commands regenerate every "
          "trace, result, chart, this report's figures and this report:", keep=True)
     code('''
-python -m unittest discover -s tests -v     # 60 tests
-python run_demo.py                          # traces/, results/, results/RESULTS.md
+make test                                   # 60 tests (Windows: build.ps1 -Test)
+sh run_demo.sh                              # traces/, results/, results/RESULTS.md (Windows: run_demo.ps1)
 python docs/report/make_figures.py          # docs/report/figures/
 python docs/report/build_report.py          # docs/FINAL_REPORT.docx / .pdf
 ''', 8.5)
-    para("All randomness comes from `random.Random(seed)` with seed 11, and the SHA-256 of each trace is "
-         "stored in each run's `summary.json`, so a rerun on any machine yields identical counts.")
+    para("All randomness comes from the Mersenne Twister in `rng.c` seeded with 11, and each trace's "
+         "settings are saved next to it, so a rerun on any machine yields identical traces and counts.")
 
 
 def results():
     heading("7. Results", 1)
     heading("7.1 Correctness on hand-calculated cases", 2)
-    para(f"All {N_TESTS} automated tests pass (console output in `docs/test_output.txt`). Table {{T:cases}} lists the "
-         "deterministic cases specified in the approved proposal, with H = hits, M = faults, E = eviction "
-         "write-backs and C = completion flushes, counted over the whole trace including cleanup.", keep=True)
+    para(f"All {N_TESTS} automated tests pass (the full output is in `docs/test_output.txt`). Table {{T:cases}} "
+         "shows the small test cases from our proposal. For each one we worked out the answer by hand and "
+         "checked that the simulator gives the same result. H = hits, M = faults, E = dirty pages written "
+         "back when evicted, and C = dirty pages written back when a process finishes.", keep=True)
     table("cases", ["Case", "Trace (PID 1 unless noted), F", "Expected (H, M, E, C)", "Actual", "Result"], [
         ["One frame, clean eviction", "0R 1R 0R, F=1", "(0, 3, 0, 0) all", "(0, 3, 0, 0)", "PASS"],
         ["Repeated page", "0R 0W 0R, F=1", "(2, 1, 0, 1) all", "(2, 1, 0, 1)", "PASS"],
@@ -851,11 +861,11 @@ def results():
         ["Belady's anomaly, FIFO", "1,2,3,4,1,2,5,1,2,3,4,5", "F=3: M=9; F=4: M=10; flagged", "same", "PASS"],
         ["Invalid inputs", "F=0/-2/1.5; bad header/row/op", "rejected, exit 2, no output", "same", "PASS"],
     ], "Proposal test cases: expected versus actual results.", [3.4, 4.0, 4.6, 2.4, 1.6], 8.5, "llllc")
-    para("Fig. {F:belady} reproduces Belady's anomaly: with FIFO, increasing memory from three to four frames increases "
-         "faults from 9 to 10, and the comparison runner records exactly this pair in `fifo_anomalies.json`. "
-         "LRU, a stack algorithm, decreases from 10 to 8. Clock also rises from 9 to 10 on this trace, since it is "
-         "not a stack algorithm either, although the automatic check, as specified in the proposal, only "
-         "inspects FIFO.")
+    para("Fig. {F:belady} shows Belady's anomaly. With FIFO, using 4 frames instead of 3 causes more faults "
+         "(10 instead of 9), even though more memory should help. The comparison tool detects this "
+         "automatically and saves it in `fifo_anomalies.json`. LRU cannot show this anomaly: it drops from "
+         "10 to 8 faults. Clock also goes from 9 to 10 here; the automatic check only looks at FIFO, as the "
+         "proposal specified.")
     figure("belady", "results/anomaly/fault_comparison.png", "Page faults versus frame count on the 12-reference Belady trace "
            "(`traces/anomaly.csv`) for FIFO, LRU and Clock.", 12.5)
 
@@ -865,23 +875,22 @@ def results():
         for r in rows(f"results/{name}/comparison.csv"):
             if r["frames"] == "4":
                 body.append([name, r["policy"].upper(), r["references"], r["hits"], r["faults"], pct(r["fault_rate"]),
-                             r["eviction_writebacks"], r["completion_flushes"], f"{float(r['mean_utilization']):.3f}",
-                             f"{float(r['peak_utilization']):.2f}"])
-    table("f4", ["Workload", "Policy", "Refs", "Hits", "Faults", "Fault rate", "Evict. writes", "Compl. flushes", "Mean util.", "Peak util."],
-          body, "System results for all workloads with F = 4 frames.", [1.8, 1.5, 1.1, 1.1, 1.3, 1.7, 1.6, 1.7, 1.5, 1.5], 8,
-          "llrrrrrrrr")
+                             r["eviction_writebacks"], r["completion_flushes"]])
+    table("f4", ["Workload", "Policy", "Refs", "Hits", "Faults", "Fault rate", "Eviction writes", "Completion flushes"],
+          body, "System results for all workloads with F = 4 frames.", [2.2, 1.6, 1.6, 1.6, 1.6, 2.0, 2.8, 3.0], 8,
+          "llrrrrrr")
     para(
-        "Table {T:f4} and Fig. {F:cyclic} show that on the three cyclic workloads FIFO, LRU and Clock produce *identical* "
-        "counts at every tested frame count. A cyclic pattern either fits in memory (after the compulsory "
-        "faults every reference hits) or it does not, in which case each policy evicts exactly the page that "
-        "will be needed soonest and every reference faults. The locality workload shows this cliff: its two "
-        "processes interleave four distinct pages, so with 2 or 3 frames all 240 references fault (76 dirty "
-        "evictions), while with 4 frames only the 4 compulsory faults remain and the 4 pages left dirty are "
-        "flushed at completion. The pressure workload's 18 pages never fit, so the fault rate is 100% even with "
-        "8 frames. The phase workload faults on about half its references until F = 8, where the 8-page phase fits. "
-        "Mean utilisation (occupied frames / F, sampled after every reference) is close to 1 whenever demand "
-        "exceeds memory, and peak utilisation reaches 1.0 in every F = 4 run; with F = 8 the locality workload "
-        "never uses more than half of memory (peak 0.50, `results/locality/comparison.csv`).")
+        "Table {T:f4} gives the results of every workload with 4 frames, and Fig. {F:cyclic} shows the three "
+        "cyclic workloads with different numbers of frames. On cyclic workloads FIFO, LRU and Clock always "
+        "give exactly the same numbers. If the loop of pages fits in memory, every reference after the first "
+        "few is a hit whatever the policy. If it does not fit, every policy ends up replacing the page that "
+        "is needed next, so every reference is a fault.", keep=True)
+    bullets([
+        "**Locality:** two processes use 4 pages in total. With 2 or 3 frames all 240 references fault; "
+        "with 4 frames only the first 4 references fault.",
+        "**Pressure:** 18 pages in total never fit, so every reference faults even with 8 frames.",
+        "**Phase:** about half the references fault until there are 8 frames, when the 8-page middle phase fits.",
+    ])
     figure("cyclic", "fig_workload_rates.png", "System fault rate of the three cyclic workloads versus frame count. The "
            "three policies give the same values on these workloads.", 13.0)
 
@@ -893,8 +902,10 @@ def results():
         body.append([f, fi, lr, cl, f"{100 * (fi - lr) / fi:.1f}%", f"{100 * (fi - cl) / fi:.1f}%",
                      sweep(f, "fifo", "eviction_writebacks"), sweep(f, "lru", "eviction_writebacks"),
                      sweep(f, "clock", "eviction_writebacks")])
-    para("The skewed workload was added in the final phase because the cyclic workloads cannot distinguish "
-         "the policies. Fig. {F:sweep} shows the full 1 to 16 frame sweep and Table {T:skewed} selected points.", keep=True)
+    para("Because the cyclic workloads give the same result for every policy, we added a skewed workload. "
+         "Each process uses its 3 favourite (\"hot\") pages 80% of the time and 9 other (\"cold\") pages "
+         "the rest of the time. Fig. {F:sweep} shows the results for 1 to 16 frames and Table {T:skewed} "
+         "shows selected values.", keep=True)
     figure("sweep", "fig_skewed_sweep.png", "Skewed workload (450 references, 3 processes): (a) page faults and (b) "
            "dirty eviction write-backs versus frame count for each policy.", 16.4)
     table("skewed", ["F", "FIFO faults", "LRU faults", "Clock faults", "LRU saving vs FIFO", "Clock saving vs FIFO",
@@ -904,17 +915,15 @@ def results():
     f16 = {p: sweep(16, p) for p in ("fifo", "lru", "clock")}
     w16 = {p: sweep(16, p, "eviction_writebacks") for p in ("fifo", "lru", "clock")}
     para(
-        "With 1 or 2 frames every reference faults for all policies: three processes take turns, so each "
-        "reference needs a page from a process whose pages were just evicted. Between 3 and 5 frames the "
-        "policies are within about 5% of each other, and at 5 frames LRU is even slightly worse than FIFO "
-        "(329 vs. 325), a reminder that LRU is not optimal. From 6 frames upward the order is consistently "
-        f"LRU < Clock < FIFO. With 16 frames LRU needs {f16['lru']} faults versus FIFO's {f16['fifo']} "
-        f"({100 * (f16['fifo'] - f16['lru']) / f16['fifo']:.0f}% fewer), and Clock {f16['clock']}, recovering "
-        f"{100 * (f16['fifo'] - f16['clock']) / (f16['fifo'] - f16['lru']):.0f}% of LRU's advantage with only "
-        "one bit per frame. The gap is even larger for disk writes: LRU performs "
-        f"{w16['lru']} dirty evictions versus FIFO's {w16['fifo']}, because hot pages, which are written most "
-        "often, stay resident instead of being cycled out by age. FIFO's fault count decreases monotonically "
-        "over the whole sweep; no anomaly was detected on this trace.")
+        "With 1 or 2 frames every reference faults for all policies, because the three processes take turns "
+        "and each finds its pages already replaced. From 3 to 5 frames the policies are close (within about "
+        "5%). From 6 frames up, LRU always has the fewest faults, Clock is second and FIFO is worst. With 16 "
+        f"frames LRU has {f16['lru']} faults, Clock {f16['clock']} and FIFO {f16['fifo']}. LRU wins because "
+        "it keeps the hot pages in memory, while FIFO replaces pages by age even if they are used all the "
+        "time. Clock gets most of LRU's benefit with only one bit per frame. The difference is even bigger "
+        f"for disk writes: LRU writes back {w16['lru']} dirty pages and FIFO {w16['fifo']}, because the hot "
+        "pages are also the ones written most often. FIFO's faults never went up as frames were added, so "
+        "Belady's anomaly did not appear on this workload.")
     body = []
     for pol in ("fifo", "lru", "clock"):
         for r in rows(f"results/skewed/{pol}_F8/processes.csv"):
@@ -924,11 +933,9 @@ def results():
         body.append([f"**{pol.upper()}**", "**System**", f"**{t['references']}**", f"**{t['hits']}**",
                      f"**{t['faults']}**", f"**{pct(t['hit_rate'])}**", f"**{pct(t['fault_rate'])}**",
                      f"**{t['eviction_writebacks']}**", f"**{t['completion_flushes']}**"])
-    para("Table {T:perproc} and Fig. {F:perproc} (Appendix B) break the F = 8 run down by process, as the "
-         "proposal requires. Process 1 gains the most from LRU, and process 3 owns the most eviction "
-         "write-backs under every policy, because write-backs are charged to the page *owner* rather than to "
-         "the process whose fault caused the eviction. System rates are computed from the total counts, not "
-         "by averaging the process rates.", keep=True)
+    para("Table {T:perproc} and Fig. {F:perproc} (Appendix B) show the 8-frame run for each process. When a "
+         "dirty page is replaced, the write-back is counted for the process that owns the page, not the one "
+         "that caused the fault. The system rates are calculated from the total counts.", keep=True)
     table("perproc", ["Policy", "Process", "Refs", "Hits", "Faults", "Hit rate", "Fault rate", "Evict. writes",
                       "Compl. flushes"], body,
           "Per-process and system results on the skewed workload with F = 8 frames.",
@@ -945,46 +952,44 @@ def results():
            "and total demand (top), window fault rate with the 0.50 threshold (middle), and system warning "
            "state (bottom), per global reference.", 15.0)
     para(
-        "Table {T:phase} and Fig. {F:phase} show the required behaviour. During the 2-page phase demand is 2 ≤ 4 and no "
-        "warning occurs. The 8-page phase starts at reference 81; the first two references (pages 0 and 1) "
-        "still hit, and from reference 83 every reference faults because an 8-page cycle cannot fit in 4 "
-        "frames. At reference 92 the 20-reference window contains 10 faults (rate 0.50) and D > F, so the "
-        "warning turns on, 12 references into the phase. In recovery the window loses faults one by one; at "
-        "reference 253 it holds only 9 faults and the warning clears, 13 references after the phase ends. At "
-        "reference 260 the working set is 2 pages and the warning is off, as the proposal requires. All three "
-        "policies behave identically here because the workload is cyclic.")
+        "Table {T:phase} and Fig. {F:phase} show the warning on the phase-change workload. One process first "
+        "uses 2 pages, then 8 pages, then 2 pages again, with only 4 frames.", keep=True)
+    bullets([
+        "**First phase (references 1 to 80):** 2 pages fit in 4 frames, so there is no warning.",
+        "**Middle phase (from reference 81):** 8 pages cannot fit in 4 frames, so almost every reference "
+        "faults. The warning turns on at reference 92, 12 references into the phase, once half of the last "
+        "20 references are faults.",
+        "**Last phase (from reference 241):** the faults stop, and the warning turns off at reference 253, "
+        "once fewer than half of the last 20 references are faults.",
+    ])
+    para("All three policies give the same result here because the workload is cyclic.")
     body = []
     for w in (10, 20, 40):
         folder = f"results/sensitivity/lru_F4_W{w}"
         on, off = warning_steps(f"{folder}/warnings.csv")
         body.append([w, on, on - 80, off, off - 240, summary(f"{folder}/summary.json")["warning_reference_steps"]])
-    para("Because the window and threshold are now configurable, we measured how the detection delay depends "
-         "on the window size W (Table {T:sens}, Fig. {F:sens}).", keep=True)
+    para("We also tried different window sizes W (Table {T:sens}, Fig. {F:sens}).", keep=True)
     table("sens", ["Window W", "Warning on at step", "Delay into pressure", "Warning off at step", "Delay into recovery", "Warning steps"],
           body, "Window-size sensitivity: phase workload, LRU, F = 4, T = 0.50.", [2.0, 2.6, 2.8, 2.6, 2.8, 2.2], 8.5, "rrrrrr")
     figure("sens", "fig_sensitivity.png", "System warning state over time for windows of 10, 20 and 40 references "
            "(phase workload, LRU, F = 4). Dashed lines mark the phase boundaries.", 16.0)
-    para("Detection and clearance delays both grow linearly with the window: since the fault rate during "
-         "pressure is 100%, the warning fires once W/2 faults are in the window (delay W/2 + 2 references, "
-         "including the two initial hits) and clears once fewer than W/2 remain. A short window reacts quickly "
-         "but would flicker on noisy workloads; a long window is stable but slow. On the multi-process skewed "
-         "workload with F = 8, per-process warnings switch on 11 (FIFO), 14 (LRU) and 13 (Clock) times in total, "
-         "illustrating the noisier behaviour of irregular access patterns (Fig. {F:skewpressure}, Appendix B).")
+    para("A bigger window makes the warning slower to turn on and slower to turn off: it turns on about W/2 "
+         "references after the pressure starts. A small window reacts quickly but may switch on and off too "
+         "often on irregular workloads; a large window is steadier but slower. On the skewed workload with "
+         "8 frames the warnings switch on 11 (FIFO), 14 (LRU) and 13 (Clock) times, because its page use is "
+         "irregular (Fig. {F:skewpressure}, Appendix B).")
 
     heading("7.5 Simulator performance", 2)
-    para("Table {T:bench} reports the wall-clock time of complete runs, measured with `time.perf_counter` "
-         "as the best of five repetitions on the hardware of Section 6.1.", keep=True)
+    para("Table {T:bench} shows how fast the simulator runs (best of five runs on the computer described "
+         "in Section 6.1).", keep=True)
     body = [[r["policy"].upper(), r["frames"], r["references"], r["best_seconds"], f"{int(r['references_per_second']):,}"] for r in BENCH]
     table("bench", ["Policy", "Frames", "References", "Best time (s)", "References / s"], body,
           "Simulator throughput on `traces/skewed.csv` (best of five runs, including snapshots and invariant checks).",
           [2.6, 2.0, 2.6, 2.8, 3.0], 9, "lrrrr")
     rates = [int(r["references_per_second"]) for r in BENCH]
-    para(f"Throughput ranged from {min(rates):,} to {max(rates):,} references per second on the test laptop "
-         "(timings vary from run to run) and falls as F grows, because every reference "
-         "snapshots all F frames, scans for a free frame and checks invariants in O(F). This cost is "
-         "deliberate (it buys full traceability) and is ample for lab-sized traces; it is not intended as "
-         "a production-scale trace simulator.")
-
+    para(f"The simulator handled between {min(rates):,} and {max(rates):,} references per second, which is "
+         "plenty for the traces in this project. It is slower with more frames because it saves a copy of "
+         "all frames after every reference, so that every step of a run can be inspected.")
 
 def discussion():
     heading("8. Discussion", 1)
@@ -1002,7 +1007,7 @@ def discussion():
         "but never appeared in FIFO's 16-point sweep on the skewed workload.",
         "**Global replacement couples processes.** On the multi-process workloads one process's reference can "
         "evict another's page and can turn another process's warning on by raising total demand; the round-robin "
-        "skewed trace with F ≤ 2 shows the extreme case where every reference faults.",
+        "skewed trace with 1 or 2 frames shows the extreme case where every reference faults.",
         "**The warning is a useful, tunable heuristic.** It detects sustained pressure and recovery with a delay "
         "proportional to the window, but it does not act on pressure (e.g. by suspending a process).",
     ])
@@ -1065,9 +1070,10 @@ def references():
         "P. J. Denning, \"Thrashing: Its causes and prevention,\" in *Proc. AFIPS Fall Joint Computer Conference*, vol. 33, 1968, pp. 915–922.",
         "F. J. Corbató, \"A paging experiment with the Multics system,\" MIT Project MAC, Cambridge, MA, USA, Rep. MAC-M-384, 1968.",
         "R. L. Mattson, J. Gecsei, D. R. Slutz and I. L. Traiger, \"Evaluation techniques for storage hierarchies,\" *IBM Systems Journal*, vol. 9, no. 2, pp. 78–117, 1970.",
-        "Python Software Foundation, *Python 3.12 Documentation* (collections, argparse, csv, random, unittest). [Online]. Available: https://docs.python.org/3.12/",
+        "B. W. Kernighan and D. M. Ritchie, *The C Programming Language*, 2nd ed. Englewood Cliffs, NJ, USA: Prentice Hall, 1988.",
         "J. D. Hunter, \"Matplotlib: A 2D graphics environment,\" *Computing in Science & Engineering*, vol. 9, no. 3, pp. 90–95, 2007.",
         "P. J. Denning, \"Working sets past and present,\" *IEEE Transactions on Software Engineering*, vol. SE-6, no. 1, pp. 64–84, 1980.",
+        "M. Matsumoto and T. Nishimura, \"Mersenne Twister: A 623-dimensionally equidistributed uniform pseudo-random number generator,\" *ACM Transactions on Modeling and Computer Simulation*, vol. 8, no. 1, pp. 3–30, 1998.",
     ]
     for i, r in enumerate(refs, 1):
         p = doc.add_paragraph()
@@ -1081,16 +1087,17 @@ def references():
 def appendices():
     page_break()
     heading("Appendix A. Command-Line Reference", 1)
-    para("Table {T:cli} summarises the three commands; `python -m vmsim <command> --help` prints the same "
+    para("Table {T:cli} summarises the four commands; `vmsim --help` prints the same "
          "options with their defaults.", keep=True)
     table("cli", ["Command", "Options", "Effect"], [
         ["`generate`", "`--workload {locality,pressure,phase,skewed,anomaly,custom,custom-skewed} --out FILE.csv [--seed N] [--write-probability P] [--counts ...] [--pages ...] [--cold-pages ...] [--hot-probability P]`",
          "Writes a trace and a JSON sidecar with its settings"],
         ["`run`", "`--trace FILE --frames F --policy {fifo,lru,clock} [--out DIR] [--show-steps] [--plot] [--window W] [--threshold T]`",
-         "Simulates one policy; writes summary, processes, events, warnings, trace.txt and optional pressure chart"],
+         "Simulates one policy; writes summary, processes, events, pressure data, warnings, trace.txt and optional pressure chart"],
         ["`compare`", "`--trace FILE [--frames F ...] [--out DIR] [--window W] [--threshold T]`",
          "Runs all policies for each frame count; writes comparison.csv, fault_comparison.png, fifo_anomalies.json and per-run folders"],
-    ], "Command-line interface (`python -m vmsim <command>`).", [2.0, 9.4, 5.0], 8.5)
+        ["`bench`", "`--trace FILE [--out FILE.csv]`", "Times FIFO, LRU and Clock with 4 and 16 frames (best of five runs)"],
+    ], "Command-line interface (`vmsim <command>`).", [2.0, 9.4, 5.0], 8.5)
 
     heading("Appendix B. Sample Outputs", 1)
     para("Step-by-step FIFO run on the Belady trace with four frames (`--show-steps`, abridged). Each line shows "
@@ -1100,14 +1107,14 @@ def appendices():
     code("\n".join(l.split(" policy=")[0] for l in lines[1:13]), 7)
     para("Error handling examples:", keep=True)
     code('''
-$ python -m vmsim run --trace traces/anomaly.csv --frames 0 --policy fifo
-__main__.py run: error: argument --frames: must be a positive integer          (exit 2)
-$ python -m vmsim run --trace bad.csv --frames 2 --policy lru     # row 3 is "1,1,X"
-__main__.py: error: CSV row 3: operation must be uppercase R or W            (exit 2)
-$ python -m vmsim run --trace traces/phase.csv --frames 4 --policy lru --threshold 1.5
-__main__.py run: error: argument --threshold: must be a number greater than 0 and at most 1
-$ python -m vmsim run --trace missing.csv --frames 2 --policy lru
-__main__.py: error: [Errno 2] No such file or directory: 'missing.csv'
+$ vmsim run --trace traces/anomaly.csv --frames 0 --policy fifo
+vmsim run: error: argument --frames: must be a positive integer                (exit 2)
+$ vmsim run --trace bad.csv --frames 2 --policy lru     # row 3 is "1,1,X"
+vmsim run: error: CSV row 3: operation must be uppercase R or W                (exit 2)
+$ vmsim run --trace traces/phase.csv --frames 4 --policy lru --threshold 1.5
+vmsim run: error: argument --threshold: must be a number greater than 0 and at most 1
+$ vmsim run --trace missing.csv --frames 2 --policy lru
+vmsim run: error: cannot open trace file 'missing.csv'                        (exit 2)
 ''', 7.5)
     figure("perproc", "fig_per_process.png", "Per-process page faults on the skewed workload with F = 8 for each policy.", 12.5)
     figure("skewpressure", "results/skewed/lru_F8/pressure.png", "Skewed workload under LRU with F = 8: per-process working sets, "
@@ -1115,7 +1122,8 @@ __main__.py: error: [Errno 2] No such file or directory: 'missing.csv'
 
     heading("Appendix C. Automated Test List", 1)
     para("Table {T:tests} lists every automated test, grouped by the scenario category of Table {T:testcats}. "
-         "File prefixes: A = `test_analysis.py`, E = `test_engine.py`, C = `test_io_cli.py`.", keep=True)
+         "Group prefixes (all in `tests/test_vmsim.c`): A = working sets and warnings, E = engine, policies and "
+         "workloads, C = files and command line.", keep=True)
     cats = categorised_tests()
     table("tests", ["Category", "Count", "Tests"], [[k, len(v), ", ".join(v)] for k, v in cats.items()],
           f"All {N_TESTS} automated tests by category (all passing).", [2.0, 1.3, 13.1], 7, "lcl")
@@ -1123,16 +1131,17 @@ __main__.py: error: [Errno 2] No such file or directory: 'missing.csv'
     heading("Appendix D. Submission Contents", 1)
     code('''
 ICS433_Virtual_Memory/
-  README.md               setup, usage, file formats, team
-  requirements.txt        matplotlib (charts); requirements-dev.txt adds optional pytest
-  run_demo.py             regenerates all traces, experiments, charts and results/RESULTS.md
-  run_all.sh, run_all.ps1 one-shot setup, tests and experiments (Linux/WSL, Windows)
-  vmsim/                  simulator package (model, traceio, workloads, engine, policies,
-                          analysis, output, experiments, cli, __main__)
-  tests/                  60 unittest cases (engine, analysis, I/O and CLI)
+  README.md               build, usage, file formats, team
+  Makefile, build.ps1     build the simulator and tests (Linux/WSL, Windows)
+  src/                    the simulator in C (vmsim.h, engine, policy, analysis, trace,
+                          workload, rng, output, cli, util, main)
+  tests/test_vmsim.c      60 automated tests
+  visualize.py            charts and results/RESULTS.md (Python, matplotlib)
+  requirements.txt        matplotlib (charts only)
+  run_demo.sh, .ps1       rebuild all traces, experiments, charts and results/RESULTS.md
   traces/                 saved input traces + JSON settings (seed 11)
   results/                comparison CSVs, charts, per-run logs, RESULTS.md, benchmark,
-                          environment, demo_output.txt
+                          environment.txt, demo_output.txt
   docs/                   FINAL_REPORT.pdf/.docx, DESIGN.md, TEST_REPORT.md, DEMO.md,
                           PROGRESS_REPORT (Phase 2), test_output.txt,
                           report/ (figure and report build scripts, figures)
@@ -1141,7 +1150,7 @@ ICS433_Virtual_Memory/
     para("Table {T:team} shows how the implementation and its tests were divided. Each member owned one "
          "quarter of the simulator, and every member can explain the complete program.", keep=True)
     table("team", ["Member", "KFUPM ID", "Primary implementation and tests"], [
-        ["Mohammed Alzaid", "202272600", "Engine and frame state, page table, FIFO/LRU, process cleanup; policy, engine and invariant tests"],
+        ["Mohammed Alzaid", "202272600", "Engine and frame state, page lookup, FIFO/LRU, process cleanup; policy, engine and invariant tests"],
         ["Saad Bin Waqas", "202337730", "Working sets, pressure warnings, per-process metrics, phase-change analysis; analysis tests"],
         ["Muhammad Ammar Sohail", "202356790", "CSV validation, seeded workload generator, CLI; input and CLI tests"],
         ["Belal Shebl", "202361930", "Clock policy, comparison runner, FIFO anomaly check, CSV/JSON results, charts; Clock and comparison tests"],

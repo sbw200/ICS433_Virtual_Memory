@@ -18,17 +18,12 @@
   "final_occupied_frames": 0,
   "settings": {
     "trace_file": "anomaly.csv",
-    "trace_sha256": "5d394ac2f747546b8895e38b3a6134093aba56b7fd233c32ecc922e04553d29c",
-    "simulator_version": "1.1.0",
-    "python_version": "3.12.9",
-    "working_set_window": 20,
-    "fault_rate_window": 20,
-    "fault_threshold": 0.5,
+    "simulator_version": "2.0.0",
     "allocation": "global, lowest free frame",
     "cleanup": "immediately after last reference; sample before cleanup",
     "workload_metadata": {
-      "workload": "anomaly",
-      "write_probability": 0
-    }
+  "workload": "anomaly",
+  "write_probability": 0
+}
   }
 }

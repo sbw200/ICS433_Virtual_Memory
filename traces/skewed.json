@@ -1,20 +1,8 @@
 {
   "workload": "skewed",
-  "counts": [
-    150,
-    150,
-    150
-  ],
-  "hot_pages": [
-    3,
-    3,
-    3
-  ],
-  "cold_pages": [
-    9,
-    9,
-    9
-  ],
+  "counts": [150, 150, 150],
+  "hot_pages": [3, 3, 3],
+  "cold_pages": [9, 9, 9],
   "hot_probability": 0.8,
   "seed": 11,
   "write_probability": 0.3,

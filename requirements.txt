@@ -1,2 +1,2 @@
-# Needed for static charts. The simulator and unittest suite use the standard library.
+# Only needed for the charts (visualize.py). The simulator itself is plain C.
 matplotlib>=3.8,<4

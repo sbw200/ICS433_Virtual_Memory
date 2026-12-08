@@ -1,454 +1,454 @@
 Frames are sampled before completion cleanup. * = dirty, r = reference bit.
-   1 P1 page=2 R FAULT frame=0 [0:P1/2(r=1) | 1:empty | 2:empty | 3:empty] D=1 warning=False policy={'order_oldest_first': [0]}
-   2 P2 page=1 R FAULT frame=1 [0:P1/2(r=1) | 1:P2/1(r=1) | 2:empty | 3:empty] D=2 warning=False policy={'order_oldest_first': [0, 1]}
-   3 P3 page=0 R FAULT frame=2 [0:P1/2(r=1) | 1:P2/1(r=1) | 2:P3/0(r=1) | 3:empty] D=3 warning=False policy={'order_oldest_first': [0, 1, 2]}
-   4 P1 page=2 R HIT   frame=0 [0:P1/2(r=1) | 1:P2/1(r=1) | 2:P3/0(r=1) | 3:empty] D=3 warning=False policy={'order_oldest_first': [0, 1, 2]}
-   5 P2 page=1 W HIT   frame=1 [0:P1/2(r=1) | 1:P2/1*(r=1) | 2:P3/0(r=1) | 3:empty] D=3 warning=False policy={'order_oldest_first': [0, 1, 2]}
-   6 P3 page=2 R FAULT frame=3 [0:P1/2(r=1) | 1:P2/1*(r=1) | 2:P3/0(r=1) | 3:P3/2(r=1)] D=4 warning=False policy={'order_oldest_first': [0, 1, 2, 3]}
-   7 P1 page=1 R FAULT frame=0 evict=P1/2 [0:P1/1(r=1) | 1:P2/1*(r=1) | 2:P3/0(r=1) | 3:P3/2(r=1)] D=5 warning=False policy={'order_oldest_first': [1, 2, 3, 0]}
-   8 P2 page=2 R FAULT frame=1 evict=P2/1 [0:P1/1(r=1) | 1:P2/2(r=1) | 2:P3/0(r=1) | 3:P3/2(r=1)] D=6 warning=False policy={'order_oldest_first': [2, 3, 0, 1]}
-   9 P3 page=2 W HIT   frame=3 [0:P1/1(r=1) | 1:P2/2(r=1) | 2:P3/0(r=1) | 3:P3/2*(r=1)] D=6 warning=False policy={'order_oldest_first': [2, 3, 0, 1]}
-  10 P1 page=0 R FAULT frame=2 evict=P3/0 [0:P1/1(r=1) | 1:P2/2(r=1) | 2:P1/0(r=1) | 3:P3/2*(r=1)] D=7 warning=False policy={'order_oldest_first': [3, 0, 1, 2]}
-  11 P2 page=1 R FAULT frame=3 evict=P3/2 [0:P1/1(r=1) | 1:P2/2(r=1) | 2:P1/0(r=1) | 3:P2/1(r=1)] D=7 warning=False policy={'order_oldest_first': [0, 1, 2, 3]}
-  12 P3 page=11 W FAULT frame=0 evict=P1/1 [0:P3/11*(r=1) | 1:P2/2(r=1) | 2:P1/0(r=1) | 3:P2/1(r=1)] D=8 warning=False policy={'order_oldest_first': [1, 2, 3, 0]}
-  13 P1 page=0 R HIT   frame=2 [0:P3/11*(r=1) | 1:P2/2(r=1) | 2:P1/0(r=1) | 3:P2/1(r=1)] D=8 warning=False policy={'order_oldest_first': [1, 2, 3, 0]}
-  14 P2 page=1 R HIT   frame=3 [0:P3/11*(r=1) | 1:P2/2(r=1) | 2:P1/0(r=1) | 3:P2/1(r=1)] D=8 warning=False policy={'order_oldest_first': [1, 2, 3, 0]}
-  15 P3 page=0 R FAULT frame=1 evict=P2/2 [0:P3/11*(r=1) | 1:P3/0(r=1) | 2:P1/0(r=1) | 3:P2/1(r=1)] D=8 warning=False policy={'order_oldest_first': [2, 3, 0, 1]}
-  16 P1 page=0 R HIT   frame=2 [0:P3/11*(r=1) | 1:P3/0(r=1) | 2:P1/0(r=1) | 3:P2/1(r=1)] D=8 warning=False policy={'order_oldest_first': [2, 3, 0, 1]}
-  17 P2 page=2 R FAULT frame=2 evict=P1/0 [0:P3/11*(r=1) | 1:P3/0(r=1) | 2:P2/2(r=1) | 3:P2/1(r=1)] D=8 warning=False policy={'order_oldest_first': [3, 0, 1, 2]}
-  18 P3 page=1 R FAULT frame=3 evict=P2/1 [0:P3/11*(r=1) | 1:P3/0(r=1) | 2:P2/2(r=1) | 3:P3/1(r=1)] D=9 warning=False policy={'order_oldest_first': [0, 1, 2, 3]}
-  19 P1 page=3 W FAULT frame=0 evict=P3/11 [0:P1/3*(r=1) | 1:P3/0(r=1) | 2:P2/2(r=1) | 3:P3/1(r=1)] D=10 warning=False policy={'order_oldest_first': [1, 2, 3, 0]}
-  20 P2 page=3 R FAULT frame=1 evict=P3/0 [0:P1/3*(r=1) | 1:P2/3(r=1) | 2:P2/2(r=1) | 3:P3/1(r=1)] D=11 warning=False policy={'order_oldest_first': [2, 3, 0, 1]}
-  21 P3 page=9 R FAULT frame=2 evict=P2/2 [0:P1/3*(r=1) | 1:P2/3(r=1) | 2:P3/9(r=1) | 3:P3/1(r=1)] D=12 warning=False policy={'order_oldest_first': [3, 0, 1, 2]}
-  22 P1 page=0 R FAULT frame=3 evict=P3/1 [0:P1/3*(r=1) | 1:P2/3(r=1) | 2:P3/9(r=1) | 3:P1/0(r=1)] D=12 warning=False policy={'order_oldest_first': [0, 1, 2, 3]}
-  23 P2 page=0 R FAULT frame=0 evict=P1/3 [0:P2/0(r=1) | 1:P2/3(r=1) | 2:P3/9(r=1) | 3:P1/0(r=1)] D=13 warning=False policy={'order_oldest_first': [1, 2, 3, 0]}
-  24 P3 page=1 R FAULT frame=1 evict=P2/3 [0:P2/0(r=1) | 1:P3/1(r=1) | 2:P3/9(r=1) | 3:P1/0(r=1)] D=13 warning=False policy={'order_oldest_first': [2, 3, 0, 1]}
-  25 P1 page=0 R HIT   frame=3 [0:P2/0(r=1) | 1:P3/1(r=1) | 2:P3/9(r=1) | 3:P1/0(r=1)] D=13 warning=False policy={'order_oldest_first': [2, 3, 0, 1]}
-  26 P2 page=1 R FAULT frame=2 evict=P3/9 [0:P2/0(r=1) | 1:P3/1(r=1) | 2:P2/1(r=1) | 3:P1/0(r=1)] D=13 warning=False policy={'order_oldest_first': [3, 0, 1, 2]}
-  27 P3 page=2 W FAULT frame=3 evict=P1/0 [0:P2/0(r=1) | 1:P3/1(r=1) | 2:P2/1(r=1) | 3:P3/2*(r=1)] D=13 warning=False policy={'order_oldest_first': [0, 1, 2, 3]}
-  28 P1 page=2 R FAULT frame=0 evict=P2/0 [0:P1/2(r=1) | 1:P3/1(r=1) | 2:P2/1(r=1) | 3:P3/2*(r=1)] D=13 warning=False policy={'order_oldest_first': [1, 2, 3, 0]}
-  29 P2 page=1 W HIT   frame=2 [0:P1/2(r=1) | 1:P3/1(r=1) | 2:P2/1*(r=1) | 3:P3/2*(r=1)] D=13 warning=False policy={'order_oldest_first': [1, 2, 3, 0]}
-  30 P3 page=0 W FAULT frame=1 evict=P3/1 [0:P1/2(r=1) | 1:P3/0*(r=1) | 2:P2/1*(r=1) | 3:P3/2*(r=1)] D=13 warning=False policy={'order_oldest_first': [2, 3, 0, 1]}
-  31 P1 page=7 R FAULT frame=2 evict=P2/1 [0:P1/2(r=1) | 1:P3/0*(r=1) | 2:P1/7(r=1) | 3:P3/2*(r=1)] D=14 warning=False policy={'order_oldest_first': [3, 0, 1, 2]}
-  32 P2 page=0 R FAULT frame=3 evict=P3/2 [0:P1/2(r=1) | 1:P3/0*(r=1) | 2:P1/7(r=1) | 3:P2/0(r=1)] D=14 warning=False policy={'order_oldest_first': [0, 1, 2, 3]}
-  33 P3 page=4 W FAULT frame=0 evict=P1/2 [0:P3/4*(r=1) | 1:P3/0*(r=1) | 2:P1/7(r=1) | 3:P2/0(r=1)] D=15 warning=False policy={'order_oldest_first': [1, 2, 3, 0]}
-  34 P1 page=1 W FAULT frame=1 evict=P3/0 [0:P3/4*(r=1) | 1:P1/1*(r=1) | 2:P1/7(r=1) | 3:P2/0(r=1)] D=15 warning=False policy={'order_oldest_first': [2, 3, 0, 1]}
-  35 P2 page=1 R FAULT frame=2 evict=P1/7 [0:P3/4*(r=1) | 1:P1/1*(r=1) | 2:P2/1(r=1) | 3:P2/0(r=1)] D=15 warning=False policy={'order_oldest_first': [3, 0, 1, 2]}
-  36 P3 page=0 W FAULT frame=3 evict=P2/0 [0:P3/4*(r=1) | 1:P1/1*(r=1) | 2:P2/1(r=1) | 3:P3/0*(r=1)] D=15 warning=False policy={'order_oldest_first': [0, 1, 2, 3]}
-  37 P1 page=0 W FAULT frame=0 evict=P3/4 [0:P1/0*(r=1) | 1:P1/1*(r=1) | 2:P2/1(r=1) | 3:P3/0*(r=1)] D=15 warning=False policy={'order_oldest_first': [1, 2, 3, 0]}
-  38 P2 page=2 R FAULT frame=1 evict=P1/1 [0:P1/0*(r=1) | 1:P2/2(r=1) | 2:P2/1(r=1) | 3:P3/0*(r=1)] D=15 warning=False policy={'order_oldest_first': [2, 3, 0, 1]}
-  39 P3 page=10 R FAULT frame=2 evict=P2/1 [0:P1/0*(r=1) | 1:P2/2(r=1) | 2:P3/10(r=1) | 3:P3/0*(r=1)] D=16 warning=False policy={'order_oldest_first': [3, 0, 1, 2]}
-  40 P1 page=1 W FAULT frame=3 evict=P3/0 [0:P1/0*(r=1) | 1:P2/2(r=1) | 2:P3/10(r=1) | 3:P1/1*(r=1)] D=16 warning=False policy={'order_oldest_first': [0, 1, 2, 3]}
-  41 P2 page=0 R FAULT frame=0 evict=P1/0 [0:P2/0(r=1) | 1:P2/2(r=1) | 2:P3/10(r=1) | 3:P1/1*(r=1)] D=16 warning=False policy={'order_oldest_first': [1, 2, 3, 0]}
-  42 P3 page=0 W FAULT frame=1 evict=P2/2 [0:P2/0(r=1) | 1:P3/0*(r=1) | 2:P3/10(r=1) | 3:P1/1*(r=1)] D=16 warning=False policy={'order_oldest_first': [2, 3, 0, 1]}
-  43 P1 page=2 W FAULT frame=2 evict=P3/10 [0:P2/0(r=1) | 1:P3/0*(r=1) | 2:P1/2*(r=1) | 3:P1/1*(r=1)] D=16 warning=False policy={'order_oldest_first': [3, 0, 1, 2]}
-  44 P2 page=10 R FAULT frame=3 evict=P1/1 [0:P2/0(r=1) | 1:P3/0*(r=1) | 2:P1/2*(r=1) | 3:P2/10(r=1)] D=17 warning=False policy={'order_oldest_first': [0, 1, 2, 3]}
-  45 P3 page=0 W HIT   frame=1 [0:P2/0(r=1) | 1:P3/0*(r=1) | 2:P1/2*(r=1) | 3:P2/10(r=1)] D=17 warning=False policy={'order_oldest_first': [0, 1, 2, 3]}
-  46 P1 page=1 W FAULT frame=0 evict=P2/0 [0:P1/1*(r=1) | 1:P3/0*(r=1) | 2:P1/2*(r=1) | 3:P2/10(r=1)] D=17 warning=False policy={'order_oldest_first': [1, 2, 3, 0]}
-  47 P2 page=1 R FAULT frame=1 evict=P3/0 [0:P1/1*(r=1) | 1:P2/1(r=1) | 2:P1/2*(r=1) | 3:P2/10(r=1)] D=17 warning=False policy={'order_oldest_first': [2, 3, 0, 1]}
-  48 P3 page=10 W FAULT frame=2 evict=P1/2 [0:P1/1*(r=1) | 1:P2/1(r=1) | 2:P3/10*(r=1) | 3:P2/10(r=1)] D=17 warning=False policy={'order_oldest_first': [3, 0, 1, 2]}
-  49 P1 page=2 R FAULT frame=3 evict=P2/10 [0:P1/1*(r=1) | 1:P2/1(r=1) | 2:P3/10*(r=1) | 3:P1/2(r=1)] D=17 warning=False policy={'order_oldest_first': [0, 1, 2, 3]}
-  50 P2 page=1 R HIT   frame=1 [0:P1/1*(r=1) | 1:P2/1(r=1) | 2:P3/10*(r=1) | 3:P1/2(r=1)] D=17 warning=False policy={'order_oldest_first': [0, 1, 2, 3]}
-  51 P3 page=4 W FAULT frame=0 evict=P1/1 [0:P3/4*(r=1) | 1:P2/1(r=1) | 2:P3/10*(r=1) | 3:P1/2(r=1)] D=17 warning=False policy={'order_oldest_first': [1, 2, 3, 0]}
-  52 P1 page=6 R FAULT frame=1 evict=P2/1 [0:P3/4*(r=1) | 1:P1/6(r=1) | 2:P3/10*(r=1) | 3:P1/2(r=1)] D=18 warning=False policy={'order_oldest_first': [2, 3, 0, 1]}
-  53 P2 page=1 R FAULT frame=2 evict=P3/10 [0:P3/4*(r=1) | 1:P1/6(r=1) | 2:P2/1(r=1) | 3:P1/2(r=1)] D=18 warning=False policy={'order_oldest_first': [3, 0, 1, 2]}
-  54 P3 page=0 W FAULT frame=3 evict=P1/2 [0:P3/4*(r=1) | 1:P1/6(r=1) | 2:P2/1(r=1) | 3:P3/0*(r=1)] D=18 warning=False policy={'order_oldest_first': [0, 1, 2, 3]}
-  55 P1 page=0 W FAULT frame=0 evict=P3/4 [0:P1/0*(r=1) | 1:P1/6(r=1) | 2:P2/1(r=1) | 3:P3/0*(r=1)] D=18 warning=False policy={'order_oldest_first': [1, 2, 3, 0]}
-  56 P2 page=1 R HIT   frame=2 [0:P1/0*(r=1) | 1:P1/6(r=1) | 2:P2/1(r=1) | 3:P3/0*(r=1)] D=18 warning=False policy={'order_oldest_first': [1, 2, 3, 0]}
-  57 P3 page=2 R FAULT frame=1 evict=P1/6 [0:P1/0*(r=1) | 1:P3/2(r=1) | 2:P2/1(r=1) | 3:P3/0*(r=1)] D=18 warning=False policy={'order_oldest_first': [2, 3, 0, 1]}
-  58 P1 page=3 R FAULT frame=2 evict=P2/1 [0:P1/0*(r=1) | 1:P3/2(r=1) | 2:P1/3(r=1) | 3:P3/0*(r=1)] D=18 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
-  59 P2 page=1 R FAULT frame=3 evict=P3/0 [0:P1/0*(r=1) | 1:P3/2(r=1) | 2:P1/3(r=1) | 3:P2/1(r=1)] D=18 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
-  60 P3 page=3 R FAULT frame=0 evict=P1/0 [0:P3/3(r=1) | 1:P3/2(r=1) | 2:P1/3(r=1) | 3:P2/1(r=1)] D=19 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
-  61 P1 page=0 R FAULT frame=1 evict=P3/2 [0:P3/3(r=1) | 1:P1/0(r=1) | 2:P1/3(r=1) | 3:P2/1(r=1)] D=19 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
-  62 P2 page=0 W FAULT frame=2 evict=P1/3 [0:P3/3(r=1) | 1:P1/0(r=1) | 2:P2/0*(r=1) | 3:P2/1(r=1)] D=19 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
-  63 P3 page=2 W FAULT frame=3 evict=P2/1 [0:P3/3(r=1) | 1:P1/0(r=1) | 2:P2/0*(r=1) | 3:P3/2*(r=1)] D=19 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
-  64 P1 page=5 R FAULT frame=0 evict=P3/3 [0:P1/5(r=1) | 1:P1/0(r=1) | 2:P2/0*(r=1) | 3:P3/2*(r=1)] D=20 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
-  65 P2 page=8 W FAULT frame=1 evict=P1/0 [0:P1/5(r=1) | 1:P2/8*(r=1) | 2:P2/0*(r=1) | 3:P3/2*(r=1)] D=21 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
-  66 P3 page=0 R FAULT frame=2 evict=P2/0 [0:P1/5(r=1) | 1:P2/8*(r=1) | 2:P3/0(r=1) | 3:P3/2*(r=1)] D=21 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
-  67 P1 page=0 R FAULT frame=3 evict=P3/2 [0:P1/5(r=1) | 1:P2/8*(r=1) | 2:P3/0(r=1) | 3:P1/0(r=1)] D=21 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
-  68 P2 page=2 R FAULT frame=0 evict=P1/5 [0:P2/2(r=1) | 1:P2/8*(r=1) | 2:P3/0(r=1) | 3:P1/0(r=1)] D=21 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
-  69 P3 page=0 R HIT   frame=2 [0:P2/2(r=1) | 1:P2/8*(r=1) | 2:P3/0(r=1) | 3:P1/0(r=1)] D=21 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
-  70 P1 page=2 W FAULT frame=1 evict=P2/8 [0:P2/2(r=1) | 1:P1/2*(r=1) | 2:P3/0(r=1) | 3:P1/0(r=1)] D=21 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
-  71 P2 page=1 R FAULT frame=2 evict=P3/0 [0:P2/2(r=1) | 1:P1/2*(r=1) | 2:P2/1(r=1) | 3:P1/0(r=1)] D=21 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
-  72 P3 page=2 R FAULT frame=3 evict=P1/0 [0:P2/2(r=1) | 1:P1/2*(r=1) | 2:P2/1(r=1) | 3:P3/2(r=1)] D=20 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
-  73 P1 page=1 R FAULT frame=0 evict=P2/2 [0:P1/1(r=1) | 1:P1/2*(r=1) | 2:P2/1(r=1) | 3:P3/2(r=1)] D=20 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
-  74 P2 page=2 W FAULT frame=1 evict=P1/2 [0:P1/1(r=1) | 1:P2/2*(r=1) | 2:P2/1(r=1) | 3:P3/2(r=1)] D=20 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
-  75 P3 page=1 W FAULT frame=2 evict=P2/1 [0:P1/1(r=1) | 1:P2/2*(r=1) | 2:P3/1*(r=1) | 3:P3/2(r=1)] D=20 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
-  76 P1 page=4 R FAULT frame=3 evict=P3/2 [0:P1/1(r=1) | 1:P2/2*(r=1) | 2:P3/1*(r=1) | 3:P1/4(r=1)] D=21 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
-  77 P2 page=1 W FAULT frame=0 evict=P1/1 [0:P2/1*(r=1) | 1:P2/2*(r=1) | 2:P3/1*(r=1) | 3:P1/4(r=1)] D=21 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
-  78 P3 page=1 W HIT   frame=2 [0:P2/1*(r=1) | 1:P2/2*(r=1) | 2:P3/1*(r=1) | 3:P1/4(r=1)] D=21 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
-  79 P1 page=2 W FAULT frame=1 evict=P2/2 [0:P2/1*(r=1) | 1:P1/2*(r=1) | 2:P3/1*(r=1) | 3:P1/4(r=1)] D=21 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
-  80 P2 page=10 R FAULT frame=2 evict=P3/1 [0:P2/1*(r=1) | 1:P1/2*(r=1) | 2:P2/10(r=1) | 3:P1/4(r=1)] D=20 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
-  81 P3 page=1 R FAULT frame=3 evict=P1/4 [0:P2/1*(r=1) | 1:P1/2*(r=1) | 2:P2/10(r=1) | 3:P3/1(r=1)] D=19 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
-  82 P1 page=1 R FAULT frame=0 evict=P2/1 [0:P1/1(r=1) | 1:P1/2*(r=1) | 2:P2/10(r=1) | 3:P3/1(r=1)] D=19 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
-  83 P2 page=0 R FAULT frame=1 evict=P1/2 [0:P1/1(r=1) | 1:P2/0(r=1) | 2:P2/10(r=1) | 3:P3/1(r=1)] D=19 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
-  84 P3 page=2 R FAULT frame=2 evict=P2/10 [0:P1/1(r=1) | 1:P2/0(r=1) | 2:P3/2(r=1) | 3:P3/1(r=1)] D=19 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
-  85 P1 page=0 R FAULT frame=3 evict=P3/1 [0:P1/1(r=1) | 1:P2/0(r=1) | 2:P3/2(r=1) | 3:P1/0(r=1)] D=19 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
-  86 P2 page=3 R FAULT frame=0 evict=P1/1 [0:P2/3(r=1) | 1:P2/0(r=1) | 2:P3/2(r=1) | 3:P1/0(r=1)] D=20 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
-  87 P3 page=7 R FAULT frame=1 evict=P2/0 [0:P2/3(r=1) | 1:P3/7(r=1) | 2:P3/2(r=1) | 3:P1/0(r=1)] D=21 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
-  88 P1 page=1 W FAULT frame=2 evict=P3/2 [0:P2/3(r=1) | 1:P3/7(r=1) | 2:P1/1*(r=1) | 3:P1/0(r=1)] D=21 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
-  89 P2 page=1 R FAULT frame=3 evict=P1/0 [0:P2/3(r=1) | 1:P3/7(r=1) | 2:P1/1*(r=1) | 3:P2/1(r=1)] D=21 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
-  90 P3 page=2 R FAULT frame=0 evict=P2/3 [0:P3/2(r=1) | 1:P3/7(r=1) | 2:P1/1*(r=1) | 3:P2/1(r=1)] D=21 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
-  91 P1 page=10 R FAULT frame=1 evict=P3/7 [0:P3/2(r=1) | 1:P1/10(r=1) | 2:P1/1*(r=1) | 3:P2/1(r=1)] D=21 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
-  92 P2 page=7 R FAULT frame=2 evict=P1/1 [0:P3/2(r=1) | 1:P1/10(r=1) | 2:P2/7(r=1) | 3:P2/1(r=1)] D=22 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
-  93 P3 page=2 W HIT   frame=0 [0:P3/2*(r=1) | 1:P1/10(r=1) | 2:P2/7(r=1) | 3:P2/1(r=1)] D=22 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
-  94 P1 page=2 R FAULT frame=3 evict=P2/1 [0:P3/2*(r=1) | 1:P1/10(r=1) | 2:P2/7(r=1) | 3:P1/2(r=1)] D=22 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
-  95 P2 page=0 R FAULT frame=0 evict=P3/2 [0:P2/0(r=1) | 1:P1/10(r=1) | 2:P2/7(r=1) | 3:P1/2(r=1)] D=22 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
-  96 P3 page=1 W FAULT frame=1 evict=P1/10 [0:P2/0(r=1) | 1:P3/1*(r=1) | 2:P2/7(r=1) | 3:P1/2(r=1)] D=22 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
-  97 P1 page=0 R FAULT frame=2 evict=P2/7 [0:P2/0(r=1) | 1:P3/1*(r=1) | 2:P1/0(r=1) | 3:P1/2(r=1)] D=22 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
-  98 P2 page=0 R HIT   frame=0 [0:P2/0(r=1) | 1:P3/1*(r=1) | 2:P1/0(r=1) | 3:P1/2(r=1)] D=22 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
-  99 P3 page=1 R HIT   frame=1 [0:P2/0(r=1) | 1:P3/1*(r=1) | 2:P1/0(r=1) | 3:P1/2(r=1)] D=22 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 100 P1 page=0 R HIT   frame=2 [0:P2/0(r=1) | 1:P3/1*(r=1) | 2:P1/0(r=1) | 3:P1/2(r=1)] D=22 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 101 P2 page=2 W FAULT frame=3 evict=P1/2 [0:P2/0(r=1) | 1:P3/1*(r=1) | 2:P1/0(r=1) | 3:P2/2*(r=1)] D=22 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 102 P3 page=2 W FAULT frame=0 evict=P2/0 [0:P3/2*(r=1) | 1:P3/1*(r=1) | 2:P1/0(r=1) | 3:P2/2*(r=1)] D=22 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 103 P1 page=1 R FAULT frame=1 evict=P3/1 [0:P3/2*(r=1) | 1:P1/1(r=1) | 2:P1/0(r=1) | 3:P2/2*(r=1)] D=22 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 104 P2 page=11 R FAULT frame=2 evict=P1/0 [0:P3/2*(r=1) | 1:P1/1(r=1) | 2:P2/11(r=1) | 3:P2/2*(r=1)] D=23 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 105 P3 page=1 R FAULT frame=3 evict=P2/2 [0:P3/2*(r=1) | 1:P1/1(r=1) | 2:P2/11(r=1) | 3:P3/1(r=1)] D=23 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 106 P1 page=0 W FAULT frame=0 evict=P3/2 [0:P1/0*(r=1) | 1:P1/1(r=1) | 2:P2/11(r=1) | 3:P3/1(r=1)] D=23 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 107 P2 page=9 W FAULT frame=1 evict=P1/1 [0:P1/0*(r=1) | 1:P2/9*(r=1) | 2:P2/11(r=1) | 3:P3/1(r=1)] D=24 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 108 P3 page=2 R FAULT frame=2 evict=P2/11 [0:P1/0*(r=1) | 1:P2/9*(r=1) | 2:P3/2(r=1) | 3:P3/1(r=1)] D=23 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 109 P1 page=2 R FAULT frame=3 evict=P3/1 [0:P1/0*(r=1) | 1:P2/9*(r=1) | 2:P3/2(r=1) | 3:P1/2(r=1)] D=23 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 110 P2 page=8 R FAULT frame=0 evict=P1/0 [0:P2/8(r=1) | 1:P2/9*(r=1) | 2:P3/2(r=1) | 3:P1/2(r=1)] D=23 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 111 P3 page=0 W FAULT frame=1 evict=P2/9 [0:P2/8(r=1) | 1:P3/0*(r=1) | 2:P3/2(r=1) | 3:P1/2(r=1)] D=22 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 112 P1 page=4 W FAULT frame=2 evict=P3/2 [0:P2/8(r=1) | 1:P3/0*(r=1) | 2:P1/4*(r=1) | 3:P1/2(r=1)] D=21 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 113 P2 page=4 R FAULT frame=3 evict=P1/2 [0:P2/8(r=1) | 1:P3/0*(r=1) | 2:P1/4*(r=1) | 3:P2/4(r=1)] D=22 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 114 P3 page=1 W FAULT frame=0 evict=P2/8 [0:P3/1*(r=1) | 1:P3/0*(r=1) | 2:P1/4*(r=1) | 3:P2/4(r=1)] D=22 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 115 P1 page=0 R FAULT frame=1 evict=P3/0 [0:P3/1*(r=1) | 1:P1/0(r=1) | 2:P1/4*(r=1) | 3:P2/4(r=1)] D=22 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 116 P2 page=1 R FAULT frame=2 evict=P1/4 [0:P3/1*(r=1) | 1:P1/0(r=1) | 2:P2/1(r=1) | 3:P2/4(r=1)] D=22 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 117 P3 page=1 R HIT   frame=0 [0:P3/1*(r=1) | 1:P1/0(r=1) | 2:P2/1(r=1) | 3:P2/4(r=1)] D=22 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 118 P1 page=0 R HIT   frame=1 [0:P3/1*(r=1) | 1:P1/0(r=1) | 2:P2/1(r=1) | 3:P2/4(r=1)] D=21 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 119 P2 page=2 R FAULT frame=3 evict=P2/4 [0:P3/1*(r=1) | 1:P1/0(r=1) | 2:P2/1(r=1) | 3:P2/2(r=1)] D=21 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 120 P3 page=0 R FAULT frame=0 evict=P3/1 [0:P3/0(r=1) | 1:P1/0(r=1) | 2:P2/1(r=1) | 3:P2/2(r=1)] D=20 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 121 P1 page=11 R FAULT frame=1 evict=P1/0 [0:P3/0(r=1) | 1:P1/11(r=1) | 2:P2/1(r=1) | 3:P2/2(r=1)] D=21 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 122 P2 page=1 R HIT   frame=2 [0:P3/0(r=1) | 1:P1/11(r=1) | 2:P2/1(r=1) | 3:P2/2(r=1)] D=21 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 123 P3 page=0 R HIT   frame=0 [0:P3/0(r=1) | 1:P1/11(r=1) | 2:P2/1(r=1) | 3:P2/2(r=1)] D=21 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 124 P1 page=2 R FAULT frame=2 evict=P2/1 [0:P3/0(r=1) | 1:P1/11(r=1) | 2:P1/2(r=1) | 3:P2/2(r=1)] D=20 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 125 P2 page=2 R HIT   frame=3 [0:P3/0(r=1) | 1:P1/11(r=1) | 2:P1/2(r=1) | 3:P2/2(r=1)] D=20 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 126 P3 page=1 R FAULT frame=3 evict=P2/2 [0:P3/0(r=1) | 1:P1/11(r=1) | 2:P1/2(r=1) | 3:P3/1(r=1)] D=20 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 127 P1 page=6 R FAULT frame=0 evict=P3/0 [0:P1/6(r=1) | 1:P1/11(r=1) | 2:P1/2(r=1) | 3:P3/1(r=1)] D=21 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 128 P2 page=2 R FAULT frame=1 evict=P1/11 [0:P1/6(r=1) | 1:P2/2(r=1) | 2:P1/2(r=1) | 3:P3/1(r=1)] D=21 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 129 P3 page=0 R FAULT frame=2 evict=P1/2 [0:P1/6(r=1) | 1:P2/2(r=1) | 2:P3/0(r=1) | 3:P3/1(r=1)] D=21 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 130 P1 page=0 R FAULT frame=3 evict=P3/1 [0:P1/6(r=1) | 1:P2/2(r=1) | 2:P3/0(r=1) | 3:P1/0(r=1)] D=21 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 131 P2 page=0 R FAULT frame=0 evict=P1/6 [0:P2/0(r=1) | 1:P2/2(r=1) | 2:P3/0(r=1) | 3:P1/0(r=1)] D=21 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 132 P3 page=2 W FAULT frame=1 evict=P2/2 [0:P2/0(r=1) | 1:P3/2*(r=1) | 2:P3/0(r=1) | 3:P1/0(r=1)] D=21 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 133 P1 page=0 W HIT   frame=3 [0:P2/0(r=1) | 1:P3/2*(r=1) | 2:P3/0(r=1) | 3:P1/0*(r=1)] D=21 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 134 P2 page=1 R FAULT frame=2 evict=P3/0 [0:P2/0(r=1) | 1:P3/2*(r=1) | 2:P2/1(r=1) | 3:P1/0*(r=1)] D=21 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 135 P3 page=9 W FAULT frame=3 evict=P1/0 [0:P2/0(r=1) | 1:P3/2*(r=1) | 2:P2/1(r=1) | 3:P3/9*(r=1)] D=22 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 136 P1 page=0 R FAULT frame=0 evict=P2/0 [0:P1/0(r=1) | 1:P3/2*(r=1) | 2:P2/1(r=1) | 3:P3/9*(r=1)] D=22 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 137 P2 page=10 R FAULT frame=1 evict=P3/2 [0:P1/0(r=1) | 1:P2/10(r=1) | 2:P2/1(r=1) | 3:P3/9*(r=1)] D=22 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 138 P3 page=1 R FAULT frame=2 evict=P2/1 [0:P1/0(r=1) | 1:P2/10(r=1) | 2:P3/1(r=1) | 3:P3/9*(r=1)] D=22 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 139 P1 page=5 R FAULT frame=3 evict=P3/9 [0:P1/0(r=1) | 1:P2/10(r=1) | 2:P3/1(r=1) | 3:P1/5(r=1)] D=23 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 140 P2 page=3 W FAULT frame=0 evict=P1/0 [0:P2/3*(r=1) | 1:P2/10(r=1) | 2:P3/1(r=1) | 3:P1/5(r=1)] D=23 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 141 P3 page=2 W FAULT frame=1 evict=P2/10 [0:P2/3*(r=1) | 1:P3/2*(r=1) | 2:P3/1(r=1) | 3:P1/5(r=1)] D=23 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 142 P1 page=0 R FAULT frame=2 evict=P3/1 [0:P2/3*(r=1) | 1:P3/2*(r=1) | 2:P1/0(r=1) | 3:P1/5(r=1)] D=23 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 143 P2 page=2 R FAULT frame=3 evict=P1/5 [0:P2/3*(r=1) | 1:P3/2*(r=1) | 2:P1/0(r=1) | 3:P2/2(r=1)] D=23 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 144 P3 page=7 R FAULT frame=0 evict=P2/3 [0:P3/7(r=1) | 1:P3/2*(r=1) | 2:P1/0(r=1) | 3:P2/2(r=1)] D=23 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 145 P1 page=1 W FAULT frame=1 evict=P3/2 [0:P3/7(r=1) | 1:P1/1*(r=1) | 2:P1/0(r=1) | 3:P2/2(r=1)] D=23 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 146 P2 page=2 R HIT   frame=3 [0:P3/7(r=1) | 1:P1/1*(r=1) | 2:P1/0(r=1) | 3:P2/2(r=1)] D=23 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 147 P3 page=2 R FAULT frame=2 evict=P1/0 [0:P3/7(r=1) | 1:P1/1*(r=1) | 2:P3/2(r=1) | 3:P2/2(r=1)] D=23 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 148 P1 page=0 R FAULT frame=3 evict=P2/2 [0:P3/7(r=1) | 1:P1/1*(r=1) | 2:P3/2(r=1) | 3:P1/0(r=1)] D=23 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 149 P2 page=0 W FAULT frame=0 evict=P3/7 [0:P2/0*(r=1) | 1:P1/1*(r=1) | 2:P3/2(r=1) | 3:P1/0(r=1)] D=23 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 150 P3 page=1 R FAULT frame=1 evict=P1/1 [0:P2/0*(r=1) | 1:P3/1(r=1) | 2:P3/2(r=1) | 3:P1/0(r=1)] D=23 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 151 P1 page=1 R FAULT frame=2 evict=P3/2 [0:P2/0*(r=1) | 1:P3/1(r=1) | 2:P1/1(r=1) | 3:P1/0(r=1)] D=22 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 152 P2 page=0 R HIT   frame=0 [0:P2/0*(r=1) | 1:P3/1(r=1) | 2:P1/1(r=1) | 3:P1/0(r=1)] D=21 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 153 P3 page=0 W FAULT frame=3 evict=P1/0 [0:P2/0*(r=1) | 1:P3/1(r=1) | 2:P1/1(r=1) | 3:P3/0*(r=1)] D=21 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 154 P1 page=1 W HIT   frame=2 [0:P2/0*(r=1) | 1:P3/1(r=1) | 2:P1/1*(r=1) | 3:P3/0*(r=1)] D=21 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 155 P2 page=9 R FAULT frame=0 evict=P2/0 [0:P2/9(r=1) | 1:P3/1(r=1) | 2:P1/1*(r=1) | 3:P3/0*(r=1)] D=21 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 156 P3 page=0 R HIT   frame=3 [0:P2/9(r=1) | 1:P3/1(r=1) | 2:P1/1*(r=1) | 3:P3/0*(r=1)] D=21 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 157 P1 page=0 W FAULT frame=1 evict=P3/1 [0:P2/9(r=1) | 1:P1/0*(r=1) | 2:P1/1*(r=1) | 3:P3/0*(r=1)] D=21 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 158 P2 page=1 R FAULT frame=2 evict=P1/1 [0:P2/9(r=1) | 1:P1/0*(r=1) | 2:P2/1(r=1) | 3:P3/0*(r=1)] D=21 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 159 P3 page=4 R FAULT frame=3 evict=P3/0 [0:P2/9(r=1) | 1:P1/0*(r=1) | 2:P2/1(r=1) | 3:P3/4(r=1)] D=22 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 160 P1 page=1 R FAULT frame=0 evict=P2/9 [0:P1/1(r=1) | 1:P1/0*(r=1) | 2:P2/1(r=1) | 3:P3/4(r=1)] D=22 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 161 P2 page=0 R FAULT frame=1 evict=P1/0 [0:P1/1(r=1) | 1:P2/0(r=1) | 2:P2/1(r=1) | 3:P3/4(r=1)] D=22 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 162 P3 page=0 W FAULT frame=2 evict=P2/1 [0:P1/1(r=1) | 1:P2/0(r=1) | 2:P3/0*(r=1) | 3:P3/4(r=1)] D=22 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 163 P1 page=2 R FAULT frame=3 evict=P3/4 [0:P1/1(r=1) | 1:P2/0(r=1) | 2:P3/0*(r=1) | 3:P1/2(r=1)] D=22 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 164 P2 page=0 W HIT   frame=1 [0:P1/1(r=1) | 1:P2/0*(r=1) | 2:P3/0*(r=1) | 3:P1/2(r=1)] D=21 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 165 P3 page=0 R HIT   frame=2 [0:P1/1(r=1) | 1:P2/0*(r=1) | 2:P3/0*(r=1) | 3:P1/2(r=1)] D=21 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 166 P1 page=4 R FAULT frame=0 evict=P1/1 [0:P1/4(r=1) | 1:P2/0*(r=1) | 2:P3/0*(r=1) | 3:P1/2(r=1)] D=21 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 167 P2 page=2 R FAULT frame=1 evict=P2/0 [0:P1/4(r=1) | 1:P2/2(r=1) | 2:P3/0*(r=1) | 3:P1/2(r=1)] D=21 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 168 P3 page=1 R FAULT frame=2 evict=P3/0 [0:P1/4(r=1) | 1:P2/2(r=1) | 2:P3/1(r=1) | 3:P1/2(r=1)] D=21 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 169 P1 page=1 R FAULT frame=3 evict=P1/2 [0:P1/4(r=1) | 1:P2/2(r=1) | 2:P3/1(r=1) | 3:P1/1(r=1)] D=21 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 170 P2 page=0 R FAULT frame=0 evict=P1/4 [0:P2/0(r=1) | 1:P2/2(r=1) | 2:P3/1(r=1) | 3:P1/1(r=1)] D=20 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 171 P3 page=0 W FAULT frame=1 evict=P2/2 [0:P2/0(r=1) | 1:P3/0*(r=1) | 2:P3/1(r=1) | 3:P1/1(r=1)] D=20 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 172 P1 page=2 R FAULT frame=2 evict=P3/1 [0:P2/0(r=1) | 1:P3/0*(r=1) | 2:P1/2(r=1) | 3:P1/1(r=1)] D=20 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 173 P2 page=5 W FAULT frame=3 evict=P1/1 [0:P2/0(r=1) | 1:P3/0*(r=1) | 2:P1/2(r=1) | 3:P2/5*(r=1)] D=20 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 174 P3 page=1 R FAULT frame=0 evict=P2/0 [0:P3/1(r=1) | 1:P3/0*(r=1) | 2:P1/2(r=1) | 3:P2/5*(r=1)] D=20 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 175 P1 page=9 R FAULT frame=1 evict=P3/0 [0:P3/1(r=1) | 1:P1/9(r=1) | 2:P1/2(r=1) | 3:P2/5*(r=1)] D=21 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 176 P2 page=2 R FAULT frame=2 evict=P1/2 [0:P3/1(r=1) | 1:P1/9(r=1) | 2:P2/2(r=1) | 3:P2/5*(r=1)] D=21 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 177 P3 page=7 W FAULT frame=3 evict=P2/5 [0:P3/1(r=1) | 1:P1/9(r=1) | 2:P2/2(r=1) | 3:P3/7*(r=1)] D=21 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 178 P1 page=2 R FAULT frame=0 evict=P3/1 [0:P1/2(r=1) | 1:P1/9(r=1) | 2:P2/2(r=1) | 3:P3/7*(r=1)] D=21 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 179 P2 page=9 W FAULT frame=1 evict=P1/9 [0:P1/2(r=1) | 1:P2/9*(r=1) | 2:P2/2(r=1) | 3:P3/7*(r=1)] D=21 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 180 P3 page=2 R FAULT frame=2 evict=P2/2 [0:P1/2(r=1) | 1:P2/9*(r=1) | 2:P3/2(r=1) | 3:P3/7*(r=1)] D=21 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 181 P1 page=0 R FAULT frame=3 evict=P3/7 [0:P1/2(r=1) | 1:P2/9*(r=1) | 2:P3/2(r=1) | 3:P1/0(r=1)] D=20 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 182 P2 page=0 R FAULT frame=0 evict=P1/2 [0:P2/0(r=1) | 1:P2/9*(r=1) | 2:P3/2(r=1) | 3:P1/0(r=1)] D=20 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 183 P3 page=0 W FAULT frame=1 evict=P2/9 [0:P2/0(r=1) | 1:P3/0*(r=1) | 2:P3/2(r=1) | 3:P1/0(r=1)] D=20 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 184 P1 page=2 R FAULT frame=2 evict=P3/2 [0:P2/0(r=1) | 1:P3/0*(r=1) | 2:P1/2(r=1) | 3:P1/0(r=1)] D=20 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 185 P2 page=1 R FAULT frame=3 evict=P1/0 [0:P2/0(r=1) | 1:P3/0*(r=1) | 2:P1/2(r=1) | 3:P2/1(r=1)] D=20 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 186 P3 page=1 W FAULT frame=0 evict=P2/0 [0:P3/1*(r=1) | 1:P3/0*(r=1) | 2:P1/2(r=1) | 3:P2/1(r=1)] D=20 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 187 P1 page=0 R FAULT frame=1 evict=P3/0 [0:P3/1*(r=1) | 1:P1/0(r=1) | 2:P1/2(r=1) | 3:P2/1(r=1)] D=19 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 188 P2 page=1 R HIT   frame=3 [0:P3/1*(r=1) | 1:P1/0(r=1) | 2:P1/2(r=1) | 3:P2/1(r=1)] D=19 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 189 P3 page=1 R HIT   frame=0 [0:P3/1*(r=1) | 1:P1/0(r=1) | 2:P1/2(r=1) | 3:P2/1(r=1)] D=19 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 190 P1 page=2 W HIT   frame=2 [0:P3/1*(r=1) | 1:P1/0(r=1) | 2:P1/2*(r=1) | 3:P2/1(r=1)] D=19 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 191 P2 page=1 R HIT   frame=3 [0:P3/1*(r=1) | 1:P1/0(r=1) | 2:P1/2*(r=1) | 3:P2/1(r=1)] D=19 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 192 P3 page=0 R FAULT frame=2 evict=P1/2 [0:P3/1*(r=1) | 1:P1/0(r=1) | 2:P3/0(r=1) | 3:P2/1(r=1)] D=19 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 193 P1 page=1 W FAULT frame=3 evict=P2/1 [0:P3/1*(r=1) | 1:P1/0(r=1) | 2:P3/0(r=1) | 3:P1/1*(r=1)] D=19 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 194 P2 page=11 R FAULT frame=0 evict=P3/1 [0:P2/11(r=1) | 1:P1/0(r=1) | 2:P3/0(r=1) | 3:P1/1*(r=1)] D=20 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 195 P3 page=2 R FAULT frame=1 evict=P1/0 [0:P2/11(r=1) | 1:P3/2(r=1) | 2:P3/0(r=1) | 3:P1/1*(r=1)] D=19 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 196 P1 page=10 R FAULT frame=2 evict=P3/0 [0:P2/11(r=1) | 1:P3/2(r=1) | 2:P1/10(r=1) | 3:P1/1*(r=1)] D=20 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 197 P2 page=2 R FAULT frame=3 evict=P1/1 [0:P2/11(r=1) | 1:P3/2(r=1) | 2:P1/10(r=1) | 3:P2/2(r=1)] D=19 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 198 P3 page=9 R FAULT frame=0 evict=P2/11 [0:P3/9(r=1) | 1:P3/2(r=1) | 2:P1/10(r=1) | 3:P2/2(r=1)] D=20 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 199 P1 page=1 R FAULT frame=1 evict=P3/2 [0:P3/9(r=1) | 1:P1/1(r=1) | 2:P1/10(r=1) | 3:P2/2(r=1)] D=19 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 200 P2 page=11 R FAULT frame=2 evict=P1/10 [0:P3/9(r=1) | 1:P1/1(r=1) | 2:P2/11(r=1) | 3:P2/2(r=1)] D=18 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 201 P3 page=1 R FAULT frame=3 evict=P2/2 [0:P3/9(r=1) | 1:P1/1(r=1) | 2:P2/11(r=1) | 3:P3/1(r=1)] D=18 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 202 P1 page=2 R FAULT frame=0 evict=P3/9 [0:P1/2(r=1) | 1:P1/1(r=1) | 2:P2/11(r=1) | 3:P3/1(r=1)] D=18 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 203 P2 page=1 R FAULT frame=1 evict=P1/1 [0:P1/2(r=1) | 1:P2/1(r=1) | 2:P2/11(r=1) | 3:P3/1(r=1)] D=18 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 204 P3 page=1 R HIT   frame=3 [0:P1/2(r=1) | 1:P2/1(r=1) | 2:P2/11(r=1) | 3:P3/1(r=1)] D=18 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 205 P1 page=0 W FAULT frame=2 evict=P2/11 [0:P1/2(r=1) | 1:P2/1(r=1) | 2:P1/0*(r=1) | 3:P3/1(r=1)] D=18 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 206 P2 page=0 R FAULT frame=3 evict=P3/1 [0:P1/2(r=1) | 1:P2/1(r=1) | 2:P1/0*(r=1) | 3:P2/0(r=1)] D=18 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 207 P3 page=2 R FAULT frame=0 evict=P1/2 [0:P3/2(r=1) | 1:P2/1(r=1) | 2:P1/0*(r=1) | 3:P2/0(r=1)] D=18 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 208 P1 page=9 W FAULT frame=1 evict=P2/1 [0:P3/2(r=1) | 1:P1/9*(r=1) | 2:P1/0*(r=1) | 3:P2/0(r=1)] D=18 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 209 P2 page=8 W FAULT frame=2 evict=P1/0 [0:P3/2(r=1) | 1:P1/9*(r=1) | 2:P2/8*(r=1) | 3:P2/0(r=1)] D=19 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 210 P3 page=9 R FAULT frame=3 evict=P2/0 [0:P3/2(r=1) | 1:P1/9*(r=1) | 2:P2/8*(r=1) | 3:P3/9(r=1)] D=19 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 211 P1 page=0 W FAULT frame=0 evict=P3/2 [0:P1/0*(r=1) | 1:P1/9*(r=1) | 2:P2/8*(r=1) | 3:P3/9(r=1)] D=19 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 212 P2 page=2 R FAULT frame=1 evict=P1/9 [0:P1/0*(r=1) | 1:P2/2(r=1) | 2:P2/8*(r=1) | 3:P3/9(r=1)] D=19 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 213 P3 page=0 R FAULT frame=2 evict=P2/8 [0:P1/0*(r=1) | 1:P2/2(r=1) | 2:P3/0(r=1) | 3:P3/9(r=1)] D=19 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 214 P1 page=2 R FAULT frame=3 evict=P3/9 [0:P1/0*(r=1) | 1:P2/2(r=1) | 2:P3/0(r=1) | 3:P1/2(r=1)] D=19 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 215 P2 page=0 R FAULT frame=0 evict=P1/0 [0:P2/0(r=1) | 1:P2/2(r=1) | 2:P3/0(r=1) | 3:P1/2(r=1)] D=19 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 216 P3 page=1 R FAULT frame=1 evict=P2/2 [0:P2/0(r=1) | 1:P3/1(r=1) | 2:P3/0(r=1) | 3:P1/2(r=1)] D=19 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 217 P1 page=1 R FAULT frame=2 evict=P3/0 [0:P2/0(r=1) | 1:P3/1(r=1) | 2:P1/1(r=1) | 3:P1/2(r=1)] D=19 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 218 P2 page=2 R FAULT frame=3 evict=P1/2 [0:P2/0(r=1) | 1:P3/1(r=1) | 2:P1/1(r=1) | 3:P2/2(r=1)] D=19 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 219 P3 page=2 R FAULT frame=0 evict=P2/0 [0:P3/2(r=1) | 1:P3/1(r=1) | 2:P1/1(r=1) | 3:P2/2(r=1)] D=18 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 220 P1 page=1 R HIT   frame=2 [0:P3/2(r=1) | 1:P3/1(r=1) | 2:P1/1(r=1) | 3:P2/2(r=1)] D=18 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 221 P2 page=0 R FAULT frame=1 evict=P3/1 [0:P3/2(r=1) | 1:P2/0(r=1) | 2:P1/1(r=1) | 3:P2/2(r=1)] D=18 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 222 P3 page=2 R HIT   frame=0 [0:P3/2(r=1) | 1:P2/0(r=1) | 2:P1/1(r=1) | 3:P2/2(r=1)] D=18 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 223 P1 page=1 R HIT   frame=2 [0:P3/2(r=1) | 1:P2/0(r=1) | 2:P1/1(r=1) | 3:P2/2(r=1)] D=18 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 224 P2 page=2 R HIT   frame=3 [0:P3/2(r=1) | 1:P2/0(r=1) | 2:P1/1(r=1) | 3:P2/2(r=1)] D=18 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 225 P3 page=0 W FAULT frame=2 evict=P1/1 [0:P3/2(r=1) | 1:P2/0(r=1) | 2:P3/0*(r=1) | 3:P2/2(r=1)] D=18 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 226 P1 page=2 R FAULT frame=3 evict=P2/2 [0:P3/2(r=1) | 1:P2/0(r=1) | 2:P3/0*(r=1) | 3:P1/2(r=1)] D=17 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 227 P2 page=3 R FAULT frame=0 evict=P3/2 [0:P2/3(r=1) | 1:P2/0(r=1) | 2:P3/0*(r=1) | 3:P1/2(r=1)] D=18 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 228 P3 page=1 R FAULT frame=1 evict=P2/0 [0:P2/3(r=1) | 1:P3/1(r=1) | 2:P3/0*(r=1) | 3:P1/2(r=1)] D=18 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 229 P1 page=0 W FAULT frame=2 evict=P3/0 [0:P2/3(r=1) | 1:P3/1(r=1) | 2:P1/0*(r=1) | 3:P1/2(r=1)] D=18 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 230 P2 page=0 R FAULT frame=3 evict=P1/2 [0:P2/3(r=1) | 1:P3/1(r=1) | 2:P1/0*(r=1) | 3:P2/0(r=1)] D=18 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 231 P3 page=0 R FAULT frame=0 evict=P2/3 [0:P3/0(r=1) | 1:P3/1(r=1) | 2:P1/0*(r=1) | 3:P2/0(r=1)] D=18 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 232 P1 page=1 R FAULT frame=1 evict=P3/1 [0:P3/0(r=1) | 1:P1/1(r=1) | 2:P1/0*(r=1) | 3:P2/0(r=1)] D=18 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 233 P2 page=1 R FAULT frame=2 evict=P1/0 [0:P3/0(r=1) | 1:P1/1(r=1) | 2:P2/1(r=1) | 3:P2/0(r=1)] D=17 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 234 P3 page=4 R FAULT frame=3 evict=P2/0 [0:P3/0(r=1) | 1:P1/1(r=1) | 2:P2/1(r=1) | 3:P3/4(r=1)] D=18 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 235 P1 page=2 R FAULT frame=0 evict=P3/0 [0:P1/2(r=1) | 1:P1/1(r=1) | 2:P2/1(r=1) | 3:P3/4(r=1)] D=18 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 236 P2 page=1 R HIT   frame=2 [0:P1/2(r=1) | 1:P1/1(r=1) | 2:P2/1(r=1) | 3:P3/4(r=1)] D=18 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 237 P3 page=0 R FAULT frame=1 evict=P1/1 [0:P1/2(r=1) | 1:P3/0(r=1) | 2:P2/1(r=1) | 3:P3/4(r=1)] D=17 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 238 P1 page=2 R HIT   frame=0 [0:P1/2(r=1) | 1:P3/0(r=1) | 2:P2/1(r=1) | 3:P3/4(r=1)] D=17 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 239 P2 page=2 R FAULT frame=2 evict=P2/1 [0:P1/2(r=1) | 1:P3/0(r=1) | 2:P2/2(r=1) | 3:P3/4(r=1)] D=16 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 240 P3 page=2 R FAULT frame=3 evict=P3/4 [0:P1/2(r=1) | 1:P3/0(r=1) | 2:P2/2(r=1) | 3:P3/2(r=1)] D=16 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 241 P1 page=1 W FAULT frame=0 evict=P1/2 [0:P1/1*(r=1) | 1:P3/0(r=1) | 2:P2/2(r=1) | 3:P3/2(r=1)] D=16 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 242 P2 page=2 R HIT   frame=2 [0:P1/1*(r=1) | 1:P3/0(r=1) | 2:P2/2(r=1) | 3:P3/2(r=1)] D=16 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 243 P3 page=10 W FAULT frame=1 evict=P3/0 [0:P1/1*(r=1) | 1:P3/10*(r=1) | 2:P2/2(r=1) | 3:P3/2(r=1)] D=17 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 244 P1 page=0 R FAULT frame=2 evict=P2/2 [0:P1/1*(r=1) | 1:P3/10*(r=1) | 2:P1/0(r=1) | 3:P3/2(r=1)] D=17 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 245 P2 page=4 R FAULT frame=3 evict=P3/2 [0:P1/1*(r=1) | 1:P3/10*(r=1) | 2:P1/0(r=1) | 3:P2/4(r=1)] D=18 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 246 P3 page=2 R FAULT frame=0 evict=P1/1 [0:P3/2(r=1) | 1:P3/10*(r=1) | 2:P1/0(r=1) | 3:P2/4(r=1)] D=18 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 247 P1 page=6 R FAULT frame=1 evict=P3/10 [0:P3/2(r=1) | 1:P1/6(r=1) | 2:P1/0(r=1) | 3:P2/4(r=1)] D=19 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 248 P2 page=1 R FAULT frame=2 evict=P1/0 [0:P3/2(r=1) | 1:P1/6(r=1) | 2:P2/1(r=1) | 3:P2/4(r=1)] D=19 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 249 P3 page=1 R FAULT frame=3 evict=P2/4 [0:P3/2(r=1) | 1:P1/6(r=1) | 2:P2/1(r=1) | 3:P3/1(r=1)] D=19 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 250 P1 page=7 R FAULT frame=0 evict=P3/2 [0:P1/7(r=1) | 1:P1/6(r=1) | 2:P2/1(r=1) | 3:P3/1(r=1)] D=20 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 251 P2 page=7 R FAULT frame=1 evict=P1/6 [0:P1/7(r=1) | 1:P2/7(r=1) | 2:P2/1(r=1) | 3:P3/1(r=1)] D=21 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 252 P3 page=2 R FAULT frame=2 evict=P2/1 [0:P1/7(r=1) | 1:P2/7(r=1) | 2:P3/2(r=1) | 3:P3/1(r=1)] D=21 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 253 P1 page=1 R FAULT frame=3 evict=P3/1 [0:P1/7(r=1) | 1:P2/7(r=1) | 2:P3/2(r=1) | 3:P1/1(r=1)] D=21 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 254 P2 page=2 R FAULT frame=0 evict=P1/7 [0:P2/2(r=1) | 1:P2/7(r=1) | 2:P3/2(r=1) | 3:P1/1(r=1)] D=21 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 255 P3 page=0 R FAULT frame=1 evict=P2/7 [0:P2/2(r=1) | 1:P3/0(r=1) | 2:P3/2(r=1) | 3:P1/1(r=1)] D=21 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 256 P1 page=1 R HIT   frame=3 [0:P2/2(r=1) | 1:P3/0(r=1) | 2:P3/2(r=1) | 3:P1/1(r=1)] D=20 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 257 P2 page=5 W FAULT frame=2 evict=P3/2 [0:P2/2(r=1) | 1:P3/0(r=1) | 2:P2/5*(r=1) | 3:P1/1(r=1)] D=21 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 258 P3 page=1 R FAULT frame=3 evict=P1/1 [0:P2/2(r=1) | 1:P3/0(r=1) | 2:P2/5*(r=1) | 3:P3/1(r=1)] D=21 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 259 P1 page=0 R FAULT frame=0 evict=P2/2 [0:P1/0(r=1) | 1:P3/0(r=1) | 2:P2/5*(r=1) | 3:P3/1(r=1)] D=21 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 260 P2 page=0 R FAULT frame=1 evict=P3/0 [0:P1/0(r=1) | 1:P2/0(r=1) | 2:P2/5*(r=1) | 3:P3/1(r=1)] D=20 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 261 P3 page=4 R FAULT frame=2 evict=P2/5 [0:P1/0(r=1) | 1:P2/0(r=1) | 2:P3/4(r=1) | 3:P3/1(r=1)] D=20 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 262 P1 page=2 W FAULT frame=3 evict=P3/1 [0:P1/0(r=1) | 1:P2/0(r=1) | 2:P3/4(r=1) | 3:P1/2*(r=1)] D=20 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 263 P2 page=2 W FAULT frame=0 evict=P1/0 [0:P2/2*(r=1) | 1:P2/0(r=1) | 2:P3/4(r=1) | 3:P1/2*(r=1)] D=20 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 264 P3 page=0 R FAULT frame=1 evict=P2/0 [0:P2/2*(r=1) | 1:P3/0(r=1) | 2:P3/4(r=1) | 3:P1/2*(r=1)] D=20 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 265 P1 page=2 R HIT   frame=3 [0:P2/2*(r=1) | 1:P3/0(r=1) | 2:P3/4(r=1) | 3:P1/2*(r=1)] D=20 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 266 P2 page=2 W HIT   frame=0 [0:P2/2*(r=1) | 1:P3/0(r=1) | 2:P3/4(r=1) | 3:P1/2*(r=1)] D=20 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 267 P3 page=2 R FAULT frame=2 evict=P3/4 [0:P2/2*(r=1) | 1:P3/0(r=1) | 2:P3/2(r=1) | 3:P1/2*(r=1)] D=20 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 268 P1 page=1 R FAULT frame=3 evict=P1/2 [0:P2/2*(r=1) | 1:P3/0(r=1) | 2:P3/2(r=1) | 3:P1/1(r=1)] D=19 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 269 P2 page=5 R FAULT frame=0 evict=P2/2 [0:P2/5(r=1) | 1:P3/0(r=1) | 2:P3/2(r=1) | 3:P1/1(r=1)] D=18 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 270 P3 page=2 W HIT   frame=2 [0:P2/5(r=1) | 1:P3/0(r=1) | 2:P3/2*(r=1) | 3:P1/1(r=1)] D=17 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 271 P1 page=0 R FAULT frame=1 evict=P3/0 [0:P2/5(r=1) | 1:P1/0(r=1) | 2:P3/2*(r=1) | 3:P1/1(r=1)] D=17 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 272 P2 page=8 R FAULT frame=2 evict=P3/2 [0:P2/5(r=1) | 1:P1/0(r=1) | 2:P2/8(r=1) | 3:P1/1(r=1)] D=18 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 273 P3 page=4 R FAULT frame=3 evict=P1/1 [0:P2/5(r=1) | 1:P1/0(r=1) | 2:P2/8(r=1) | 3:P3/4(r=1)] D=18 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 274 P1 page=3 R FAULT frame=0 evict=P2/5 [0:P1/3(r=1) | 1:P1/0(r=1) | 2:P2/8(r=1) | 3:P3/4(r=1)] D=19 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 275 P2 page=0 R FAULT frame=1 evict=P1/0 [0:P1/3(r=1) | 1:P2/0(r=1) | 2:P2/8(r=1) | 3:P3/4(r=1)] D=19 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 276 P3 page=0 W FAULT frame=2 evict=P2/8 [0:P1/3(r=1) | 1:P2/0(r=1) | 2:P3/0*(r=1) | 3:P3/4(r=1)] D=19 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 277 P1 page=2 R FAULT frame=3 evict=P3/4 [0:P1/3(r=1) | 1:P2/0(r=1) | 2:P3/0*(r=1) | 3:P1/2(r=1)] D=19 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 278 P2 page=0 R HIT   frame=1 [0:P1/3(r=1) | 1:P2/0(r=1) | 2:P3/0*(r=1) | 3:P1/2(r=1)] D=19 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 279 P3 page=1 R FAULT frame=0 evict=P1/3 [0:P3/1(r=1) | 1:P2/0(r=1) | 2:P3/0*(r=1) | 3:P1/2(r=1)] D=19 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 280 P1 page=1 R FAULT frame=1 evict=P2/0 [0:P3/1(r=1) | 1:P1/1(r=1) | 2:P3/0*(r=1) | 3:P1/2(r=1)] D=19 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 281 P2 page=0 R FAULT frame=2 evict=P3/0 [0:P3/1(r=1) | 1:P1/1(r=1) | 2:P2/0(r=1) | 3:P1/2(r=1)] D=19 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 282 P3 page=0 R FAULT frame=3 evict=P1/2 [0:P3/1(r=1) | 1:P1/1(r=1) | 2:P2/0(r=1) | 3:P3/0(r=1)] D=19 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 283 P1 page=1 R HIT   frame=1 [0:P3/1(r=1) | 1:P1/1(r=1) | 2:P2/0(r=1) | 3:P3/0(r=1)] D=19 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 284 P2 page=0 W HIT   frame=2 [0:P3/1(r=1) | 1:P1/1(r=1) | 2:P2/0*(r=1) | 3:P3/0(r=1)] D=19 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 285 P3 page=2 W FAULT frame=0 evict=P3/1 [0:P3/2*(r=1) | 1:P1/1(r=1) | 2:P2/0*(r=1) | 3:P3/0(r=1)] D=19 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 286 P1 page=2 R FAULT frame=1 evict=P1/1 [0:P3/2*(r=1) | 1:P1/2(r=1) | 2:P2/0*(r=1) | 3:P3/0(r=1)] D=19 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 287 P2 page=1 R FAULT frame=2 evict=P2/0 [0:P3/2*(r=1) | 1:P1/2(r=1) | 2:P2/1(r=1) | 3:P3/0(r=1)] D=18 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 288 P3 page=7 R FAULT frame=3 evict=P3/0 [0:P3/2*(r=1) | 1:P1/2(r=1) | 2:P2/1(r=1) | 3:P3/7(r=1)] D=19 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 289 P1 page=11 R FAULT frame=0 evict=P3/2 [0:P1/11(r=1) | 1:P1/2(r=1) | 2:P2/1(r=1) | 3:P3/7(r=1)] D=20 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 290 P2 page=1 R HIT   frame=2 [0:P1/11(r=1) | 1:P1/2(r=1) | 2:P2/1(r=1) | 3:P3/7(r=1)] D=20 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 291 P3 page=2 R FAULT frame=1 evict=P1/2 [0:P1/11(r=1) | 1:P3/2(r=1) | 2:P2/1(r=1) | 3:P3/7(r=1)] D=20 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 292 P1 page=0 R FAULT frame=2 evict=P2/1 [0:P1/11(r=1) | 1:P3/2(r=1) | 2:P1/0(r=1) | 3:P3/7(r=1)] D=20 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 293 P2 page=0 R FAULT frame=3 evict=P3/7 [0:P1/11(r=1) | 1:P3/2(r=1) | 2:P1/0(r=1) | 3:P2/0(r=1)] D=20 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 294 P3 page=2 R HIT   frame=1 [0:P1/11(r=1) | 1:P3/2(r=1) | 2:P1/0(r=1) | 3:P2/0(r=1)] D=20 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 295 P1 page=0 R HIT   frame=2 [0:P1/11(r=1) | 1:P3/2(r=1) | 2:P1/0(r=1) | 3:P2/0(r=1)] D=20 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 296 P2 page=0 R HIT   frame=3 [0:P1/11(r=1) | 1:P3/2(r=1) | 2:P1/0(r=1) | 3:P2/0(r=1)] D=20 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 297 P3 page=10 R FAULT frame=0 evict=P1/11 [0:P3/10(r=1) | 1:P3/2(r=1) | 2:P1/0(r=1) | 3:P2/0(r=1)] D=20 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 298 P1 page=2 R FAULT frame=1 evict=P3/2 [0:P3/10(r=1) | 1:P1/2(r=1) | 2:P1/0(r=1) | 3:P2/0(r=1)] D=20 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 299 P2 page=1 W FAULT frame=2 evict=P1/0 [0:P3/10(r=1) | 1:P1/2(r=1) | 2:P2/1*(r=1) | 3:P2/0(r=1)] D=20 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 300 P3 page=11 W FAULT frame=3 evict=P2/0 [0:P3/10(r=1) | 1:P1/2(r=1) | 2:P2/1*(r=1) | 3:P3/11*(r=1)] D=21 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 301 P1 page=2 W HIT   frame=1 [0:P3/10(r=1) | 1:P1/2*(r=1) | 2:P2/1*(r=1) | 3:P3/11*(r=1)] D=21 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 302 P2 page=0 R FAULT frame=0 evict=P3/10 [0:P2/0(r=1) | 1:P1/2*(r=1) | 2:P2/1*(r=1) | 3:P3/11*(r=1)] D=21 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 303 P3 page=0 R FAULT frame=1 evict=P1/2 [0:P2/0(r=1) | 1:P3/0(r=1) | 2:P2/1*(r=1) | 3:P3/11*(r=1)] D=21 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 304 P1 page=5 W FAULT frame=2 evict=P2/1 [0:P2/0(r=1) | 1:P3/0(r=1) | 2:P1/5*(r=1) | 3:P3/11*(r=1)] D=22 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 305 P2 page=2 R FAULT frame=3 evict=P3/11 [0:P2/0(r=1) | 1:P3/0(r=1) | 2:P1/5*(r=1) | 3:P2/2(r=1)] D=21 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 306 P3 page=10 W FAULT frame=0 evict=P2/0 [0:P3/10*(r=1) | 1:P3/0(r=1) | 2:P1/5*(r=1) | 3:P2/2(r=1)] D=21 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 307 P1 page=2 R FAULT frame=1 evict=P3/0 [0:P3/10*(r=1) | 1:P1/2(r=1) | 2:P1/5*(r=1) | 3:P2/2(r=1)] D=20 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 308 P2 page=0 R FAULT frame=2 evict=P1/5 [0:P3/10*(r=1) | 1:P1/2(r=1) | 2:P2/0(r=1) | 3:P2/2(r=1)] D=20 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 309 P3 page=4 R FAULT frame=3 evict=P2/2 [0:P3/10*(r=1) | 1:P1/2(r=1) | 2:P2/0(r=1) | 3:P3/4(r=1)] D=20 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 310 P1 page=0 R FAULT frame=0 evict=P3/10 [0:P1/0(r=1) | 1:P1/2(r=1) | 2:P2/0(r=1) | 3:P3/4(r=1)] D=19 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 311 P2 page=0 R HIT   frame=2 [0:P1/0(r=1) | 1:P1/2(r=1) | 2:P2/0(r=1) | 3:P3/4(r=1)] D=18 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 312 P3 page=8 R FAULT frame=1 evict=P1/2 [0:P1/0(r=1) | 1:P3/8(r=1) | 2:P2/0(r=1) | 3:P3/4(r=1)] D=19 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 313 P1 page=1 R FAULT frame=2 evict=P2/0 [0:P1/0(r=1) | 1:P3/8(r=1) | 2:P1/1(r=1) | 3:P3/4(r=1)] D=19 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 314 P2 page=0 R FAULT frame=3 evict=P3/4 [0:P1/0(r=1) | 1:P3/8(r=1) | 2:P1/1(r=1) | 3:P2/0(r=1)] D=19 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 315 P3 page=0 R FAULT frame=0 evict=P1/0 [0:P3/0(r=1) | 1:P3/8(r=1) | 2:P1/1(r=1) | 3:P2/0(r=1)] D=19 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 316 P1 page=2 R FAULT frame=1 evict=P3/8 [0:P3/0(r=1) | 1:P1/2(r=1) | 2:P1/1(r=1) | 3:P2/0(r=1)] D=19 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 317 P2 page=10 W FAULT frame=2 evict=P1/1 [0:P3/0(r=1) | 1:P1/2(r=1) | 2:P2/10*(r=1) | 3:P2/0(r=1)] D=20 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 318 P3 page=2 R FAULT frame=3 evict=P2/0 [0:P3/0(r=1) | 1:P1/2(r=1) | 2:P2/10*(r=1) | 3:P3/2(r=1)] D=20 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 319 P1 page=0 R FAULT frame=0 evict=P3/0 [0:P1/0(r=1) | 1:P1/2(r=1) | 2:P2/10*(r=1) | 3:P3/2(r=1)] D=20 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 320 P2 page=2 W FAULT frame=1 evict=P1/2 [0:P1/0(r=1) | 1:P2/2*(r=1) | 2:P2/10*(r=1) | 3:P3/2(r=1)] D=20 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 321 P3 page=1 R FAULT frame=2 evict=P2/10 [0:P1/0(r=1) | 1:P2/2*(r=1) | 2:P3/1(r=1) | 3:P3/2(r=1)] D=20 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 322 P1 page=7 R FAULT frame=3 evict=P3/2 [0:P1/0(r=1) | 1:P2/2*(r=1) | 2:P3/1(r=1) | 3:P1/7(r=1)] D=21 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 323 P2 page=2 R HIT   frame=1 [0:P1/0(r=1) | 1:P2/2*(r=1) | 2:P3/1(r=1) | 3:P1/7(r=1)] D=21 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 324 P3 page=0 R FAULT frame=0 evict=P1/0 [0:P3/0(r=1) | 1:P2/2*(r=1) | 2:P3/1(r=1) | 3:P1/7(r=1)] D=21 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 325 P1 page=1 R FAULT frame=1 evict=P2/2 [0:P3/0(r=1) | 1:P1/1(r=1) | 2:P3/1(r=1) | 3:P1/7(r=1)] D=21 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 326 P2 page=2 R FAULT frame=2 evict=P3/1 [0:P3/0(r=1) | 1:P1/1(r=1) | 2:P2/2(r=1) | 3:P1/7(r=1)] D=21 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 327 P3 page=1 W FAULT frame=3 evict=P1/7 [0:P3/0(r=1) | 1:P1/1(r=1) | 2:P2/2(r=1) | 3:P3/1*(r=1)] D=21 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 328 P1 page=0 W FAULT frame=0 evict=P3/0 [0:P1/0*(r=1) | 1:P1/1(r=1) | 2:P2/2(r=1) | 3:P3/1*(r=1)] D=21 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 329 P2 page=0 W FAULT frame=1 evict=P1/1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P2/2(r=1) | 3:P3/1*(r=1)] D=20 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 330 P3 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P2/2(r=1) | 3:P3/1*(r=1)] D=20 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 331 P1 page=0 W HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P2/2(r=1) | 3:P3/1*(r=1)] D=20 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 332 P2 page=9 R FAULT frame=2 evict=P2/2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P2/9(r=1) | 3:P3/1*(r=1)] D=20 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 333 P3 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P2/9(r=1) | 3:P3/1*(r=1)] D=20 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 334 P1 page=0 R HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P2/9(r=1) | 3:P3/1*(r=1)] D=19 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 335 P2 page=9 R HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P2/9(r=1) | 3:P3/1*(r=1)] D=19 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 336 P3 page=3 R FAULT frame=3 evict=P3/1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P2/9(r=1) | 3:P3/3(r=1)] D=20 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 337 P1 page=1 R FAULT frame=0 evict=P1/0 [0:P1/1(r=1) | 1:P2/0*(r=1) | 2:P2/9(r=1) | 3:P3/3(r=1)] D=20 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 338 P2 page=2 R FAULT frame=1 evict=P2/0 [0:P1/1(r=1) | 1:P2/2(r=1) | 2:P2/9(r=1) | 3:P3/3(r=1)] D=20 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 339 P3 page=1 R FAULT frame=2 evict=P2/9 [0:P1/1(r=1) | 1:P2/2(r=1) | 2:P3/1(r=1) | 3:P3/3(r=1)] D=20 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 340 P1 page=2 R FAULT frame=3 evict=P3/3 [0:P1/1(r=1) | 1:P2/2(r=1) | 2:P3/1(r=1) | 3:P1/2(r=1)] D=20 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 341 P2 page=0 R FAULT frame=0 evict=P1/1 [0:P2/0(r=1) | 1:P2/2(r=1) | 2:P3/1(r=1) | 3:P1/2(r=1)] D=20 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 342 P3 page=0 R FAULT frame=1 evict=P2/2 [0:P2/0(r=1) | 1:P3/0(r=1) | 2:P3/1(r=1) | 3:P1/2(r=1)] D=20 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 343 P1 page=2 R HIT   frame=3 [0:P2/0(r=1) | 1:P3/0(r=1) | 2:P3/1(r=1) | 3:P1/2(r=1)] D=20 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 344 P2 page=1 R FAULT frame=2 evict=P3/1 [0:P2/0(r=1) | 1:P3/0(r=1) | 2:P2/1(r=1) | 3:P1/2(r=1)] D=20 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 345 P3 page=2 R FAULT frame=3 evict=P1/2 [0:P2/0(r=1) | 1:P3/0(r=1) | 2:P2/1(r=1) | 3:P3/2(r=1)] D=20 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 346 P1 page=11 R FAULT frame=0 evict=P2/0 [0:P1/11(r=1) | 1:P3/0(r=1) | 2:P2/1(r=1) | 3:P3/2(r=1)] D=20 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 347 P2 page=0 R FAULT frame=1 evict=P3/0 [0:P1/11(r=1) | 1:P2/0(r=1) | 2:P2/1(r=1) | 3:P3/2(r=1)] D=20 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 348 P3 page=2 W HIT   frame=3 [0:P1/11(r=1) | 1:P2/0(r=1) | 2:P2/1(r=1) | 3:P3/2*(r=1)] D=19 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 349 P1 page=0 R FAULT frame=2 evict=P2/1 [0:P1/11(r=1) | 1:P2/0(r=1) | 2:P1/0(r=1) | 3:P3/2*(r=1)] D=19 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 350 P2 page=1 R FAULT frame=3 evict=P3/2 [0:P1/11(r=1) | 1:P2/0(r=1) | 2:P1/0(r=1) | 3:P2/1(r=1)] D=19 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 351 P3 page=8 W FAULT frame=0 evict=P1/11 [0:P3/8*(r=1) | 1:P2/0(r=1) | 2:P1/0(r=1) | 3:P2/1(r=1)] D=19 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 352 P1 page=10 R FAULT frame=1 evict=P2/0 [0:P3/8*(r=1) | 1:P1/10(r=1) | 2:P1/0(r=1) | 3:P2/1(r=1)] D=20 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 353 P2 page=2 R FAULT frame=2 evict=P1/0 [0:P3/8*(r=1) | 1:P1/10(r=1) | 2:P2/2(r=1) | 3:P2/1(r=1)] D=20 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 354 P3 page=2 R FAULT frame=3 evict=P2/1 [0:P3/8*(r=1) | 1:P1/10(r=1) | 2:P2/2(r=1) | 3:P3/2(r=1)] D=20 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 355 P1 page=2 R FAULT frame=0 evict=P3/8 [0:P1/2(r=1) | 1:P1/10(r=1) | 2:P2/2(r=1) | 3:P3/2(r=1)] D=20 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 356 P2 page=5 W FAULT frame=1 evict=P1/10 [0:P1/2(r=1) | 1:P2/5*(r=1) | 2:P2/2(r=1) | 3:P3/2(r=1)] D=21 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 357 P3 page=7 R FAULT frame=2 evict=P2/2 [0:P1/2(r=1) | 1:P2/5*(r=1) | 2:P3/7(r=1) | 3:P3/2(r=1)] D=22 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 358 P1 page=2 R HIT   frame=0 [0:P1/2(r=1) | 1:P2/5*(r=1) | 2:P3/7(r=1) | 3:P3/2(r=1)] D=22 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 359 P2 page=2 R FAULT frame=3 evict=P3/2 [0:P1/2(r=1) | 1:P2/5*(r=1) | 2:P3/7(r=1) | 3:P2/2(r=1)] D=22 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 360 P3 page=0 R FAULT frame=0 evict=P1/2 [0:P3/0(r=1) | 1:P2/5*(r=1) | 2:P3/7(r=1) | 3:P2/2(r=1)] D=21 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 361 P1 page=2 W FAULT frame=1 evict=P2/5 [0:P3/0(r=1) | 1:P1/2*(r=1) | 2:P3/7(r=1) | 3:P2/2(r=1)] D=21 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 362 P2 page=2 R HIT   frame=3 [0:P3/0(r=1) | 1:P1/2*(r=1) | 2:P3/7(r=1) | 3:P2/2(r=1)] D=21 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 363 P3 page=2 R FAULT frame=2 evict=P3/7 [0:P3/0(r=1) | 1:P1/2*(r=1) | 2:P3/2(r=1) | 3:P2/2(r=1)] D=21 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 364 P1 page=0 R FAULT frame=3 evict=P2/2 [0:P3/0(r=1) | 1:P1/2*(r=1) | 2:P3/2(r=1) | 3:P1/0(r=1)] D=20 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 365 P2 page=2 R FAULT frame=0 evict=P3/0 [0:P2/2(r=1) | 1:P1/2*(r=1) | 2:P3/2(r=1) | 3:P1/0(r=1)] D=20 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 366 P3 page=0 R FAULT frame=1 evict=P1/2 [0:P2/2(r=1) | 1:P3/0(r=1) | 2:P3/2(r=1) | 3:P1/0(r=1)] D=19 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 367 P1 page=0 R HIT   frame=3 [0:P2/2(r=1) | 1:P3/0(r=1) | 2:P3/2(r=1) | 3:P1/0(r=1)] D=19 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 368 P2 page=2 R HIT   frame=0 [0:P2/2(r=1) | 1:P3/0(r=1) | 2:P3/2(r=1) | 3:P1/0(r=1)] D=19 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 369 P3 page=0 R HIT   frame=1 [0:P2/2(r=1) | 1:P3/0(r=1) | 2:P3/2(r=1) | 3:P1/0(r=1)] D=18 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 370 P1 page=0 R HIT   frame=3 [0:P2/2(r=1) | 1:P3/0(r=1) | 2:P3/2(r=1) | 3:P1/0(r=1)] D=18 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 371 P2 page=2 R HIT   frame=0 [0:P2/2(r=1) | 1:P3/0(r=1) | 2:P3/2(r=1) | 3:P1/0(r=1)] D=18 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 372 P3 page=1 R FAULT frame=2 evict=P3/2 [0:P2/2(r=1) | 1:P3/0(r=1) | 2:P3/1(r=1) | 3:P1/0(r=1)] D=18 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 373 P1 page=1 R FAULT frame=3 evict=P1/0 [0:P2/2(r=1) | 1:P3/0(r=1) | 2:P3/1(r=1) | 3:P1/1(r=1)] D=18 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 374 P2 page=9 R FAULT frame=0 evict=P2/2 [0:P2/9(r=1) | 1:P3/0(r=1) | 2:P3/1(r=1) | 3:P1/1(r=1)] D=18 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 375 P3 page=0 R HIT   frame=1 [0:P2/9(r=1) | 1:P3/0(r=1) | 2:P3/1(r=1) | 3:P1/1(r=1)] D=18 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 376 P1 page=2 R FAULT frame=1 evict=P3/0 [0:P2/9(r=1) | 1:P1/2(r=1) | 2:P3/1(r=1) | 3:P1/1(r=1)] D=18 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 377 P2 page=0 R FAULT frame=2 evict=P3/1 [0:P2/9(r=1) | 1:P1/2(r=1) | 2:P2/0(r=1) | 3:P1/1(r=1)] D=17 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 378 P3 page=2 R FAULT frame=3 evict=P1/1 [0:P2/9(r=1) | 1:P1/2(r=1) | 2:P2/0(r=1) | 3:P3/2(r=1)] D=17 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 379 P1 page=1 R FAULT frame=0 evict=P2/9 [0:P1/1(r=1) | 1:P1/2(r=1) | 2:P2/0(r=1) | 3:P3/2(r=1)] D=17 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 380 P2 page=1 R FAULT frame=1 evict=P1/2 [0:P1/1(r=1) | 1:P2/1(r=1) | 2:P2/0(r=1) | 3:P3/2(r=1)] D=17 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 381 P3 page=6 W FAULT frame=2 evict=P2/0 [0:P1/1(r=1) | 1:P2/1(r=1) | 2:P3/6*(r=1) | 3:P3/2(r=1)] D=18 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 382 P1 page=2 R FAULT frame=3 evict=P3/2 [0:P1/1(r=1) | 1:P2/1(r=1) | 2:P3/6*(r=1) | 3:P1/2(r=1)] D=17 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 383 P2 page=10 R FAULT frame=0 evict=P1/1 [0:P2/10(r=1) | 1:P2/1(r=1) | 2:P3/6*(r=1) | 3:P1/2(r=1)] D=18 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 384 P3 page=0 R FAULT frame=1 evict=P2/1 [0:P2/10(r=1) | 1:P3/0(r=1) | 2:P3/6*(r=1) | 3:P1/2(r=1)] D=18 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 385 P1 page=0 R FAULT frame=2 evict=P3/6 [0:P2/10(r=1) | 1:P3/0(r=1) | 2:P1/0(r=1) | 3:P1/2(r=1)] D=18 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 386 P2 page=8 R FAULT frame=3 evict=P1/2 [0:P2/10(r=1) | 1:P3/0(r=1) | 2:P1/0(r=1) | 3:P2/8(r=1)] D=19 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 387 P3 page=0 W HIT   frame=1 [0:P2/10(r=1) | 1:P3/0*(r=1) | 2:P1/0(r=1) | 3:P2/8(r=1)] D=19 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 388 P1 page=2 W FAULT frame=0 evict=P2/10 [0:P1/2*(r=1) | 1:P3/0*(r=1) | 2:P1/0(r=1) | 3:P2/8(r=1)] D=19 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 389 P2 page=2 R FAULT frame=1 evict=P3/0 [0:P1/2*(r=1) | 1:P2/2(r=1) | 2:P1/0(r=1) | 3:P2/8(r=1)] D=19 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 390 P3 page=2 R FAULT frame=2 evict=P1/0 [0:P1/2*(r=1) | 1:P2/2(r=1) | 2:P3/2(r=1) | 3:P2/8(r=1)] D=19 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 391 P1 page=1 W FAULT frame=3 evict=P2/8 [0:P1/2*(r=1) | 1:P2/2(r=1) | 2:P3/2(r=1) | 3:P1/1*(r=1)] D=19 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 392 P2 page=1 W FAULT frame=0 evict=P1/2 [0:P2/1*(r=1) | 1:P2/2(r=1) | 2:P3/2(r=1) | 3:P1/1*(r=1)] D=19 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 393 P3 page=1 R FAULT frame=1 evict=P2/2 [0:P2/1*(r=1) | 1:P3/1(r=1) | 2:P3/2(r=1) | 3:P1/1*(r=1)] D=19 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 394 P1 page=1 R HIT   frame=3 [0:P2/1*(r=1) | 1:P3/1(r=1) | 2:P3/2(r=1) | 3:P1/1*(r=1)] D=19 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 395 P2 page=1 W HIT   frame=0 [0:P2/1*(r=1) | 1:P3/1(r=1) | 2:P3/2(r=1) | 3:P1/1*(r=1)] D=19 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 396 P3 page=7 R FAULT frame=2 evict=P3/2 [0:P2/1*(r=1) | 1:P3/1(r=1) | 2:P3/7(r=1) | 3:P1/1*(r=1)] D=18 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 397 P1 page=1 R HIT   frame=3 [0:P2/1*(r=1) | 1:P3/1(r=1) | 2:P3/7(r=1) | 3:P1/1*(r=1)] D=18 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 398 P2 page=2 R FAULT frame=3 evict=P1/1 [0:P2/1*(r=1) | 1:P3/1(r=1) | 2:P3/7(r=1) | 3:P2/2(r=1)] D=18 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 399 P3 page=1 R HIT   frame=1 [0:P2/1*(r=1) | 1:P3/1(r=1) | 2:P3/7(r=1) | 3:P2/2(r=1)] D=18 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 400 P1 page=2 R FAULT frame=0 evict=P2/1 [0:P1/2(r=1) | 1:P3/1(r=1) | 2:P3/7(r=1) | 3:P2/2(r=1)] D=18 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 401 P2 page=6 R FAULT frame=1 evict=P3/1 [0:P1/2(r=1) | 1:P2/6(r=1) | 2:P3/7(r=1) | 3:P2/2(r=1)] D=19 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 402 P3 page=0 R FAULT frame=2 evict=P3/7 [0:P1/2(r=1) | 1:P2/6(r=1) | 2:P3/0(r=1) | 3:P2/2(r=1)] D=19 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 403 P1 page=1 R FAULT frame=3 evict=P2/2 [0:P1/2(r=1) | 1:P2/6(r=1) | 2:P3/0(r=1) | 3:P1/1(r=1)] D=19 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 404 P2 page=1 R FAULT frame=0 evict=P1/2 [0:P2/1(r=1) | 1:P2/6(r=1) | 2:P3/0(r=1) | 3:P1/1(r=1)] D=19 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 405 P3 page=2 R FAULT frame=1 evict=P2/6 [0:P2/1(r=1) | 1:P3/2(r=1) | 2:P3/0(r=1) | 3:P1/1(r=1)] D=19 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 406 P1 page=1 W HIT   frame=3 [0:P2/1(r=1) | 1:P3/2(r=1) | 2:P3/0(r=1) | 3:P1/1*(r=1)] D=18 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 407 P2 page=1 W HIT   frame=0 [0:P2/1*(r=1) | 1:P3/2(r=1) | 2:P3/0(r=1) | 3:P1/1*(r=1)] D=18 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 408 P3 page=1 W FAULT frame=2 evict=P3/0 [0:P2/1*(r=1) | 1:P3/2(r=1) | 2:P3/1*(r=1) | 3:P1/1*(r=1)] D=18 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 409 P1 page=2 W FAULT frame=3 evict=P1/1 [0:P2/1*(r=1) | 1:P3/2(r=1) | 2:P3/1*(r=1) | 3:P1/2*(r=1)] D=18 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 410 P2 page=2 R FAULT frame=0 evict=P2/1 [0:P2/2(r=1) | 1:P3/2(r=1) | 2:P3/1*(r=1) | 3:P1/2*(r=1)] D=18 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 411 P3 page=2 W HIT   frame=1 [0:P2/2(r=1) | 1:P3/2*(r=1) | 2:P3/1*(r=1) | 3:P1/2*(r=1)] D=17 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 412 P1 page=0 R FAULT frame=1 evict=P3/2 [0:P2/2(r=1) | 1:P1/0(r=1) | 2:P3/1*(r=1) | 3:P1/2*(r=1)] D=16 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 413 P2 page=2 R HIT   frame=0 [0:P2/2(r=1) | 1:P1/0(r=1) | 2:P3/1*(r=1) | 3:P1/2*(r=1)] D=16 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 414 P3 page=0 R FAULT frame=2 evict=P3/1 [0:P2/2(r=1) | 1:P1/0(r=1) | 2:P3/0(r=1) | 3:P1/2*(r=1)] D=16 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 415 P1 page=2 R HIT   frame=3 [0:P2/2(r=1) | 1:P1/0(r=1) | 2:P3/0(r=1) | 3:P1/2*(r=1)] D=16 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 416 P2 page=2 W HIT   frame=0 [0:P2/2*(r=1) | 1:P1/0(r=1) | 2:P3/0(r=1) | 3:P1/2*(r=1)] D=15 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 417 P3 page=2 W FAULT frame=3 evict=P1/2 [0:P2/2*(r=1) | 1:P1/0(r=1) | 2:P3/0(r=1) | 3:P3/2*(r=1)] D=15 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 418 P1 page=0 W HIT   frame=1 [0:P2/2*(r=1) | 1:P1/0*(r=1) | 2:P3/0(r=1) | 3:P3/2*(r=1)] D=15 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 419 P2 page=2 W HIT   frame=0 [0:P2/2*(r=1) | 1:P1/0*(r=1) | 2:P3/0(r=1) | 3:P3/2*(r=1)] D=15 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 420 P3 page=0 R HIT   frame=2 [0:P2/2*(r=1) | 1:P1/0*(r=1) | 2:P3/0(r=1) | 3:P3/2*(r=1)] D=15 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 421 P1 page=1 R FAULT frame=0 evict=P2/2 [0:P1/1(r=1) | 1:P1/0*(r=1) | 2:P3/0(r=1) | 3:P3/2*(r=1)] D=15 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 422 P2 page=0 R FAULT frame=1 evict=P1/0 [0:P1/1(r=1) | 1:P2/0(r=1) | 2:P3/0(r=1) | 3:P3/2*(r=1)] D=15 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 423 P3 page=0 W HIT   frame=2 [0:P1/1(r=1) | 1:P2/0(r=1) | 2:P3/0*(r=1) | 3:P3/2*(r=1)] D=15 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 424 P1 page=1 R HIT   frame=0 [0:P1/1(r=1) | 1:P2/0(r=1) | 2:P3/0*(r=1) | 3:P3/2*(r=1)] D=15 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 425 P2 page=0 R HIT   frame=1 [0:P1/1(r=1) | 1:P2/0(r=1) | 2:P3/0*(r=1) | 3:P3/2*(r=1)] D=15 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 426 P3 page=2 R HIT   frame=3 [0:P1/1(r=1) | 1:P2/0(r=1) | 2:P3/0*(r=1) | 3:P3/2*(r=1)] D=15 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 427 P1 page=2 W FAULT frame=2 evict=P3/0 [0:P1/1(r=1) | 1:P2/0(r=1) | 2:P1/2*(r=1) | 3:P3/2*(r=1)] D=15 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 428 P2 page=0 W HIT   frame=1 [0:P1/1(r=1) | 1:P2/0*(r=1) | 2:P1/2*(r=1) | 3:P3/2*(r=1)] D=15 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 429 P3 page=2 R HIT   frame=3 [0:P1/1(r=1) | 1:P2/0*(r=1) | 2:P1/2*(r=1) | 3:P3/2*(r=1)] D=15 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 430 P1 page=2 R HIT   frame=2 [0:P1/1(r=1) | 1:P2/0*(r=1) | 2:P1/2*(r=1) | 3:P3/2*(r=1)] D=15 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 431 P2 page=1 R FAULT frame=3 evict=P3/2 [0:P1/1(r=1) | 1:P2/0*(r=1) | 2:P1/2*(r=1) | 3:P2/1(r=1)] D=15 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 432 P3 page=10 W FAULT frame=0 evict=P1/1 [0:P3/10*(r=1) | 1:P2/0*(r=1) | 2:P1/2*(r=1) | 3:P2/1(r=1)] D=16 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 433 P1 page=2 W HIT   frame=2 [0:P3/10*(r=1) | 1:P2/0*(r=1) | 2:P1/2*(r=1) | 3:P2/1(r=1)] D=16 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 434 P2 page=0 R HIT   frame=1 [0:P3/10*(r=1) | 1:P2/0*(r=1) | 2:P1/2*(r=1) | 3:P2/1(r=1)] D=15 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 435 P3 page=2 R FAULT frame=1 evict=P2/0 [0:P3/10*(r=1) | 1:P3/2(r=1) | 2:P1/2*(r=1) | 3:P2/1(r=1)] D=15 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 436 P1 page=1 R FAULT frame=2 evict=P1/2 [0:P3/10*(r=1) | 1:P3/2(r=1) | 2:P1/1(r=1) | 3:P2/1(r=1)] D=15 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 437 P2 page=3 W FAULT frame=3 evict=P2/1 [0:P3/10*(r=1) | 1:P3/2(r=1) | 2:P1/1(r=1) | 3:P2/3*(r=1)] D=16 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 438 P3 page=11 R FAULT frame=0 evict=P3/10 [0:P3/11(r=1) | 1:P3/2(r=1) | 2:P1/1(r=1) | 3:P2/3*(r=1)] D=17 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 439 P1 page=2 W FAULT frame=1 evict=P3/2 [0:P3/11(r=1) | 1:P1/2*(r=1) | 2:P1/1(r=1) | 3:P2/3*(r=1)] D=17 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 440 P2 page=0 R FAULT frame=2 evict=P1/1 [0:P3/11(r=1) | 1:P1/2*(r=1) | 2:P2/0(r=1) | 3:P2/3*(r=1)] D=17 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 441 P3 page=11 R HIT   frame=0 [0:P3/11(r=1) | 1:P1/2*(r=1) | 2:P2/0(r=1) | 3:P2/3*(r=1)] D=16 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 442 P1 page=1 W FAULT frame=3 evict=P2/3 [0:P3/11(r=1) | 1:P1/2*(r=1) | 2:P2/0(r=1) | 3:P1/1*(r=1)] D=16 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 443 P2 page=5 R FAULT frame=0 evict=P3/11 [0:P2/5(r=1) | 1:P1/2*(r=1) | 2:P2/0(r=1) | 3:P1/1*(r=1)] D=16 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 444 P3 page=1 R FAULT frame=1 evict=P1/2 [0:P2/5(r=1) | 1:P3/1(r=1) | 2:P2/0(r=1) | 3:P1/1*(r=1)] D=16 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
- 445 P1 page=10 W FAULT frame=2 evict=P2/0 [0:P2/5(r=1) | 1:P3/1(r=1) | 2:P1/10*(r=1) | 3:P1/1*(r=1)] D=17 warning=True policy={'order_oldest_first': [3, 0, 1, 2]}
- 446 P2 page=1 R FAULT frame=3 evict=P1/1 [0:P2/5(r=1) | 1:P3/1(r=1) | 2:P1/10*(r=1) | 3:P2/1(r=1)] D=16 warning=True policy={'order_oldest_first': [0, 1, 2, 3]}
- 447 P3 page=0 W FAULT frame=0 evict=P2/5 [0:P3/0*(r=1) | 1:P3/1(r=1) | 2:P1/10*(r=1) | 3:P2/1(r=1)] D=16 warning=True policy={'order_oldest_first': [1, 2, 3, 0]}
- 448 P1 page=2 R FAULT frame=1 evict=P3/1 [0:P3/0*(r=1) | 1:P1/2(r=1) | 2:P1/10*(r=1) | 3:P2/1(r=1)] D=16 warning=True policy={'order_oldest_first': [2, 3, 0, 1]}
+   1 P1 page=2 R FAULT frame=0 [0:P1/2(r=1) | 1:empty | 2:empty | 3:empty] D=1 warning=off policy=order=[0]
+   2 P2 page=1 R FAULT frame=1 [0:P1/2(r=1) | 1:P2/1(r=1) | 2:empty | 3:empty] D=2 warning=off policy=order=[0, 1]
+   3 P3 page=0 R FAULT frame=2 [0:P1/2(r=1) | 1:P2/1(r=1) | 2:P3/0(r=1) | 3:empty] D=3 warning=off policy=order=[0, 1, 2]
+   4 P1 page=2 R HIT   frame=0 [0:P1/2(r=1) | 1:P2/1(r=1) | 2:P3/0(r=1) | 3:empty] D=3 warning=off policy=order=[0, 1, 2]
+   5 P2 page=1 W HIT   frame=1 [0:P1/2(r=1) | 1:P2/1*(r=1) | 2:P3/0(r=1) | 3:empty] D=3 warning=off policy=order=[0, 1, 2]
+   6 P3 page=2 R FAULT frame=3 [0:P1/2(r=1) | 1:P2/1*(r=1) | 2:P3/0(r=1) | 3:P3/2(r=1)] D=4 warning=off policy=order=[0, 1, 2, 3]
+   7 P1 page=1 R FAULT frame=0 evict=P1/2 [0:P1/1(r=1) | 1:P2/1*(r=1) | 2:P3/0(r=1) | 3:P3/2(r=1)] D=5 warning=off policy=order=[1, 2, 3, 0]
+   8 P2 page=2 R FAULT frame=1 evict=P2/1 [0:P1/1(r=1) | 1:P2/2(r=1) | 2:P3/0(r=1) | 3:P3/2(r=1)] D=6 warning=off policy=order=[2, 3, 0, 1]
+   9 P3 page=2 W HIT   frame=3 [0:P1/1(r=1) | 1:P2/2(r=1) | 2:P3/0(r=1) | 3:P3/2*(r=1)] D=6 warning=off policy=order=[2, 3, 0, 1]
+  10 P1 page=0 R FAULT frame=2 evict=P3/0 [0:P1/1(r=1) | 1:P2/2(r=1) | 2:P1/0(r=1) | 3:P3/2*(r=1)] D=7 warning=off policy=order=[3, 0, 1, 2]
+  11 P2 page=1 R FAULT frame=3 evict=P3/2 [0:P1/1(r=1) | 1:P2/2(r=1) | 2:P1/0(r=1) | 3:P2/1(r=1)] D=7 warning=off policy=order=[0, 1, 2, 3]
+  12 P3 page=11 W FAULT frame=0 evict=P1/1 [0:P3/11*(r=1) | 1:P2/2(r=1) | 2:P1/0(r=1) | 3:P2/1(r=1)] D=8 warning=off policy=order=[1, 2, 3, 0]
+  13 P1 page=0 R HIT   frame=2 [0:P3/11*(r=1) | 1:P2/2(r=1) | 2:P1/0(r=1) | 3:P2/1(r=1)] D=8 warning=off policy=order=[1, 2, 3, 0]
+  14 P2 page=1 R HIT   frame=3 [0:P3/11*(r=1) | 1:P2/2(r=1) | 2:P1/0(r=1) | 3:P2/1(r=1)] D=8 warning=off policy=order=[1, 2, 3, 0]
+  15 P3 page=0 R FAULT frame=1 evict=P2/2 [0:P3/11*(r=1) | 1:P3/0(r=1) | 2:P1/0(r=1) | 3:P2/1(r=1)] D=8 warning=off policy=order=[2, 3, 0, 1]
+  16 P1 page=0 R HIT   frame=2 [0:P3/11*(r=1) | 1:P3/0(r=1) | 2:P1/0(r=1) | 3:P2/1(r=1)] D=8 warning=off policy=order=[2, 3, 0, 1]
+  17 P2 page=2 R FAULT frame=2 evict=P1/0 [0:P3/11*(r=1) | 1:P3/0(r=1) | 2:P2/2(r=1) | 3:P2/1(r=1)] D=8 warning=off policy=order=[3, 0, 1, 2]
+  18 P3 page=1 R FAULT frame=3 evict=P2/1 [0:P3/11*(r=1) | 1:P3/0(r=1) | 2:P2/2(r=1) | 3:P3/1(r=1)] D=9 warning=off policy=order=[0, 1, 2, 3]
+  19 P1 page=3 W FAULT frame=0 evict=P3/11 [0:P1/3*(r=1) | 1:P3/0(r=1) | 2:P2/2(r=1) | 3:P3/1(r=1)] D=10 warning=off policy=order=[1, 2, 3, 0]
+  20 P2 page=3 R FAULT frame=1 evict=P3/0 [0:P1/3*(r=1) | 1:P2/3(r=1) | 2:P2/2(r=1) | 3:P3/1(r=1)] D=11 warning=off policy=order=[2, 3, 0, 1]
+  21 P3 page=9 R FAULT frame=2 evict=P2/2 [0:P1/3*(r=1) | 1:P2/3(r=1) | 2:P3/9(r=1) | 3:P3/1(r=1)] D=12 warning=off policy=order=[3, 0, 1, 2]
+  22 P1 page=0 R FAULT frame=3 evict=P3/1 [0:P1/3*(r=1) | 1:P2/3(r=1) | 2:P3/9(r=1) | 3:P1/0(r=1)] D=12 warning=off policy=order=[0, 1, 2, 3]
+  23 P2 page=0 R FAULT frame=0 evict=P1/3 [0:P2/0(r=1) | 1:P2/3(r=1) | 2:P3/9(r=1) | 3:P1/0(r=1)] D=13 warning=off policy=order=[1, 2, 3, 0]
+  24 P3 page=1 R FAULT frame=1 evict=P2/3 [0:P2/0(r=1) | 1:P3/1(r=1) | 2:P3/9(r=1) | 3:P1/0(r=1)] D=13 warning=off policy=order=[2, 3, 0, 1]
+  25 P1 page=0 R HIT   frame=3 [0:P2/0(r=1) | 1:P3/1(r=1) | 2:P3/9(r=1) | 3:P1/0(r=1)] D=13 warning=off policy=order=[2, 3, 0, 1]
+  26 P2 page=1 R FAULT frame=2 evict=P3/9 [0:P2/0(r=1) | 1:P3/1(r=1) | 2:P2/1(r=1) | 3:P1/0(r=1)] D=13 warning=off policy=order=[3, 0, 1, 2]
+  27 P3 page=2 W FAULT frame=3 evict=P1/0 [0:P2/0(r=1) | 1:P3/1(r=1) | 2:P2/1(r=1) | 3:P3/2*(r=1)] D=13 warning=off policy=order=[0, 1, 2, 3]
+  28 P1 page=2 R FAULT frame=0 evict=P2/0 [0:P1/2(r=1) | 1:P3/1(r=1) | 2:P2/1(r=1) | 3:P3/2*(r=1)] D=13 warning=off policy=order=[1, 2, 3, 0]
+  29 P2 page=1 W HIT   frame=2 [0:P1/2(r=1) | 1:P3/1(r=1) | 2:P2/1*(r=1) | 3:P3/2*(r=1)] D=13 warning=off policy=order=[1, 2, 3, 0]
+  30 P3 page=0 W FAULT frame=1 evict=P3/1 [0:P1/2(r=1) | 1:P3/0*(r=1) | 2:P2/1*(r=1) | 3:P3/2*(r=1)] D=13 warning=off policy=order=[2, 3, 0, 1]
+  31 P1 page=7 R FAULT frame=2 evict=P2/1 [0:P1/2(r=1) | 1:P3/0*(r=1) | 2:P1/7(r=1) | 3:P3/2*(r=1)] D=14 warning=off policy=order=[3, 0, 1, 2]
+  32 P2 page=0 R FAULT frame=3 evict=P3/2 [0:P1/2(r=1) | 1:P3/0*(r=1) | 2:P1/7(r=1) | 3:P2/0(r=1)] D=14 warning=off policy=order=[0, 1, 2, 3]
+  33 P3 page=4 W FAULT frame=0 evict=P1/2 [0:P3/4*(r=1) | 1:P3/0*(r=1) | 2:P1/7(r=1) | 3:P2/0(r=1)] D=15 warning=off policy=order=[1, 2, 3, 0]
+  34 P1 page=1 W FAULT frame=1 evict=P3/0 [0:P3/4*(r=1) | 1:P1/1*(r=1) | 2:P1/7(r=1) | 3:P2/0(r=1)] D=15 warning=off policy=order=[2, 3, 0, 1]
+  35 P2 page=1 R FAULT frame=2 evict=P1/7 [0:P3/4*(r=1) | 1:P1/1*(r=1) | 2:P2/1(r=1) | 3:P2/0(r=1)] D=15 warning=off policy=order=[3, 0, 1, 2]
+  36 P3 page=0 W FAULT frame=3 evict=P2/0 [0:P3/4*(r=1) | 1:P1/1*(r=1) | 2:P2/1(r=1) | 3:P3/0*(r=1)] D=15 warning=off policy=order=[0, 1, 2, 3]
+  37 P1 page=0 W FAULT frame=0 evict=P3/4 [0:P1/0*(r=1) | 1:P1/1*(r=1) | 2:P2/1(r=1) | 3:P3/0*(r=1)] D=15 warning=off policy=order=[1, 2, 3, 0]
+  38 P2 page=2 R FAULT frame=1 evict=P1/1 [0:P1/0*(r=1) | 1:P2/2(r=1) | 2:P2/1(r=1) | 3:P3/0*(r=1)] D=15 warning=off policy=order=[2, 3, 0, 1]
+  39 P3 page=10 R FAULT frame=2 evict=P2/1 [0:P1/0*(r=1) | 1:P2/2(r=1) | 2:P3/10(r=1) | 3:P3/0*(r=1)] D=16 warning=off policy=order=[3, 0, 1, 2]
+  40 P1 page=1 W FAULT frame=3 evict=P3/0 [0:P1/0*(r=1) | 1:P2/2(r=1) | 2:P3/10(r=1) | 3:P1/1*(r=1)] D=16 warning=off policy=order=[0, 1, 2, 3]
+  41 P2 page=0 R FAULT frame=0 evict=P1/0 [0:P2/0(r=1) | 1:P2/2(r=1) | 2:P3/10(r=1) | 3:P1/1*(r=1)] D=16 warning=off policy=order=[1, 2, 3, 0]
+  42 P3 page=0 W FAULT frame=1 evict=P2/2 [0:P2/0(r=1) | 1:P3/0*(r=1) | 2:P3/10(r=1) | 3:P1/1*(r=1)] D=16 warning=off policy=order=[2, 3, 0, 1]
+  43 P1 page=2 W FAULT frame=2 evict=P3/10 [0:P2/0(r=1) | 1:P3/0*(r=1) | 2:P1/2*(r=1) | 3:P1/1*(r=1)] D=16 warning=off policy=order=[3, 0, 1, 2]
+  44 P2 page=10 R FAULT frame=3 evict=P1/1 [0:P2/0(r=1) | 1:P3/0*(r=1) | 2:P1/2*(r=1) | 3:P2/10(r=1)] D=17 warning=off policy=order=[0, 1, 2, 3]
+  45 P3 page=0 W HIT   frame=1 [0:P2/0(r=1) | 1:P3/0*(r=1) | 2:P1/2*(r=1) | 3:P2/10(r=1)] D=17 warning=off policy=order=[0, 1, 2, 3]
+  46 P1 page=1 W FAULT frame=0 evict=P2/0 [0:P1/1*(r=1) | 1:P3/0*(r=1) | 2:P1/2*(r=1) | 3:P2/10(r=1)] D=17 warning=off policy=order=[1, 2, 3, 0]
+  47 P2 page=1 R FAULT frame=1 evict=P3/0 [0:P1/1*(r=1) | 1:P2/1(r=1) | 2:P1/2*(r=1) | 3:P2/10(r=1)] D=17 warning=off policy=order=[2, 3, 0, 1]
+  48 P3 page=10 W FAULT frame=2 evict=P1/2 [0:P1/1*(r=1) | 1:P2/1(r=1) | 2:P3/10*(r=1) | 3:P2/10(r=1)] D=17 warning=off policy=order=[3, 0, 1, 2]
+  49 P1 page=2 R FAULT frame=3 evict=P2/10 [0:P1/1*(r=1) | 1:P2/1(r=1) | 2:P3/10*(r=1) | 3:P1/2(r=1)] D=17 warning=off policy=order=[0, 1, 2, 3]
+  50 P2 page=1 R HIT   frame=1 [0:P1/1*(r=1) | 1:P2/1(r=1) | 2:P3/10*(r=1) | 3:P1/2(r=1)] D=17 warning=off policy=order=[0, 1, 2, 3]
+  51 P3 page=4 W FAULT frame=0 evict=P1/1 [0:P3/4*(r=1) | 1:P2/1(r=1) | 2:P3/10*(r=1) | 3:P1/2(r=1)] D=17 warning=off policy=order=[1, 2, 3, 0]
+  52 P1 page=6 R FAULT frame=1 evict=P2/1 [0:P3/4*(r=1) | 1:P1/6(r=1) | 2:P3/10*(r=1) | 3:P1/2(r=1)] D=18 warning=off policy=order=[2, 3, 0, 1]
+  53 P2 page=1 R FAULT frame=2 evict=P3/10 [0:P3/4*(r=1) | 1:P1/6(r=1) | 2:P2/1(r=1) | 3:P1/2(r=1)] D=18 warning=off policy=order=[3, 0, 1, 2]
+  54 P3 page=0 W FAULT frame=3 evict=P1/2 [0:P3/4*(r=1) | 1:P1/6(r=1) | 2:P2/1(r=1) | 3:P3/0*(r=1)] D=18 warning=off policy=order=[0, 1, 2, 3]
+  55 P1 page=0 W FAULT frame=0 evict=P3/4 [0:P1/0*(r=1) | 1:P1/6(r=1) | 2:P2/1(r=1) | 3:P3/0*(r=1)] D=18 warning=off policy=order=[1, 2, 3, 0]
+  56 P2 page=1 R HIT   frame=2 [0:P1/0*(r=1) | 1:P1/6(r=1) | 2:P2/1(r=1) | 3:P3/0*(r=1)] D=18 warning=off policy=order=[1, 2, 3, 0]
+  57 P3 page=2 R FAULT frame=1 evict=P1/6 [0:P1/0*(r=1) | 1:P3/2(r=1) | 2:P2/1(r=1) | 3:P3/0*(r=1)] D=18 warning=off policy=order=[2, 3, 0, 1]
+  58 P1 page=3 R FAULT frame=2 evict=P2/1 [0:P1/0*(r=1) | 1:P3/2(r=1) | 2:P1/3(r=1) | 3:P3/0*(r=1)] D=18 warning=on policy=order=[3, 0, 1, 2]
+  59 P2 page=1 R FAULT frame=3 evict=P3/0 [0:P1/0*(r=1) | 1:P3/2(r=1) | 2:P1/3(r=1) | 3:P2/1(r=1)] D=18 warning=on policy=order=[0, 1, 2, 3]
+  60 P3 page=3 R FAULT frame=0 evict=P1/0 [0:P3/3(r=1) | 1:P3/2(r=1) | 2:P1/3(r=1) | 3:P2/1(r=1)] D=19 warning=on policy=order=[1, 2, 3, 0]
+  61 P1 page=0 R FAULT frame=1 evict=P3/2 [0:P3/3(r=1) | 1:P1/0(r=1) | 2:P1/3(r=1) | 3:P2/1(r=1)] D=19 warning=on policy=order=[2, 3, 0, 1]
+  62 P2 page=0 W FAULT frame=2 evict=P1/3 [0:P3/3(r=1) | 1:P1/0(r=1) | 2:P2/0*(r=1) | 3:P2/1(r=1)] D=19 warning=on policy=order=[3, 0, 1, 2]
+  63 P3 page=2 W FAULT frame=3 evict=P2/1 [0:P3/3(r=1) | 1:P1/0(r=1) | 2:P2/0*(r=1) | 3:P3/2*(r=1)] D=19 warning=on policy=order=[0, 1, 2, 3]
+  64 P1 page=5 R FAULT frame=0 evict=P3/3 [0:P1/5(r=1) | 1:P1/0(r=1) | 2:P2/0*(r=1) | 3:P3/2*(r=1)] D=20 warning=on policy=order=[1, 2, 3, 0]
+  65 P2 page=8 W FAULT frame=1 evict=P1/0 [0:P1/5(r=1) | 1:P2/8*(r=1) | 2:P2/0*(r=1) | 3:P3/2*(r=1)] D=21 warning=on policy=order=[2, 3, 0, 1]
+  66 P3 page=0 R FAULT frame=2 evict=P2/0 [0:P1/5(r=1) | 1:P2/8*(r=1) | 2:P3/0(r=1) | 3:P3/2*(r=1)] D=21 warning=on policy=order=[3, 0, 1, 2]
+  67 P1 page=0 R FAULT frame=3 evict=P3/2 [0:P1/5(r=1) | 1:P2/8*(r=1) | 2:P3/0(r=1) | 3:P1/0(r=1)] D=21 warning=on policy=order=[0, 1, 2, 3]
+  68 P2 page=2 R FAULT frame=0 evict=P1/5 [0:P2/2(r=1) | 1:P2/8*(r=1) | 2:P3/0(r=1) | 3:P1/0(r=1)] D=21 warning=on policy=order=[1, 2, 3, 0]
+  69 P3 page=0 R HIT   frame=2 [0:P2/2(r=1) | 1:P2/8*(r=1) | 2:P3/0(r=1) | 3:P1/0(r=1)] D=21 warning=on policy=order=[1, 2, 3, 0]
+  70 P1 page=2 W FAULT frame=1 evict=P2/8 [0:P2/2(r=1) | 1:P1/2*(r=1) | 2:P3/0(r=1) | 3:P1/0(r=1)] D=21 warning=on policy=order=[2, 3, 0, 1]
+  71 P2 page=1 R FAULT frame=2 evict=P3/0 [0:P2/2(r=1) | 1:P1/2*(r=1) | 2:P2/1(r=1) | 3:P1/0(r=1)] D=21 warning=on policy=order=[3, 0, 1, 2]
+  72 P3 page=2 R FAULT frame=3 evict=P1/0 [0:P2/2(r=1) | 1:P1/2*(r=1) | 2:P2/1(r=1) | 3:P3/2(r=1)] D=20 warning=on policy=order=[0, 1, 2, 3]
+  73 P1 page=1 R FAULT frame=0 evict=P2/2 [0:P1/1(r=1) | 1:P1/2*(r=1) | 2:P2/1(r=1) | 3:P3/2(r=1)] D=20 warning=on policy=order=[1, 2, 3, 0]
+  74 P2 page=2 W FAULT frame=1 evict=P1/2 [0:P1/1(r=1) | 1:P2/2*(r=1) | 2:P2/1(r=1) | 3:P3/2(r=1)] D=20 warning=on policy=order=[2, 3, 0, 1]
+  75 P3 page=1 W FAULT frame=2 evict=P2/1 [0:P1/1(r=1) | 1:P2/2*(r=1) | 2:P3/1*(r=1) | 3:P3/2(r=1)] D=20 warning=on policy=order=[3, 0, 1, 2]
+  76 P1 page=4 R FAULT frame=3 evict=P3/2 [0:P1/1(r=1) | 1:P2/2*(r=1) | 2:P3/1*(r=1) | 3:P1/4(r=1)] D=21 warning=on policy=order=[0, 1, 2, 3]
+  77 P2 page=1 W FAULT frame=0 evict=P1/1 [0:P2/1*(r=1) | 1:P2/2*(r=1) | 2:P3/1*(r=1) | 3:P1/4(r=1)] D=21 warning=on policy=order=[1, 2, 3, 0]
+  78 P3 page=1 W HIT   frame=2 [0:P2/1*(r=1) | 1:P2/2*(r=1) | 2:P3/1*(r=1) | 3:P1/4(r=1)] D=21 warning=on policy=order=[1, 2, 3, 0]
+  79 P1 page=2 W FAULT frame=1 evict=P2/2 [0:P2/1*(r=1) | 1:P1/2*(r=1) | 2:P3/1*(r=1) | 3:P1/4(r=1)] D=21 warning=on policy=order=[2, 3, 0, 1]
+  80 P2 page=10 R FAULT frame=2 evict=P3/1 [0:P2/1*(r=1) | 1:P1/2*(r=1) | 2:P2/10(r=1) | 3:P1/4(r=1)] D=20 warning=on policy=order=[3, 0, 1, 2]
+  81 P3 page=1 R FAULT frame=3 evict=P1/4 [0:P2/1*(r=1) | 1:P1/2*(r=1) | 2:P2/10(r=1) | 3:P3/1(r=1)] D=19 warning=on policy=order=[0, 1, 2, 3]
+  82 P1 page=1 R FAULT frame=0 evict=P2/1 [0:P1/1(r=1) | 1:P1/2*(r=1) | 2:P2/10(r=1) | 3:P3/1(r=1)] D=19 warning=on policy=order=[1, 2, 3, 0]
+  83 P2 page=0 R FAULT frame=1 evict=P1/2 [0:P1/1(r=1) | 1:P2/0(r=1) | 2:P2/10(r=1) | 3:P3/1(r=1)] D=19 warning=on policy=order=[2, 3, 0, 1]
+  84 P3 page=2 R FAULT frame=2 evict=P2/10 [0:P1/1(r=1) | 1:P2/0(r=1) | 2:P3/2(r=1) | 3:P3/1(r=1)] D=19 warning=on policy=order=[3, 0, 1, 2]
+  85 P1 page=0 R FAULT frame=3 evict=P3/1 [0:P1/1(r=1) | 1:P2/0(r=1) | 2:P3/2(r=1) | 3:P1/0(r=1)] D=19 warning=on policy=order=[0, 1, 2, 3]
+  86 P2 page=3 R FAULT frame=0 evict=P1/1 [0:P2/3(r=1) | 1:P2/0(r=1) | 2:P3/2(r=1) | 3:P1/0(r=1)] D=20 warning=on policy=order=[1, 2, 3, 0]
+  87 P3 page=7 R FAULT frame=1 evict=P2/0 [0:P2/3(r=1) | 1:P3/7(r=1) | 2:P3/2(r=1) | 3:P1/0(r=1)] D=21 warning=on policy=order=[2, 3, 0, 1]
+  88 P1 page=1 W FAULT frame=2 evict=P3/2 [0:P2/3(r=1) | 1:P3/7(r=1) | 2:P1/1*(r=1) | 3:P1/0(r=1)] D=21 warning=on policy=order=[3, 0, 1, 2]
+  89 P2 page=1 R FAULT frame=3 evict=P1/0 [0:P2/3(r=1) | 1:P3/7(r=1) | 2:P1/1*(r=1) | 3:P2/1(r=1)] D=21 warning=on policy=order=[0, 1, 2, 3]
+  90 P3 page=2 R FAULT frame=0 evict=P2/3 [0:P3/2(r=1) | 1:P3/7(r=1) | 2:P1/1*(r=1) | 3:P2/1(r=1)] D=21 warning=on policy=order=[1, 2, 3, 0]
+  91 P1 page=10 R FAULT frame=1 evict=P3/7 [0:P3/2(r=1) | 1:P1/10(r=1) | 2:P1/1*(r=1) | 3:P2/1(r=1)] D=21 warning=on policy=order=[2, 3, 0, 1]
+  92 P2 page=7 R FAULT frame=2 evict=P1/1 [0:P3/2(r=1) | 1:P1/10(r=1) | 2:P2/7(r=1) | 3:P2/1(r=1)] D=22 warning=on policy=order=[3, 0, 1, 2]
+  93 P3 page=2 W HIT   frame=0 [0:P3/2*(r=1) | 1:P1/10(r=1) | 2:P2/7(r=1) | 3:P2/1(r=1)] D=22 warning=on policy=order=[3, 0, 1, 2]
+  94 P1 page=2 R FAULT frame=3 evict=P2/1 [0:P3/2*(r=1) | 1:P1/10(r=1) | 2:P2/7(r=1) | 3:P1/2(r=1)] D=22 warning=on policy=order=[0, 1, 2, 3]
+  95 P2 page=0 R FAULT frame=0 evict=P3/2 [0:P2/0(r=1) | 1:P1/10(r=1) | 2:P2/7(r=1) | 3:P1/2(r=1)] D=22 warning=on policy=order=[1, 2, 3, 0]
+  96 P3 page=1 W FAULT frame=1 evict=P1/10 [0:P2/0(r=1) | 1:P3/1*(r=1) | 2:P2/7(r=1) | 3:P1/2(r=1)] D=22 warning=on policy=order=[2, 3, 0, 1]
+  97 P1 page=0 R FAULT frame=2 evict=P2/7 [0:P2/0(r=1) | 1:P3/1*(r=1) | 2:P1/0(r=1) | 3:P1/2(r=1)] D=22 warning=on policy=order=[3, 0, 1, 2]
+  98 P2 page=0 R HIT   frame=0 [0:P2/0(r=1) | 1:P3/1*(r=1) | 2:P1/0(r=1) | 3:P1/2(r=1)] D=22 warning=on policy=order=[3, 0, 1, 2]
+  99 P3 page=1 R HIT   frame=1 [0:P2/0(r=1) | 1:P3/1*(r=1) | 2:P1/0(r=1) | 3:P1/2(r=1)] D=22 warning=on policy=order=[3, 0, 1, 2]
+ 100 P1 page=0 R HIT   frame=2 [0:P2/0(r=1) | 1:P3/1*(r=1) | 2:P1/0(r=1) | 3:P1/2(r=1)] D=22 warning=on policy=order=[3, 0, 1, 2]
+ 101 P2 page=2 W FAULT frame=3 evict=P1/2 [0:P2/0(r=1) | 1:P3/1*(r=1) | 2:P1/0(r=1) | 3:P2/2*(r=1)] D=22 warning=on policy=order=[0, 1, 2, 3]
+ 102 P3 page=2 W FAULT frame=0 evict=P2/0 [0:P3/2*(r=1) | 1:P3/1*(r=1) | 2:P1/0(r=1) | 3:P2/2*(r=1)] D=22 warning=on policy=order=[1, 2, 3, 0]
+ 103 P1 page=1 R FAULT frame=1 evict=P3/1 [0:P3/2*(r=1) | 1:P1/1(r=1) | 2:P1/0(r=1) | 3:P2/2*(r=1)] D=22 warning=on policy=order=[2, 3, 0, 1]
+ 104 P2 page=11 R FAULT frame=2 evict=P1/0 [0:P3/2*(r=1) | 1:P1/1(r=1) | 2:P2/11(r=1) | 3:P2/2*(r=1)] D=23 warning=on policy=order=[3, 0, 1, 2]
+ 105 P3 page=1 R FAULT frame=3 evict=P2/2 [0:P3/2*(r=1) | 1:P1/1(r=1) | 2:P2/11(r=1) | 3:P3/1(r=1)] D=23 warning=on policy=order=[0, 1, 2, 3]
+ 106 P1 page=0 W FAULT frame=0 evict=P3/2 [0:P1/0*(r=1) | 1:P1/1(r=1) | 2:P2/11(r=1) | 3:P3/1(r=1)] D=23 warning=on policy=order=[1, 2, 3, 0]
+ 107 P2 page=9 W FAULT frame=1 evict=P1/1 [0:P1/0*(r=1) | 1:P2/9*(r=1) | 2:P2/11(r=1) | 3:P3/1(r=1)] D=24 warning=on policy=order=[2, 3, 0, 1]
+ 108 P3 page=2 R FAULT frame=2 evict=P2/11 [0:P1/0*(r=1) | 1:P2/9*(r=1) | 2:P3/2(r=1) | 3:P3/1(r=1)] D=23 warning=on policy=order=[3, 0, 1, 2]
+ 109 P1 page=2 R FAULT frame=3 evict=P3/1 [0:P1/0*(r=1) | 1:P2/9*(r=1) | 2:P3/2(r=1) | 3:P1/2(r=1)] D=23 warning=on policy=order=[0, 1, 2, 3]
+ 110 P2 page=8 R FAULT frame=0 evict=P1/0 [0:P2/8(r=1) | 1:P2/9*(r=1) | 2:P3/2(r=1) | 3:P1/2(r=1)] D=23 warning=on policy=order=[1, 2, 3, 0]
+ 111 P3 page=0 W FAULT frame=1 evict=P2/9 [0:P2/8(r=1) | 1:P3/0*(r=1) | 2:P3/2(r=1) | 3:P1/2(r=1)] D=22 warning=on policy=order=[2, 3, 0, 1]
+ 112 P1 page=4 W FAULT frame=2 evict=P3/2 [0:P2/8(r=1) | 1:P3/0*(r=1) | 2:P1/4*(r=1) | 3:P1/2(r=1)] D=21 warning=on policy=order=[3, 0, 1, 2]
+ 113 P2 page=4 R FAULT frame=3 evict=P1/2 [0:P2/8(r=1) | 1:P3/0*(r=1) | 2:P1/4*(r=1) | 3:P2/4(r=1)] D=22 warning=on policy=order=[0, 1, 2, 3]
+ 114 P3 page=1 W FAULT frame=0 evict=P2/8 [0:P3/1*(r=1) | 1:P3/0*(r=1) | 2:P1/4*(r=1) | 3:P2/4(r=1)] D=22 warning=on policy=order=[1, 2, 3, 0]
+ 115 P1 page=0 R FAULT frame=1 evict=P3/0 [0:P3/1*(r=1) | 1:P1/0(r=1) | 2:P1/4*(r=1) | 3:P2/4(r=1)] D=22 warning=on policy=order=[2, 3, 0, 1]
+ 116 P2 page=1 R FAULT frame=2 evict=P1/4 [0:P3/1*(r=1) | 1:P1/0(r=1) | 2:P2/1(r=1) | 3:P2/4(r=1)] D=22 warning=on policy=order=[3, 0, 1, 2]
+ 117 P3 page=1 R HIT   frame=0 [0:P3/1*(r=1) | 1:P1/0(r=1) | 2:P2/1(r=1) | 3:P2/4(r=1)] D=22 warning=on policy=order=[3, 0, 1, 2]
+ 118 P1 page=0 R HIT   frame=1 [0:P3/1*(r=1) | 1:P1/0(r=1) | 2:P2/1(r=1) | 3:P2/4(r=1)] D=21 warning=on policy=order=[3, 0, 1, 2]
+ 119 P2 page=2 R FAULT frame=3 evict=P2/4 [0:P3/1*(r=1) | 1:P1/0(r=1) | 2:P2/1(r=1) | 3:P2/2(r=1)] D=21 warning=on policy=order=[0, 1, 2, 3]
+ 120 P3 page=0 R FAULT frame=0 evict=P3/1 [0:P3/0(r=1) | 1:P1/0(r=1) | 2:P2/1(r=1) | 3:P2/2(r=1)] D=20 warning=on policy=order=[1, 2, 3, 0]
+ 121 P1 page=11 R FAULT frame=1 evict=P1/0 [0:P3/0(r=1) | 1:P1/11(r=1) | 2:P2/1(r=1) | 3:P2/2(r=1)] D=21 warning=on policy=order=[2, 3, 0, 1]
+ 122 P2 page=1 R HIT   frame=2 [0:P3/0(r=1) | 1:P1/11(r=1) | 2:P2/1(r=1) | 3:P2/2(r=1)] D=21 warning=on policy=order=[2, 3, 0, 1]
+ 123 P3 page=0 R HIT   frame=0 [0:P3/0(r=1) | 1:P1/11(r=1) | 2:P2/1(r=1) | 3:P2/2(r=1)] D=21 warning=on policy=order=[2, 3, 0, 1]
+ 124 P1 page=2 R FAULT frame=2 evict=P2/1 [0:P3/0(r=1) | 1:P1/11(r=1) | 2:P1/2(r=1) | 3:P2/2(r=1)] D=20 warning=on policy=order=[3, 0, 1, 2]
+ 125 P2 page=2 R HIT   frame=3 [0:P3/0(r=1) | 1:P1/11(r=1) | 2:P1/2(r=1) | 3:P2/2(r=1)] D=20 warning=on policy=order=[3, 0, 1, 2]
+ 126 P3 page=1 R FAULT frame=3 evict=P2/2 [0:P3/0(r=1) | 1:P1/11(r=1) | 2:P1/2(r=1) | 3:P3/1(r=1)] D=20 warning=on policy=order=[0, 1, 2, 3]
+ 127 P1 page=6 R FAULT frame=0 evict=P3/0 [0:P1/6(r=1) | 1:P1/11(r=1) | 2:P1/2(r=1) | 3:P3/1(r=1)] D=21 warning=on policy=order=[1, 2, 3, 0]
+ 128 P2 page=2 R FAULT frame=1 evict=P1/11 [0:P1/6(r=1) | 1:P2/2(r=1) | 2:P1/2(r=1) | 3:P3/1(r=1)] D=21 warning=on policy=order=[2, 3, 0, 1]
+ 129 P3 page=0 R FAULT frame=2 evict=P1/2 [0:P1/6(r=1) | 1:P2/2(r=1) | 2:P3/0(r=1) | 3:P3/1(r=1)] D=21 warning=on policy=order=[3, 0, 1, 2]
+ 130 P1 page=0 R FAULT frame=3 evict=P3/1 [0:P1/6(r=1) | 1:P2/2(r=1) | 2:P3/0(r=1) | 3:P1/0(r=1)] D=21 warning=on policy=order=[0, 1, 2, 3]
+ 131 P2 page=0 R FAULT frame=0 evict=P1/6 [0:P2/0(r=1) | 1:P2/2(r=1) | 2:P3/0(r=1) | 3:P1/0(r=1)] D=21 warning=on policy=order=[1, 2, 3, 0]
+ 132 P3 page=2 W FAULT frame=1 evict=P2/2 [0:P2/0(r=1) | 1:P3/2*(r=1) | 2:P3/0(r=1) | 3:P1/0(r=1)] D=21 warning=on policy=order=[2, 3, 0, 1]
+ 133 P1 page=0 W HIT   frame=3 [0:P2/0(r=1) | 1:P3/2*(r=1) | 2:P3/0(r=1) | 3:P1/0*(r=1)] D=21 warning=on policy=order=[2, 3, 0, 1]
+ 134 P2 page=1 R FAULT frame=2 evict=P3/0 [0:P2/0(r=1) | 1:P3/2*(r=1) | 2:P2/1(r=1) | 3:P1/0*(r=1)] D=21 warning=on policy=order=[3, 0, 1, 2]
+ 135 P3 page=9 W FAULT frame=3 evict=P1/0 [0:P2/0(r=1) | 1:P3/2*(r=1) | 2:P2/1(r=1) | 3:P3/9*(r=1)] D=22 warning=on policy=order=[0, 1, 2, 3]
+ 136 P1 page=0 R FAULT frame=0 evict=P2/0 [0:P1/0(r=1) | 1:P3/2*(r=1) | 2:P2/1(r=1) | 3:P3/9*(r=1)] D=22 warning=on policy=order=[1, 2, 3, 0]
+ 137 P2 page=10 R FAULT frame=1 evict=P3/2 [0:P1/0(r=1) | 1:P2/10(r=1) | 2:P2/1(r=1) | 3:P3/9*(r=1)] D=22 warning=on policy=order=[2, 3, 0, 1]
+ 138 P3 page=1 R FAULT frame=2 evict=P2/1 [0:P1/0(r=1) | 1:P2/10(r=1) | 2:P3/1(r=1) | 3:P3/9*(r=1)] D=22 warning=on policy=order=[3, 0, 1, 2]
+ 139 P1 page=5 R FAULT frame=3 evict=P3/9 [0:P1/0(r=1) | 1:P2/10(r=1) | 2:P3/1(r=1) | 3:P1/5(r=1)] D=23 warning=on policy=order=[0, 1, 2, 3]
+ 140 P2 page=3 W FAULT frame=0 evict=P1/0 [0:P2/3*(r=1) | 1:P2/10(r=1) | 2:P3/1(r=1) | 3:P1/5(r=1)] D=23 warning=on policy=order=[1, 2, 3, 0]
+ 141 P3 page=2 W FAULT frame=1 evict=P2/10 [0:P2/3*(r=1) | 1:P3/2*(r=1) | 2:P3/1(r=1) | 3:P1/5(r=1)] D=23 warning=on policy=order=[2, 3, 0, 1]
+ 142 P1 page=0 R FAULT frame=2 evict=P3/1 [0:P2/3*(r=1) | 1:P3/2*(r=1) | 2:P1/0(r=1) | 3:P1/5(r=1)] D=23 warning=on policy=order=[3, 0, 1, 2]
+ 143 P2 page=2 R FAULT frame=3 evict=P1/5 [0:P2/3*(r=1) | 1:P3/2*(r=1) | 2:P1/0(r=1) | 3:P2/2(r=1)] D=23 warning=on policy=order=[0, 1, 2, 3]
+ 144 P3 page=7 R FAULT frame=0 evict=P2/3 [0:P3/7(r=1) | 1:P3/2*(r=1) | 2:P1/0(r=1) | 3:P2/2(r=1)] D=23 warning=on policy=order=[1, 2, 3, 0]
+ 145 P1 page=1 W FAULT frame=1 evict=P3/2 [0:P3/7(r=1) | 1:P1/1*(r=1) | 2:P1/0(r=1) | 3:P2/2(r=1)] D=23 warning=on policy=order=[2, 3, 0, 1]
+ 146 P2 page=2 R HIT   frame=3 [0:P3/7(r=1) | 1:P1/1*(r=1) | 2:P1/0(r=1) | 3:P2/2(r=1)] D=23 warning=on policy=order=[2, 3, 0, 1]
+ 147 P3 page=2 R FAULT frame=2 evict=P1/0 [0:P3/7(r=1) | 1:P1/1*(r=1) | 2:P3/2(r=1) | 3:P2/2(r=1)] D=23 warning=on policy=order=[3, 0, 1, 2]
+ 148 P1 page=0 R FAULT frame=3 evict=P2/2 [0:P3/7(r=1) | 1:P1/1*(r=1) | 2:P3/2(r=1) | 3:P1/0(r=1)] D=23 warning=on policy=order=[0, 1, 2, 3]
+ 149 P2 page=0 W FAULT frame=0 evict=P3/7 [0:P2/0*(r=1) | 1:P1/1*(r=1) | 2:P3/2(r=1) | 3:P1/0(r=1)] D=23 warning=on policy=order=[1, 2, 3, 0]
+ 150 P3 page=1 R FAULT frame=1 evict=P1/1 [0:P2/0*(r=1) | 1:P3/1(r=1) | 2:P3/2(r=1) | 3:P1/0(r=1)] D=23 warning=on policy=order=[2, 3, 0, 1]
+ 151 P1 page=1 R FAULT frame=2 evict=P3/2 [0:P2/0*(r=1) | 1:P3/1(r=1) | 2:P1/1(r=1) | 3:P1/0(r=1)] D=22 warning=on policy=order=[3, 0, 1, 2]
+ 152 P2 page=0 R HIT   frame=0 [0:P2/0*(r=1) | 1:P3/1(r=1) | 2:P1/1(r=1) | 3:P1/0(r=1)] D=21 warning=on policy=order=[3, 0, 1, 2]
+ 153 P3 page=0 W FAULT frame=3 evict=P1/0 [0:P2/0*(r=1) | 1:P3/1(r=1) | 2:P1/1(r=1) | 3:P3/0*(r=1)] D=21 warning=on policy=order=[0, 1, 2, 3]
+ 154 P1 page=1 W HIT   frame=2 [0:P2/0*(r=1) | 1:P3/1(r=1) | 2:P1/1*(r=1) | 3:P3/0*(r=1)] D=21 warning=on policy=order=[0, 1, 2, 3]
+ 155 P2 page=9 R FAULT frame=0 evict=P2/0 [0:P2/9(r=1) | 1:P3/1(r=1) | 2:P1/1*(r=1) | 3:P3/0*(r=1)] D=21 warning=on policy=order=[1, 2, 3, 0]
+ 156 P3 page=0 R HIT   frame=3 [0:P2/9(r=1) | 1:P3/1(r=1) | 2:P1/1*(r=1) | 3:P3/0*(r=1)] D=21 warning=on policy=order=[1, 2, 3, 0]
+ 157 P1 page=0 W FAULT frame=1 evict=P3/1 [0:P2/9(r=1) | 1:P1/0*(r=1) | 2:P1/1*(r=1) | 3:P3/0*(r=1)] D=21 warning=on policy=order=[2, 3, 0, 1]
+ 158 P2 page=1 R FAULT frame=2 evict=P1/1 [0:P2/9(r=1) | 1:P1/0*(r=1) | 2:P2/1(r=1) | 3:P3/0*(r=1)] D=21 warning=on policy=order=[3, 0, 1, 2]
+ 159 P3 page=4 R FAULT frame=3 evict=P3/0 [0:P2/9(r=1) | 1:P1/0*(r=1) | 2:P2/1(r=1) | 3:P3/4(r=1)] D=22 warning=on policy=order=[0, 1, 2, 3]
+ 160 P1 page=1 R FAULT frame=0 evict=P2/9 [0:P1/1(r=1) | 1:P1/0*(r=1) | 2:P2/1(r=1) | 3:P3/4(r=1)] D=22 warning=on policy=order=[1, 2, 3, 0]
+ 161 P2 page=0 R FAULT frame=1 evict=P1/0 [0:P1/1(r=1) | 1:P2/0(r=1) | 2:P2/1(r=1) | 3:P3/4(r=1)] D=22 warning=on policy=order=[2, 3, 0, 1]
+ 162 P3 page=0 W FAULT frame=2 evict=P2/1 [0:P1/1(r=1) | 1:P2/0(r=1) | 2:P3/0*(r=1) | 3:P3/4(r=1)] D=22 warning=on policy=order=[3, 0, 1, 2]
+ 163 P1 page=2 R FAULT frame=3 evict=P3/4 [0:P1/1(r=1) | 1:P2/0(r=1) | 2:P3/0*(r=1) | 3:P1/2(r=1)] D=22 warning=on policy=order=[0, 1, 2, 3]
+ 164 P2 page=0 W HIT   frame=1 [0:P1/1(r=1) | 1:P2/0*(r=1) | 2:P3/0*(r=1) | 3:P1/2(r=1)] D=21 warning=on policy=order=[0, 1, 2, 3]
+ 165 P3 page=0 R HIT   frame=2 [0:P1/1(r=1) | 1:P2/0*(r=1) | 2:P3/0*(r=1) | 3:P1/2(r=1)] D=21 warning=on policy=order=[0, 1, 2, 3]
+ 166 P1 page=4 R FAULT frame=0 evict=P1/1 [0:P1/4(r=1) | 1:P2/0*(r=1) | 2:P3/0*(r=1) | 3:P1/2(r=1)] D=21 warning=on policy=order=[1, 2, 3, 0]
+ 167 P2 page=2 R FAULT frame=1 evict=P2/0 [0:P1/4(r=1) | 1:P2/2(r=1) | 2:P3/0*(r=1) | 3:P1/2(r=1)] D=21 warning=on policy=order=[2, 3, 0, 1]
+ 168 P3 page=1 R FAULT frame=2 evict=P3/0 [0:P1/4(r=1) | 1:P2/2(r=1) | 2:P3/1(r=1) | 3:P1/2(r=1)] D=21 warning=on policy=order=[3, 0, 1, 2]
+ 169 P1 page=1 R FAULT frame=3 evict=P1/2 [0:P1/4(r=1) | 1:P2/2(r=1) | 2:P3/1(r=1) | 3:P1/1(r=1)] D=21 warning=on policy=order=[0, 1, 2, 3]
+ 170 P2 page=0 R FAULT frame=0 evict=P1/4 [0:P2/0(r=1) | 1:P2/2(r=1) | 2:P3/1(r=1) | 3:P1/1(r=1)] D=20 warning=on policy=order=[1, 2, 3, 0]
+ 171 P3 page=0 W FAULT frame=1 evict=P2/2 [0:P2/0(r=1) | 1:P3/0*(r=1) | 2:P3/1(r=1) | 3:P1/1(r=1)] D=20 warning=on policy=order=[2, 3, 0, 1]
+ 172 P1 page=2 R FAULT frame=2 evict=P3/1 [0:P2/0(r=1) | 1:P3/0*(r=1) | 2:P1/2(r=1) | 3:P1/1(r=1)] D=20 warning=on policy=order=[3, 0, 1, 2]
+ 173 P2 page=5 W FAULT frame=3 evict=P1/1 [0:P2/0(r=1) | 1:P3/0*(r=1) | 2:P1/2(r=1) | 3:P2/5*(r=1)] D=20 warning=on policy=order=[0, 1, 2, 3]
+ 174 P3 page=1 R FAULT frame=0 evict=P2/0 [0:P3/1(r=1) | 1:P3/0*(r=1) | 2:P1/2(r=1) | 3:P2/5*(r=1)] D=20 warning=on policy=order=[1, 2, 3, 0]
+ 175 P1 page=9 R FAULT frame=1 evict=P3/0 [0:P3/1(r=1) | 1:P1/9(r=1) | 2:P1/2(r=1) | 3:P2/5*(r=1)] D=21 warning=on policy=order=[2, 3, 0, 1]
+ 176 P2 page=2 R FAULT frame=2 evict=P1/2 [0:P3/1(r=1) | 1:P1/9(r=1) | 2:P2/2(r=1) | 3:P2/5*(r=1)] D=21 warning=on policy=order=[3, 0, 1, 2]
+ 177 P3 page=7 W FAULT frame=3 evict=P2/5 [0:P3/1(r=1) | 1:P1/9(r=1) | 2:P2/2(r=1) | 3:P3/7*(r=1)] D=21 warning=on policy=order=[0, 1, 2, 3]
+ 178 P1 page=2 R FAULT frame=0 evict=P3/1 [0:P1/2(r=1) | 1:P1/9(r=1) | 2:P2/2(r=1) | 3:P3/7*(r=1)] D=21 warning=on policy=order=[1, 2, 3, 0]
+ 179 P2 page=9 W FAULT frame=1 evict=P1/9 [0:P1/2(r=1) | 1:P2/9*(r=1) | 2:P2/2(r=1) | 3:P3/7*(r=1)] D=21 warning=on policy=order=[2, 3, 0, 1]
+ 180 P3 page=2 R FAULT frame=2 evict=P2/2 [0:P1/2(r=1) | 1:P2/9*(r=1) | 2:P3/2(r=1) | 3:P3/7*(r=1)] D=21 warning=on policy=order=[3, 0, 1, 2]
+ 181 P1 page=0 R FAULT frame=3 evict=P3/7 [0:P1/2(r=1) | 1:P2/9*(r=1) | 2:P3/2(r=1) | 3:P1/0(r=1)] D=20 warning=on policy=order=[0, 1, 2, 3]
+ 182 P2 page=0 R FAULT frame=0 evict=P1/2 [0:P2/0(r=1) | 1:P2/9*(r=1) | 2:P3/2(r=1) | 3:P1/0(r=1)] D=20 warning=on policy=order=[1, 2, 3, 0]
+ 183 P3 page=0 W FAULT frame=1 evict=P2/9 [0:P2/0(r=1) | 1:P3/0*(r=1) | 2:P3/2(r=1) | 3:P1/0(r=1)] D=20 warning=on policy=order=[2, 3, 0, 1]
+ 184 P1 page=2 R FAULT frame=2 evict=P3/2 [0:P2/0(r=1) | 1:P3/0*(r=1) | 2:P1/2(r=1) | 3:P1/0(r=1)] D=20 warning=on policy=order=[3, 0, 1, 2]
+ 185 P2 page=1 R FAULT frame=3 evict=P1/0 [0:P2/0(r=1) | 1:P3/0*(r=1) | 2:P1/2(r=1) | 3:P2/1(r=1)] D=20 warning=on policy=order=[0, 1, 2, 3]
+ 186 P3 page=1 W FAULT frame=0 evict=P2/0 [0:P3/1*(r=1) | 1:P3/0*(r=1) | 2:P1/2(r=1) | 3:P2/1(r=1)] D=20 warning=on policy=order=[1, 2, 3, 0]
+ 187 P1 page=0 R FAULT frame=1 evict=P3/0 [0:P3/1*(r=1) | 1:P1/0(r=1) | 2:P1/2(r=1) | 3:P2/1(r=1)] D=19 warning=on policy=order=[2, 3, 0, 1]
+ 188 P2 page=1 R HIT   frame=3 [0:P3/1*(r=1) | 1:P1/0(r=1) | 2:P1/2(r=1) | 3:P2/1(r=1)] D=19 warning=on policy=order=[2, 3, 0, 1]
+ 189 P3 page=1 R HIT   frame=0 [0:P3/1*(r=1) | 1:P1/0(r=1) | 2:P1/2(r=1) | 3:P2/1(r=1)] D=19 warning=on policy=order=[2, 3, 0, 1]
+ 190 P1 page=2 W HIT   frame=2 [0:P3/1*(r=1) | 1:P1/0(r=1) | 2:P1/2*(r=1) | 3:P2/1(r=1)] D=19 warning=on policy=order=[2, 3, 0, 1]
+ 191 P2 page=1 R HIT   frame=3 [0:P3/1*(r=1) | 1:P1/0(r=1) | 2:P1/2*(r=1) | 3:P2/1(r=1)] D=19 warning=on policy=order=[2, 3, 0, 1]
+ 192 P3 page=0 R FAULT frame=2 evict=P1/2 [0:P3/1*(r=1) | 1:P1/0(r=1) | 2:P3/0(r=1) | 3:P2/1(r=1)] D=19 warning=on policy=order=[3, 0, 1, 2]
+ 193 P1 page=1 W FAULT frame=3 evict=P2/1 [0:P3/1*(r=1) | 1:P1/0(r=1) | 2:P3/0(r=1) | 3:P1/1*(r=1)] D=19 warning=on policy=order=[0, 1, 2, 3]
+ 194 P2 page=11 R FAULT frame=0 evict=P3/1 [0:P2/11(r=1) | 1:P1/0(r=1) | 2:P3/0(r=1) | 3:P1/1*(r=1)] D=20 warning=on policy=order=[1, 2, 3, 0]
+ 195 P3 page=2 R FAULT frame=1 evict=P1/0 [0:P2/11(r=1) | 1:P3/2(r=1) | 2:P3/0(r=1) | 3:P1/1*(r=1)] D=19 warning=on policy=order=[2, 3, 0, 1]
+ 196 P1 page=10 R FAULT frame=2 evict=P3/0 [0:P2/11(r=1) | 1:P3/2(r=1) | 2:P1/10(r=1) | 3:P1/1*(r=1)] D=20 warning=on policy=order=[3, 0, 1, 2]
+ 197 P2 page=2 R FAULT frame=3 evict=P1/1 [0:P2/11(r=1) | 1:P3/2(r=1) | 2:P1/10(r=1) | 3:P2/2(r=1)] D=19 warning=on policy=order=[0, 1, 2, 3]
+ 198 P3 page=9 R FAULT frame=0 evict=P2/11 [0:P3/9(r=1) | 1:P3/2(r=1) | 2:P1/10(r=1) | 3:P2/2(r=1)] D=20 warning=on policy=order=[1, 2, 3, 0]
+ 199 P1 page=1 R FAULT frame=1 evict=P3/2 [0:P3/9(r=1) | 1:P1/1(r=1) | 2:P1/10(r=1) | 3:P2/2(r=1)] D=19 warning=on policy=order=[2, 3, 0, 1]
+ 200 P2 page=11 R FAULT frame=2 evict=P1/10 [0:P3/9(r=1) | 1:P1/1(r=1) | 2:P2/11(r=1) | 3:P2/2(r=1)] D=18 warning=on policy=order=[3, 0, 1, 2]
+ 201 P3 page=1 R FAULT frame=3 evict=P2/2 [0:P3/9(r=1) | 1:P1/1(r=1) | 2:P2/11(r=1) | 3:P3/1(r=1)] D=18 warning=on policy=order=[0, 1, 2, 3]
+ 202 P1 page=2 R FAULT frame=0 evict=P3/9 [0:P1/2(r=1) | 1:P1/1(r=1) | 2:P2/11(r=1) | 3:P3/1(r=1)] D=18 warning=on policy=order=[1, 2, 3, 0]
+ 203 P2 page=1 R FAULT frame=1 evict=P1/1 [0:P1/2(r=1) | 1:P2/1(r=1) | 2:P2/11(r=1) | 3:P3/1(r=1)] D=18 warning=on policy=order=[2, 3, 0, 1]
+ 204 P3 page=1 R HIT   frame=3 [0:P1/2(r=1) | 1:P2/1(r=1) | 2:P2/11(r=1) | 3:P3/1(r=1)] D=18 warning=on policy=order=[2, 3, 0, 1]
+ 205 P1 page=0 W FAULT frame=2 evict=P2/11 [0:P1/2(r=1) | 1:P2/1(r=1) | 2:P1/0*(r=1) | 3:P3/1(r=1)] D=18 warning=on policy=order=[3, 0, 1, 2]
+ 206 P2 page=0 R FAULT frame=3 evict=P3/1 [0:P1/2(r=1) | 1:P2/1(r=1) | 2:P1/0*(r=1) | 3:P2/0(r=1)] D=18 warning=on policy=order=[0, 1, 2, 3]
+ 207 P3 page=2 R FAULT frame=0 evict=P1/2 [0:P3/2(r=1) | 1:P2/1(r=1) | 2:P1/0*(r=1) | 3:P2/0(r=1)] D=18 warning=on policy=order=[1, 2, 3, 0]
+ 208 P1 page=9 W FAULT frame=1 evict=P2/1 [0:P3/2(r=1) | 1:P1/9*(r=1) | 2:P1/0*(r=1) | 3:P2/0(r=1)] D=18 warning=on policy=order=[2, 3, 0, 1]
+ 209 P2 page=8 W FAULT frame=2 evict=P1/0 [0:P3/2(r=1) | 1:P1/9*(r=1) | 2:P2/8*(r=1) | 3:P2/0(r=1)] D=19 warning=on policy=order=[3, 0, 1, 2]
+ 210 P3 page=9 R FAULT frame=3 evict=P2/0 [0:P3/2(r=1) | 1:P1/9*(r=1) | 2:P2/8*(r=1) | 3:P3/9(r=1)] D=19 warning=on policy=order=[0, 1, 2, 3]
+ 211 P1 page=0 W FAULT frame=0 evict=P3/2 [0:P1/0*(r=1) | 1:P1/9*(r=1) | 2:P2/8*(r=1) | 3:P3/9(r=1)] D=19 warning=on policy=order=[1, 2, 3, 0]
+ 212 P2 page=2 R FAULT frame=1 evict=P1/9 [0:P1/0*(r=1) | 1:P2/2(r=1) | 2:P2/8*(r=1) | 3:P3/9(r=1)] D=19 warning=on policy=order=[2, 3, 0, 1]
+ 213 P3 page=0 R FAULT frame=2 evict=P2/8 [0:P1/0*(r=1) | 1:P2/2(r=1) | 2:P3/0(r=1) | 3:P3/9(r=1)] D=19 warning=on policy=order=[3, 0, 1, 2]
+ 214 P1 page=2 R FAULT frame=3 evict=P3/9 [0:P1/0*(r=1) | 1:P2/2(r=1) | 2:P3/0(r=1) | 3:P1/2(r=1)] D=19 warning=on policy=order=[0, 1, 2, 3]
+ 215 P2 page=0 R FAULT frame=0 evict=P1/0 [0:P2/0(r=1) | 1:P2/2(r=1) | 2:P3/0(r=1) | 3:P1/2(r=1)] D=19 warning=on policy=order=[1, 2, 3, 0]
+ 216 P3 page=1 R FAULT frame=1 evict=P2/2 [0:P2/0(r=1) | 1:P3/1(r=1) | 2:P3/0(r=1) | 3:P1/2(r=1)] D=19 warning=on policy=order=[2, 3, 0, 1]
+ 217 P1 page=1 R FAULT frame=2 evict=P3/0 [0:P2/0(r=1) | 1:P3/1(r=1) | 2:P1/1(r=1) | 3:P1/2(r=1)] D=19 warning=on policy=order=[3, 0, 1, 2]
+ 218 P2 page=2 R FAULT frame=3 evict=P1/2 [0:P2/0(r=1) | 1:P3/1(r=1) | 2:P1/1(r=1) | 3:P2/2(r=1)] D=19 warning=on policy=order=[0, 1, 2, 3]
+ 219 P3 page=2 R FAULT frame=0 evict=P2/0 [0:P3/2(r=1) | 1:P3/1(r=1) | 2:P1/1(r=1) | 3:P2/2(r=1)] D=18 warning=on policy=order=[1, 2, 3, 0]
+ 220 P1 page=1 R HIT   frame=2 [0:P3/2(r=1) | 1:P3/1(r=1) | 2:P1/1(r=1) | 3:P2/2(r=1)] D=18 warning=on policy=order=[1, 2, 3, 0]
+ 221 P2 page=0 R FAULT frame=1 evict=P3/1 [0:P3/2(r=1) | 1:P2/0(r=1) | 2:P1/1(r=1) | 3:P2/2(r=1)] D=18 warning=on policy=order=[2, 3, 0, 1]
+ 222 P3 page=2 R HIT   frame=0 [0:P3/2(r=1) | 1:P2/0(r=1) | 2:P1/1(r=1) | 3:P2/2(r=1)] D=18 warning=on policy=order=[2, 3, 0, 1]
+ 223 P1 page=1 R HIT   frame=2 [0:P3/2(r=1) | 1:P2/0(r=1) | 2:P1/1(r=1) | 3:P2/2(r=1)] D=18 warning=on policy=order=[2, 3, 0, 1]
+ 224 P2 page=2 R HIT   frame=3 [0:P3/2(r=1) | 1:P2/0(r=1) | 2:P1/1(r=1) | 3:P2/2(r=1)] D=18 warning=on policy=order=[2, 3, 0, 1]
+ 225 P3 page=0 W FAULT frame=2 evict=P1/1 [0:P3/2(r=1) | 1:P2/0(r=1) | 2:P3/0*(r=1) | 3:P2/2(r=1)] D=18 warning=on policy=order=[3, 0, 1, 2]
+ 226 P1 page=2 R FAULT frame=3 evict=P2/2 [0:P3/2(r=1) | 1:P2/0(r=1) | 2:P3/0*(r=1) | 3:P1/2(r=1)] D=17 warning=on policy=order=[0, 1, 2, 3]
+ 227 P2 page=3 R FAULT frame=0 evict=P3/2 [0:P2/3(r=1) | 1:P2/0(r=1) | 2:P3/0*(r=1) | 3:P1/2(r=1)] D=18 warning=on policy=order=[1, 2, 3, 0]
+ 228 P3 page=1 R FAULT frame=1 evict=P2/0 [0:P2/3(r=1) | 1:P3/1(r=1) | 2:P3/0*(r=1) | 3:P1/2(r=1)] D=18 warning=on policy=order=[2, 3, 0, 1]
+ 229 P1 page=0 W FAULT frame=2 evict=P3/0 [0:P2/3(r=1) | 1:P3/1(r=1) | 2:P1/0*(r=1) | 3:P1/2(r=1)] D=18 warning=on policy=order=[3, 0, 1, 2]
+ 230 P2 page=0 R FAULT frame=3 evict=P1/2 [0:P2/3(r=1) | 1:P3/1(r=1) | 2:P1/0*(r=1) | 3:P2/0(r=1)] D=18 warning=on policy=order=[0, 1, 2, 3]
+ 231 P3 page=0 R FAULT frame=0 evict=P2/3 [0:P3/0(r=1) | 1:P3/1(r=1) | 2:P1/0*(r=1) | 3:P2/0(r=1)] D=18 warning=on policy=order=[1, 2, 3, 0]
+ 232 P1 page=1 R FAULT frame=1 evict=P3/1 [0:P3/0(r=1) | 1:P1/1(r=1) | 2:P1/0*(r=1) | 3:P2/0(r=1)] D=18 warning=on policy=order=[2, 3, 0, 1]
+ 233 P2 page=1 R FAULT frame=2 evict=P1/0 [0:P3/0(r=1) | 1:P1/1(r=1) | 2:P2/1(r=1) | 3:P2/0(r=1)] D=17 warning=on policy=order=[3, 0, 1, 2]
+ 234 P3 page=4 R FAULT frame=3 evict=P2/0 [0:P3/0(r=1) | 1:P1/1(r=1) | 2:P2/1(r=1) | 3:P3/4(r=1)] D=18 warning=on policy=order=[0, 1, 2, 3]
+ 235 P1 page=2 R FAULT frame=0 evict=P3/0 [0:P1/2(r=1) | 1:P1/1(r=1) | 2:P2/1(r=1) | 3:P3/4(r=1)] D=18 warning=on policy=order=[1, 2, 3, 0]
+ 236 P2 page=1 R HIT   frame=2 [0:P1/2(r=1) | 1:P1/1(r=1) | 2:P2/1(r=1) | 3:P3/4(r=1)] D=18 warning=on policy=order=[1, 2, 3, 0]
+ 237 P3 page=0 R FAULT frame=1 evict=P1/1 [0:P1/2(r=1) | 1:P3/0(r=1) | 2:P2/1(r=1) | 3:P3/4(r=1)] D=17 warning=on policy=order=[2, 3, 0, 1]
+ 238 P1 page=2 R HIT   frame=0 [0:P1/2(r=1) | 1:P3/0(r=1) | 2:P2/1(r=1) | 3:P3/4(r=1)] D=17 warning=on policy=order=[2, 3, 0, 1]
+ 239 P2 page=2 R FAULT frame=2 evict=P2/1 [0:P1/2(r=1) | 1:P3/0(r=1) | 2:P2/2(r=1) | 3:P3/4(r=1)] D=16 warning=on policy=order=[3, 0, 1, 2]
+ 240 P3 page=2 R FAULT frame=3 evict=P3/4 [0:P1/2(r=1) | 1:P3/0(r=1) | 2:P2/2(r=1) | 3:P3/2(r=1)] D=16 warning=on policy=order=[0, 1, 2, 3]
+ 241 P1 page=1 W FAULT frame=0 evict=P1/2 [0:P1/1*(r=1) | 1:P3/0(r=1) | 2:P2/2(r=1) | 3:P3/2(r=1)] D=16 warning=on policy=order=[1, 2, 3, 0]
+ 242 P2 page=2 R HIT   frame=2 [0:P1/1*(r=1) | 1:P3/0(r=1) | 2:P2/2(r=1) | 3:P3/2(r=1)] D=16 warning=on policy=order=[1, 2, 3, 0]
+ 243 P3 page=10 W FAULT frame=1 evict=P3/0 [0:P1/1*(r=1) | 1:P3/10*(r=1) | 2:P2/2(r=1) | 3:P3/2(r=1)] D=17 warning=on policy=order=[2, 3, 0, 1]
+ 244 P1 page=0 R FAULT frame=2 evict=P2/2 [0:P1/1*(r=1) | 1:P3/10*(r=1) | 2:P1/0(r=1) | 3:P3/2(r=1)] D=17 warning=on policy=order=[3, 0, 1, 2]
+ 245 P2 page=4 R FAULT frame=3 evict=P3/2 [0:P1/1*(r=1) | 1:P3/10*(r=1) | 2:P1/0(r=1) | 3:P2/4(r=1)] D=18 warning=on policy=order=[0, 1, 2, 3]
+ 246 P3 page=2 R FAULT frame=0 evict=P1/1 [0:P3/2(r=1) | 1:P3/10*(r=1) | 2:P1/0(r=1) | 3:P2/4(r=1)] D=18 warning=on policy=order=[1, 2, 3, 0]
+ 247 P1 page=6 R FAULT frame=1 evict=P3/10 [0:P3/2(r=1) | 1:P1/6(r=1) | 2:P1/0(r=1) | 3:P2/4(r=1)] D=19 warning=on policy=order=[2, 3, 0, 1]
+ 248 P2 page=1 R FAULT frame=2 evict=P1/0 [0:P3/2(r=1) | 1:P1/6(r=1) | 2:P2/1(r=1) | 3:P2/4(r=1)] D=19 warning=on policy=order=[3, 0, 1, 2]
+ 249 P3 page=1 R FAULT frame=3 evict=P2/4 [0:P3/2(r=1) | 1:P1/6(r=1) | 2:P2/1(r=1) | 3:P3/1(r=1)] D=19 warning=on policy=order=[0, 1, 2, 3]
+ 250 P1 page=7 R FAULT frame=0 evict=P3/2 [0:P1/7(r=1) | 1:P1/6(r=1) | 2:P2/1(r=1) | 3:P3/1(r=1)] D=20 warning=on policy=order=[1, 2, 3, 0]
+ 251 P2 page=7 R FAULT frame=1 evict=P1/6 [0:P1/7(r=1) | 1:P2/7(r=1) | 2:P2/1(r=1) | 3:P3/1(r=1)] D=21 warning=on policy=order=[2, 3, 0, 1]
+ 252 P3 page=2 R FAULT frame=2 evict=P2/1 [0:P1/7(r=1) | 1:P2/7(r=1) | 2:P3/2(r=1) | 3:P3/1(r=1)] D=21 warning=on policy=order=[3, 0, 1, 2]
+ 253 P1 page=1 R FAULT frame=3 evict=P3/1 [0:P1/7(r=1) | 1:P2/7(r=1) | 2:P3/2(r=1) | 3:P1/1(r=1)] D=21 warning=on policy=order=[0, 1, 2, 3]
+ 254 P2 page=2 R FAULT frame=0 evict=P1/7 [0:P2/2(r=1) | 1:P2/7(r=1) | 2:P3/2(r=1) | 3:P1/1(r=1)] D=21 warning=on policy=order=[1, 2, 3, 0]
+ 255 P3 page=0 R FAULT frame=1 evict=P2/7 [0:P2/2(r=1) | 1:P3/0(r=1) | 2:P3/2(r=1) | 3:P1/1(r=1)] D=21 warning=on policy=order=[2, 3, 0, 1]
+ 256 P1 page=1 R HIT   frame=3 [0:P2/2(r=1) | 1:P3/0(r=1) | 2:P3/2(r=1) | 3:P1/1(r=1)] D=20 warning=on policy=order=[2, 3, 0, 1]
+ 257 P2 page=5 W FAULT frame=2 evict=P3/2 [0:P2/2(r=1) | 1:P3/0(r=1) | 2:P2/5*(r=1) | 3:P1/1(r=1)] D=21 warning=on policy=order=[3, 0, 1, 2]
+ 258 P3 page=1 R FAULT frame=3 evict=P1/1 [0:P2/2(r=1) | 1:P3/0(r=1) | 2:P2/5*(r=1) | 3:P3/1(r=1)] D=21 warning=on policy=order=[0, 1, 2, 3]
+ 259 P1 page=0 R FAULT frame=0 evict=P2/2 [0:P1/0(r=1) | 1:P3/0(r=1) | 2:P2/5*(r=1) | 3:P3/1(r=1)] D=21 warning=on policy=order=[1, 2, 3, 0]
+ 260 P2 page=0 R FAULT frame=1 evict=P3/0 [0:P1/0(r=1) | 1:P2/0(r=1) | 2:P2/5*(r=1) | 3:P3/1(r=1)] D=20 warning=on policy=order=[2, 3, 0, 1]
+ 261 P3 page=4 R FAULT frame=2 evict=P2/5 [0:P1/0(r=1) | 1:P2/0(r=1) | 2:P3/4(r=1) | 3:P3/1(r=1)] D=20 warning=on policy=order=[3, 0, 1, 2]
+ 262 P1 page=2 W FAULT frame=3 evict=P3/1 [0:P1/0(r=1) | 1:P2/0(r=1) | 2:P3/4(r=1) | 3:P1/2*(r=1)] D=20 warning=on policy=order=[0, 1, 2, 3]
+ 263 P2 page=2 W FAULT frame=0 evict=P1/0 [0:P2/2*(r=1) | 1:P2/0(r=1) | 2:P3/4(r=1) | 3:P1/2*(r=1)] D=20 warning=on policy=order=[1, 2, 3, 0]
+ 264 P3 page=0 R FAULT frame=1 evict=P2/0 [0:P2/2*(r=1) | 1:P3/0(r=1) | 2:P3/4(r=1) | 3:P1/2*(r=1)] D=20 warning=on policy=order=[2, 3, 0, 1]
+ 265 P1 page=2 R HIT   frame=3 [0:P2/2*(r=1) | 1:P3/0(r=1) | 2:P3/4(r=1) | 3:P1/2*(r=1)] D=20 warning=on policy=order=[2, 3, 0, 1]
+ 266 P2 page=2 W HIT   frame=0 [0:P2/2*(r=1) | 1:P3/0(r=1) | 2:P3/4(r=1) | 3:P1/2*(r=1)] D=20 warning=on policy=order=[2, 3, 0, 1]
+ 267 P3 page=2 R FAULT frame=2 evict=P3/4 [0:P2/2*(r=1) | 1:P3/0(r=1) | 2:P3/2(r=1) | 3:P1/2*(r=1)] D=20 warning=on policy=order=[3, 0, 1, 2]
+ 268 P1 page=1 R FAULT frame=3 evict=P1/2 [0:P2/2*(r=1) | 1:P3/0(r=1) | 2:P3/2(r=1) | 3:P1/1(r=1)] D=19 warning=on policy=order=[0, 1, 2, 3]
+ 269 P2 page=5 R FAULT frame=0 evict=P2/2 [0:P2/5(r=1) | 1:P3/0(r=1) | 2:P3/2(r=1) | 3:P1/1(r=1)] D=18 warning=on policy=order=[1, 2, 3, 0]
+ 270 P3 page=2 W HIT   frame=2 [0:P2/5(r=1) | 1:P3/0(r=1) | 2:P3/2*(r=1) | 3:P1/1(r=1)] D=17 warning=on policy=order=[1, 2, 3, 0]
+ 271 P1 page=0 R FAULT frame=1 evict=P3/0 [0:P2/5(r=1) | 1:P1/0(r=1) | 2:P3/2*(r=1) | 3:P1/1(r=1)] D=17 warning=on policy=order=[2, 3, 0, 1]
+ 272 P2 page=8 R FAULT frame=2 evict=P3/2 [0:P2/5(r=1) | 1:P1/0(r=1) | 2:P2/8(r=1) | 3:P1/1(r=1)] D=18 warning=on policy=order=[3, 0, 1, 2]
+ 273 P3 page=4 R FAULT frame=3 evict=P1/1 [0:P2/5(r=1) | 1:P1/0(r=1) | 2:P2/8(r=1) | 3:P3/4(r=1)] D=18 warning=on policy=order=[0, 1, 2, 3]
+ 274 P1 page=3 R FAULT frame=0 evict=P2/5 [0:P1/3(r=1) | 1:P1/0(r=1) | 2:P2/8(r=1) | 3:P3/4(r=1)] D=19 warning=on policy=order=[1, 2, 3, 0]
+ 275 P2 page=0 R FAULT frame=1 evict=P1/0 [0:P1/3(r=1) | 1:P2/0(r=1) | 2:P2/8(r=1) | 3:P3/4(r=1)] D=19 warning=on policy=order=[2, 3, 0, 1]
+ 276 P3 page=0 W FAULT frame=2 evict=P2/8 [0:P1/3(r=1) | 1:P2/0(r=1) | 2:P3/0*(r=1) | 3:P3/4(r=1)] D=19 warning=on policy=order=[3, 0, 1, 2]
+ 277 P1 page=2 R FAULT frame=3 evict=P3/4 [0:P1/3(r=1) | 1:P2/0(r=1) | 2:P3/0*(r=1) | 3:P1/2(r=1)] D=19 warning=on policy=order=[0, 1, 2, 3]
+ 278 P2 page=0 R HIT   frame=1 [0:P1/3(r=1) | 1:P2/0(r=1) | 2:P3/0*(r=1) | 3:P1/2(r=1)] D=19 warning=on policy=order=[0, 1, 2, 3]
+ 279 P3 page=1 R FAULT frame=0 evict=P1/3 [0:P3/1(r=1) | 1:P2/0(r=1) | 2:P3/0*(r=1) | 3:P1/2(r=1)] D=19 warning=on policy=order=[1, 2, 3, 0]
+ 280 P1 page=1 R FAULT frame=1 evict=P2/0 [0:P3/1(r=1) | 1:P1/1(r=1) | 2:P3/0*(r=1) | 3:P1/2(r=1)] D=19 warning=on policy=order=[2, 3, 0, 1]
+ 281 P2 page=0 R FAULT frame=2 evict=P3/0 [0:P3/1(r=1) | 1:P1/1(r=1) | 2:P2/0(r=1) | 3:P1/2(r=1)] D=19 warning=on policy=order=[3, 0, 1, 2]
+ 282 P3 page=0 R FAULT frame=3 evict=P1/2 [0:P3/1(r=1) | 1:P1/1(r=1) | 2:P2/0(r=1) | 3:P3/0(r=1)] D=19 warning=on policy=order=[0, 1, 2, 3]
+ 283 P1 page=1 R HIT   frame=1 [0:P3/1(r=1) | 1:P1/1(r=1) | 2:P2/0(r=1) | 3:P3/0(r=1)] D=19 warning=on policy=order=[0, 1, 2, 3]
+ 284 P2 page=0 W HIT   frame=2 [0:P3/1(r=1) | 1:P1/1(r=1) | 2:P2/0*(r=1) | 3:P3/0(r=1)] D=19 warning=on policy=order=[0, 1, 2, 3]
+ 285 P3 page=2 W FAULT frame=0 evict=P3/1 [0:P3/2*(r=1) | 1:P1/1(r=1) | 2:P2/0*(r=1) | 3:P3/0(r=1)] D=19 warning=on policy=order=[1, 2, 3, 0]
+ 286 P1 page=2 R FAULT frame=1 evict=P1/1 [0:P3/2*(r=1) | 1:P1/2(r=1) | 2:P2/0*(r=1) | 3:P3/0(r=1)] D=19 warning=on policy=order=[2, 3, 0, 1]
+ 287 P2 page=1 R FAULT frame=2 evict=P2/0 [0:P3/2*(r=1) | 1:P1/2(r=1) | 2:P2/1(r=1) | 3:P3/0(r=1)] D=18 warning=on policy=order=[3, 0, 1, 2]
+ 288 P3 page=7 R FAULT frame=3 evict=P3/0 [0:P3/2*(r=1) | 1:P1/2(r=1) | 2:P2/1(r=1) | 3:P3/7(r=1)] D=19 warning=on policy=order=[0, 1, 2, 3]
+ 289 P1 page=11 R FAULT frame=0 evict=P3/2 [0:P1/11(r=1) | 1:P1/2(r=1) | 2:P2/1(r=1) | 3:P3/7(r=1)] D=20 warning=on policy=order=[1, 2, 3, 0]
+ 290 P2 page=1 R HIT   frame=2 [0:P1/11(r=1) | 1:P1/2(r=1) | 2:P2/1(r=1) | 3:P3/7(r=1)] D=20 warning=on policy=order=[1, 2, 3, 0]
+ 291 P3 page=2 R FAULT frame=1 evict=P1/2 [0:P1/11(r=1) | 1:P3/2(r=1) | 2:P2/1(r=1) | 3:P3/7(r=1)] D=20 warning=on policy=order=[2, 3, 0, 1]
+ 292 P1 page=0 R FAULT frame=2 evict=P2/1 [0:P1/11(r=1) | 1:P3/2(r=1) | 2:P1/0(r=1) | 3:P3/7(r=1)] D=20 warning=on policy=order=[3, 0, 1, 2]
+ 293 P2 page=0 R FAULT frame=3 evict=P3/7 [0:P1/11(r=1) | 1:P3/2(r=1) | 2:P1/0(r=1) | 3:P2/0(r=1)] D=20 warning=on policy=order=[0, 1, 2, 3]
+ 294 P3 page=2 R HIT   frame=1 [0:P1/11(r=1) | 1:P3/2(r=1) | 2:P1/0(r=1) | 3:P2/0(r=1)] D=20 warning=on policy=order=[0, 1, 2, 3]
+ 295 P1 page=0 R HIT   frame=2 [0:P1/11(r=1) | 1:P3/2(r=1) | 2:P1/0(r=1) | 3:P2/0(r=1)] D=20 warning=on policy=order=[0, 1, 2, 3]
+ 296 P2 page=0 R HIT   frame=3 [0:P1/11(r=1) | 1:P3/2(r=1) | 2:P1/0(r=1) | 3:P2/0(r=1)] D=20 warning=on policy=order=[0, 1, 2, 3]
+ 297 P3 page=10 R FAULT frame=0 evict=P1/11 [0:P3/10(r=1) | 1:P3/2(r=1) | 2:P1/0(r=1) | 3:P2/0(r=1)] D=20 warning=on policy=order=[1, 2, 3, 0]
+ 298 P1 page=2 R FAULT frame=1 evict=P3/2 [0:P3/10(r=1) | 1:P1/2(r=1) | 2:P1/0(r=1) | 3:P2/0(r=1)] D=20 warning=on policy=order=[2, 3, 0, 1]
+ 299 P2 page=1 W FAULT frame=2 evict=P1/0 [0:P3/10(r=1) | 1:P1/2(r=1) | 2:P2/1*(r=1) | 3:P2/0(r=1)] D=20 warning=on policy=order=[3, 0, 1, 2]
+ 300 P3 page=11 W FAULT frame=3 evict=P2/0 [0:P3/10(r=1) | 1:P1/2(r=1) | 2:P2/1*(r=1) | 3:P3/11*(r=1)] D=21 warning=on policy=order=[0, 1, 2, 3]
+ 301 P1 page=2 W HIT   frame=1 [0:P3/10(r=1) | 1:P1/2*(r=1) | 2:P2/1*(r=1) | 3:P3/11*(r=1)] D=21 warning=on policy=order=[0, 1, 2, 3]
+ 302 P2 page=0 R FAULT frame=0 evict=P3/10 [0:P2/0(r=1) | 1:P1/2*(r=1) | 2:P2/1*(r=1) | 3:P3/11*(r=1)] D=21 warning=on policy=order=[1, 2, 3, 0]
+ 303 P3 page=0 R FAULT frame=1 evict=P1/2 [0:P2/0(r=1) | 1:P3/0(r=1) | 2:P2/1*(r=1) | 3:P3/11*(r=1)] D=21 warning=on policy=order=[2, 3, 0, 1]
+ 304 P1 page=5 W FAULT frame=2 evict=P2/1 [0:P2/0(r=1) | 1:P3/0(r=1) | 2:P1/5*(r=1) | 3:P3/11*(r=1)] D=22 warning=on policy=order=[3, 0, 1, 2]
+ 305 P2 page=2 R FAULT frame=3 evict=P3/11 [0:P2/0(r=1) | 1:P3/0(r=1) | 2:P1/5*(r=1) | 3:P2/2(r=1)] D=21 warning=on policy=order=[0, 1, 2, 3]
+ 306 P3 page=10 W FAULT frame=0 evict=P2/0 [0:P3/10*(r=1) | 1:P3/0(r=1) | 2:P1/5*(r=1) | 3:P2/2(r=1)] D=21 warning=on policy=order=[1, 2, 3, 0]
+ 307 P1 page=2 R FAULT frame=1 evict=P3/0 [0:P3/10*(r=1) | 1:P1/2(r=1) | 2:P1/5*(r=1) | 3:P2/2(r=1)] D=20 warning=on policy=order=[2, 3, 0, 1]
+ 308 P2 page=0 R FAULT frame=2 evict=P1/5 [0:P3/10*(r=1) | 1:P1/2(r=1) | 2:P2/0(r=1) | 3:P2/2(r=1)] D=20 warning=on policy=order=[3, 0, 1, 2]
+ 309 P3 page=4 R FAULT frame=3 evict=P2/2 [0:P3/10*(r=1) | 1:P1/2(r=1) | 2:P2/0(r=1) | 3:P3/4(r=1)] D=20 warning=on policy=order=[0, 1, 2, 3]
+ 310 P1 page=0 R FAULT frame=0 evict=P3/10 [0:P1/0(r=1) | 1:P1/2(r=1) | 2:P2/0(r=1) | 3:P3/4(r=1)] D=19 warning=on policy=order=[1, 2, 3, 0]
+ 311 P2 page=0 R HIT   frame=2 [0:P1/0(r=1) | 1:P1/2(r=1) | 2:P2/0(r=1) | 3:P3/4(r=1)] D=18 warning=on policy=order=[1, 2, 3, 0]
+ 312 P3 page=8 R FAULT frame=1 evict=P1/2 [0:P1/0(r=1) | 1:P3/8(r=1) | 2:P2/0(r=1) | 3:P3/4(r=1)] D=19 warning=on policy=order=[2, 3, 0, 1]
+ 313 P1 page=1 R FAULT frame=2 evict=P2/0 [0:P1/0(r=1) | 1:P3/8(r=1) | 2:P1/1(r=1) | 3:P3/4(r=1)] D=19 warning=on policy=order=[3, 0, 1, 2]
+ 314 P2 page=0 R FAULT frame=3 evict=P3/4 [0:P1/0(r=1) | 1:P3/8(r=1) | 2:P1/1(r=1) | 3:P2/0(r=1)] D=19 warning=on policy=order=[0, 1, 2, 3]
+ 315 P3 page=0 R FAULT frame=0 evict=P1/0 [0:P3/0(r=1) | 1:P3/8(r=1) | 2:P1/1(r=1) | 3:P2/0(r=1)] D=19 warning=on policy=order=[1, 2, 3, 0]
+ 316 P1 page=2 R FAULT frame=1 evict=P3/8 [0:P3/0(r=1) | 1:P1/2(r=1) | 2:P1/1(r=1) | 3:P2/0(r=1)] D=19 warning=on policy=order=[2, 3, 0, 1]
+ 317 P2 page=10 W FAULT frame=2 evict=P1/1 [0:P3/0(r=1) | 1:P1/2(r=1) | 2:P2/10*(r=1) | 3:P2/0(r=1)] D=20 warning=on policy=order=[3, 0, 1, 2]
+ 318 P3 page=2 R FAULT frame=3 evict=P2/0 [0:P3/0(r=1) | 1:P1/2(r=1) | 2:P2/10*(r=1) | 3:P3/2(r=1)] D=20 warning=on policy=order=[0, 1, 2, 3]
+ 319 P1 page=0 R FAULT frame=0 evict=P3/0 [0:P1/0(r=1) | 1:P1/2(r=1) | 2:P2/10*(r=1) | 3:P3/2(r=1)] D=20 warning=on policy=order=[1, 2, 3, 0]
+ 320 P2 page=2 W FAULT frame=1 evict=P1/2 [0:P1/0(r=1) | 1:P2/2*(r=1) | 2:P2/10*(r=1) | 3:P3/2(r=1)] D=20 warning=on policy=order=[2, 3, 0, 1]
+ 321 P3 page=1 R FAULT frame=2 evict=P2/10 [0:P1/0(r=1) | 1:P2/2*(r=1) | 2:P3/1(r=1) | 3:P3/2(r=1)] D=20 warning=on policy=order=[3, 0, 1, 2]
+ 322 P1 page=7 R FAULT frame=3 evict=P3/2 [0:P1/0(r=1) | 1:P2/2*(r=1) | 2:P3/1(r=1) | 3:P1/7(r=1)] D=21 warning=on policy=order=[0, 1, 2, 3]
+ 323 P2 page=2 R HIT   frame=1 [0:P1/0(r=1) | 1:P2/2*(r=1) | 2:P3/1(r=1) | 3:P1/7(r=1)] D=21 warning=on policy=order=[0, 1, 2, 3]
+ 324 P3 page=0 R FAULT frame=0 evict=P1/0 [0:P3/0(r=1) | 1:P2/2*(r=1) | 2:P3/1(r=1) | 3:P1/7(r=1)] D=21 warning=on policy=order=[1, 2, 3, 0]
+ 325 P1 page=1 R FAULT frame=1 evict=P2/2 [0:P3/0(r=1) | 1:P1/1(r=1) | 2:P3/1(r=1) | 3:P1/7(r=1)] D=21 warning=on policy=order=[2, 3, 0, 1]
+ 326 P2 page=2 R FAULT frame=2 evict=P3/1 [0:P3/0(r=1) | 1:P1/1(r=1) | 2:P2/2(r=1) | 3:P1/7(r=1)] D=21 warning=on policy=order=[3, 0, 1, 2]
+ 327 P3 page=1 W FAULT frame=3 evict=P1/7 [0:P3/0(r=1) | 1:P1/1(r=1) | 2:P2/2(r=1) | 3:P3/1*(r=1)] D=21 warning=on policy=order=[0, 1, 2, 3]
+ 328 P1 page=0 W FAULT frame=0 evict=P3/0 [0:P1/0*(r=1) | 1:P1/1(r=1) | 2:P2/2(r=1) | 3:P3/1*(r=1)] D=21 warning=on policy=order=[1, 2, 3, 0]
+ 329 P2 page=0 W FAULT frame=1 evict=P1/1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P2/2(r=1) | 3:P3/1*(r=1)] D=20 warning=on policy=order=[2, 3, 0, 1]
+ 330 P3 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P2/2(r=1) | 3:P3/1*(r=1)] D=20 warning=on policy=order=[2, 3, 0, 1]
+ 331 P1 page=0 W HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P2/2(r=1) | 3:P3/1*(r=1)] D=20 warning=on policy=order=[2, 3, 0, 1]
+ 332 P2 page=9 R FAULT frame=2 evict=P2/2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P2/9(r=1) | 3:P3/1*(r=1)] D=20 warning=on policy=order=[3, 0, 1, 2]
+ 333 P3 page=1 R HIT   frame=3 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P2/9(r=1) | 3:P3/1*(r=1)] D=20 warning=on policy=order=[3, 0, 1, 2]
+ 334 P1 page=0 R HIT   frame=0 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P2/9(r=1) | 3:P3/1*(r=1)] D=19 warning=on policy=order=[3, 0, 1, 2]
+ 335 P2 page=9 R HIT   frame=2 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P2/9(r=1) | 3:P3/1*(r=1)] D=19 warning=on policy=order=[3, 0, 1, 2]
+ 336 P3 page=3 R FAULT frame=3 evict=P3/1 [0:P1/0*(r=1) | 1:P2/0*(r=1) | 2:P2/9(r=1) | 3:P3/3(r=1)] D=20 warning=on policy=order=[0, 1, 2, 3]
+ 337 P1 page=1 R FAULT frame=0 evict=P1/0 [0:P1/1(r=1) | 1:P2/0*(r=1) | 2:P2/9(r=1) | 3:P3/3(r=1)] D=20 warning=on policy=order=[1, 2, 3, 0]
+ 338 P2 page=2 R FAULT frame=1 evict=P2/0 [0:P1/1(r=1) | 1:P2/2(r=1) | 2:P2/9(r=1) | 3:P3/3(r=1)] D=20 warning=on policy=order=[2, 3, 0, 1]
+ 339 P3 page=1 R FAULT frame=2 evict=P2/9 [0:P1/1(r=1) | 1:P2/2(r=1) | 2:P3/1(r=1) | 3:P3/3(r=1)] D=20 warning=on policy=order=[3, 0, 1, 2]
+ 340 P1 page=2 R FAULT frame=3 evict=P3/3 [0:P1/1(r=1) | 1:P2/2(r=1) | 2:P3/1(r=1) | 3:P1/2(r=1)] D=20 warning=on policy=order=[0, 1, 2, 3]
+ 341 P2 page=0 R FAULT frame=0 evict=P1/1 [0:P2/0(r=1) | 1:P2/2(r=1) | 2:P3/1(r=1) | 3:P1/2(r=1)] D=20 warning=on policy=order=[1, 2, 3, 0]
+ 342 P3 page=0 R FAULT frame=1 evict=P2/2 [0:P2/0(r=1) | 1:P3/0(r=1) | 2:P3/1(r=1) | 3:P1/2(r=1)] D=20 warning=on policy=order=[2, 3, 0, 1]
+ 343 P1 page=2 R HIT   frame=3 [0:P2/0(r=1) | 1:P3/0(r=1) | 2:P3/1(r=1) | 3:P1/2(r=1)] D=20 warning=on policy=order=[2, 3, 0, 1]
+ 344 P2 page=1 R FAULT frame=2 evict=P3/1 [0:P2/0(r=1) | 1:P3/0(r=1) | 2:P2/1(r=1) | 3:P1/2(r=1)] D=20 warning=on policy=order=[3, 0, 1, 2]
+ 345 P3 page=2 R FAULT frame=3 evict=P1/2 [0:P2/0(r=1) | 1:P3/0(r=1) | 2:P2/1(r=1) | 3:P3/2(r=1)] D=20 warning=on policy=order=[0, 1, 2, 3]
+ 346 P1 page=11 R FAULT frame=0 evict=P2/0 [0:P1/11(r=1) | 1:P3/0(r=1) | 2:P2/1(r=1) | 3:P3/2(r=1)] D=20 warning=on policy=order=[1, 2, 3, 0]
+ 347 P2 page=0 R FAULT frame=1 evict=P3/0 [0:P1/11(r=1) | 1:P2/0(r=1) | 2:P2/1(r=1) | 3:P3/2(r=1)] D=20 warning=on policy=order=[2, 3, 0, 1]
+ 348 P3 page=2 W HIT   frame=3 [0:P1/11(r=1) | 1:P2/0(r=1) | 2:P2/1(r=1) | 3:P3/2*(r=1)] D=19 warning=on policy=order=[2, 3, 0, 1]
+ 349 P1 page=0 R FAULT frame=2 evict=P2/1 [0:P1/11(r=1) | 1:P2/0(r=1) | 2:P1/0(r=1) | 3:P3/2*(r=1)] D=19 warning=on policy=order=[3, 0, 1, 2]
+ 350 P2 page=1 R FAULT frame=3 evict=P3/2 [0:P1/11(r=1) | 1:P2/0(r=1) | 2:P1/0(r=1) | 3:P2/1(r=1)] D=19 warning=on policy=order=[0, 1, 2, 3]
+ 351 P3 page=8 W FAULT frame=0 evict=P1/11 [0:P3/8*(r=1) | 1:P2/0(r=1) | 2:P1/0(r=1) | 3:P2/1(r=1)] D=19 warning=on policy=order=[1, 2, 3, 0]
+ 352 P1 page=10 R FAULT frame=1 evict=P2/0 [0:P3/8*(r=1) | 1:P1/10(r=1) | 2:P1/0(r=1) | 3:P2/1(r=1)] D=20 warning=on policy=order=[2, 3, 0, 1]
+ 353 P2 page=2 R FAULT frame=2 evict=P1/0 [0:P3/8*(r=1) | 1:P1/10(r=1) | 2:P2/2(r=1) | 3:P2/1(r=1)] D=20 warning=on policy=order=[3, 0, 1, 2]
+ 354 P3 page=2 R FAULT frame=3 evict=P2/1 [0:P3/8*(r=1) | 1:P1/10(r=1) | 2:P2/2(r=1) | 3:P3/2(r=1)] D=20 warning=on policy=order=[0, 1, 2, 3]
+ 355 P1 page=2 R FAULT frame=0 evict=P3/8 [0:P1/2(r=1) | 1:P1/10(r=1) | 2:P2/2(r=1) | 3:P3/2(r=1)] D=20 warning=on policy=order=[1, 2, 3, 0]
+ 356 P2 page=5 W FAULT frame=1 evict=P1/10 [0:P1/2(r=1) | 1:P2/5*(r=1) | 2:P2/2(r=1) | 3:P3/2(r=1)] D=21 warning=on policy=order=[2, 3, 0, 1]
+ 357 P3 page=7 R FAULT frame=2 evict=P2/2 [0:P1/2(r=1) | 1:P2/5*(r=1) | 2:P3/7(r=1) | 3:P3/2(r=1)] D=22 warning=on policy=order=[3, 0, 1, 2]
+ 358 P1 page=2 R HIT   frame=0 [0:P1/2(r=1) | 1:P2/5*(r=1) | 2:P3/7(r=1) | 3:P3/2(r=1)] D=22 warning=on policy=order=[3, 0, 1, 2]
+ 359 P2 page=2 R FAULT frame=3 evict=P3/2 [0:P1/2(r=1) | 1:P2/5*(r=1) | 2:P3/7(r=1) | 3:P2/2(r=1)] D=22 warning=on policy=order=[0, 1, 2, 3]
+ 360 P3 page=0 R FAULT frame=0 evict=P1/2 [0:P3/0(r=1) | 1:P2/5*(r=1) | 2:P3/7(r=1) | 3:P2/2(r=1)] D=21 warning=on policy=order=[1, 2, 3, 0]
+ 361 P1 page=2 W FAULT frame=1 evict=P2/5 [0:P3/0(r=1) | 1:P1/2*(r=1) | 2:P3/7(r=1) | 3:P2/2(r=1)] D=21 warning=on policy=order=[2, 3, 0, 1]
+ 362 P2 page=2 R HIT   frame=3 [0:P3/0(r=1) | 1:P1/2*(r=1) | 2:P3/7(r=1) | 3:P2/2(r=1)] D=21 warning=on policy=order=[2, 3, 0, 1]
+ 363 P3 page=2 R FAULT frame=2 evict=P3/7 [0:P3/0(r=1) | 1:P1/2*(r=1) | 2:P3/2(r=1) | 3:P2/2(r=1)] D=21 warning=on policy=order=[3, 0, 1, 2]
+ 364 P1 page=0 R FAULT frame=3 evict=P2/2 [0:P3/0(r=1) | 1:P1/2*(r=1) | 2:P3/2(r=1) | 3:P1/0(r=1)] D=20 warning=on policy=order=[0, 1, 2, 3]
+ 365 P2 page=2 R FAULT frame=0 evict=P3/0 [0:P2/2(r=1) | 1:P1/2*(r=1) | 2:P3/2(r=1) | 3:P1/0(r=1)] D=20 warning=on policy=order=[1, 2, 3, 0]
+ 366 P3 page=0 R FAULT frame=1 evict=P1/2 [0:P2/2(r=1) | 1:P3/0(r=1) | 2:P3/2(r=1) | 3:P1/0(r=1)] D=19 warning=on policy=order=[2, 3, 0, 1]
+ 367 P1 page=0 R HIT   frame=3 [0:P2/2(r=1) | 1:P3/0(r=1) | 2:P3/2(r=1) | 3:P1/0(r=1)] D=19 warning=on policy=order=[2, 3, 0, 1]
+ 368 P2 page=2 R HIT   frame=0 [0:P2/2(r=1) | 1:P3/0(r=1) | 2:P3/2(r=1) | 3:P1/0(r=1)] D=19 warning=on policy=order=[2, 3, 0, 1]
+ 369 P3 page=0 R HIT   frame=1 [0:P2/2(r=1) | 1:P3/0(r=1) | 2:P3/2(r=1) | 3:P1/0(r=1)] D=18 warning=on policy=order=[2, 3, 0, 1]
+ 370 P1 page=0 R HIT   frame=3 [0:P2/2(r=1) | 1:P3/0(r=1) | 2:P3/2(r=1) | 3:P1/0(r=1)] D=18 warning=on policy=order=[2, 3, 0, 1]
+ 371 P2 page=2 R HIT   frame=0 [0:P2/2(r=1) | 1:P3/0(r=1) | 2:P3/2(r=1) | 3:P1/0(r=1)] D=18 warning=on policy=order=[2, 3, 0, 1]
+ 372 P3 page=1 R FAULT frame=2 evict=P3/2 [0:P2/2(r=1) | 1:P3/0(r=1) | 2:P3/1(r=1) | 3:P1/0(r=1)] D=18 warning=on policy=order=[3, 0, 1, 2]
+ 373 P1 page=1 R FAULT frame=3 evict=P1/0 [0:P2/2(r=1) | 1:P3/0(r=1) | 2:P3/1(r=1) | 3:P1/1(r=1)] D=18 warning=on policy=order=[0, 1, 2, 3]
+ 374 P2 page=9 R FAULT frame=0 evict=P2/2 [0:P2/9(r=1) | 1:P3/0(r=1) | 2:P3/1(r=1) | 3:P1/1(r=1)] D=18 warning=on policy=order=[1, 2, 3, 0]
+ 375 P3 page=0 R HIT   frame=1 [0:P2/9(r=1) | 1:P3/0(r=1) | 2:P3/1(r=1) | 3:P1/1(r=1)] D=18 warning=on policy=order=[1, 2, 3, 0]
+ 376 P1 page=2 R FAULT frame=1 evict=P3/0 [0:P2/9(r=1) | 1:P1/2(r=1) | 2:P3/1(r=1) | 3:P1/1(r=1)] D=18 warning=on policy=order=[2, 3, 0, 1]
+ 377 P2 page=0 R FAULT frame=2 evict=P3/1 [0:P2/9(r=1) | 1:P1/2(r=1) | 2:P2/0(r=1) | 3:P1/1(r=1)] D=17 warning=on policy=order=[3, 0, 1, 2]
+ 378 P3 page=2 R FAULT frame=3 evict=P1/1 [0:P2/9(r=1) | 1:P1/2(r=1) | 2:P2/0(r=1) | 3:P3/2(r=1)] D=17 warning=on policy=order=[0, 1, 2, 3]
+ 379 P1 page=1 R FAULT frame=0 evict=P2/9 [0:P1/1(r=1) | 1:P1/2(r=1) | 2:P2/0(r=1) | 3:P3/2(r=1)] D=17 warning=on policy=order=[1, 2, 3, 0]
+ 380 P2 page=1 R FAULT frame=1 evict=P1/2 [0:P1/1(r=1) | 1:P2/1(r=1) | 2:P2/0(r=1) | 3:P3/2(r=1)] D=17 warning=on policy=order=[2, 3, 0, 1]
+ 381 P3 page=6 W FAULT frame=2 evict=P2/0 [0:P1/1(r=1) | 1:P2/1(r=1) | 2:P3/6*(r=1) | 3:P3/2(r=1)] D=18 warning=on policy=order=[3, 0, 1, 2]
+ 382 P1 page=2 R FAULT frame=3 evict=P3/2 [0:P1/1(r=1) | 1:P2/1(r=1) | 2:P3/6*(r=1) | 3:P1/2(r=1)] D=17 warning=on policy=order=[0, 1, 2, 3]
+ 383 P2 page=10 R FAULT frame=0 evict=P1/1 [0:P2/10(r=1) | 1:P2/1(r=1) | 2:P3/6*(r=1) | 3:P1/2(r=1)] D=18 warning=on policy=order=[1, 2, 3, 0]
+ 384 P3 page=0 R FAULT frame=1 evict=P2/1 [0:P2/10(r=1) | 1:P3/0(r=1) | 2:P3/6*(r=1) | 3:P1/2(r=1)] D=18 warning=on policy=order=[2, 3, 0, 1]
+ 385 P1 page=0 R FAULT frame=2 evict=P3/6 [0:P2/10(r=1) | 1:P3/0(r=1) | 2:P1/0(r=1) | 3:P1/2(r=1)] D=18 warning=on policy=order=[3, 0, 1, 2]
+ 386 P2 page=8 R FAULT frame=3 evict=P1/2 [0:P2/10(r=1) | 1:P3/0(r=1) | 2:P1/0(r=1) | 3:P2/8(r=1)] D=19 warning=on policy=order=[0, 1, 2, 3]
+ 387 P3 page=0 W HIT   frame=1 [0:P2/10(r=1) | 1:P3/0*(r=1) | 2:P1/0(r=1) | 3:P2/8(r=1)] D=19 warning=on policy=order=[0, 1, 2, 3]
+ 388 P1 page=2 W FAULT frame=0 evict=P2/10 [0:P1/2*(r=1) | 1:P3/0*(r=1) | 2:P1/0(r=1) | 3:P2/8(r=1)] D=19 warning=on policy=order=[1, 2, 3, 0]
+ 389 P2 page=2 R FAULT frame=1 evict=P3/0 [0:P1/2*(r=1) | 1:P2/2(r=1) | 2:P1/0(r=1) | 3:P2/8(r=1)] D=19 warning=on policy=order=[2, 3, 0, 1]
+ 390 P3 page=2 R FAULT frame=2 evict=P1/0 [0:P1/2*(r=1) | 1:P2/2(r=1) | 2:P3/2(r=1) | 3:P2/8(r=1)] D=19 warning=on policy=order=[3, 0, 1, 2]
+ 391 P1 page=1 W FAULT frame=3 evict=P2/8 [0:P1/2*(r=1) | 1:P2/2(r=1) | 2:P3/2(r=1) | 3:P1/1*(r=1)] D=19 warning=on policy=order=[0, 1, 2, 3]
+ 392 P2 page=1 W FAULT frame=0 evict=P1/2 [0:P2/1*(r=1) | 1:P2/2(r=1) | 2:P3/2(r=1) | 3:P1/1*(r=1)] D=19 warning=on policy=order=[1, 2, 3, 0]
+ 393 P3 page=1 R FAULT frame=1 evict=P2/2 [0:P2/1*(r=1) | 1:P3/1(r=1) | 2:P3/2(r=1) | 3:P1/1*(r=1)] D=19 warning=on policy=order=[2, 3, 0, 1]
+ 394 P1 page=1 R HIT   frame=3 [0:P2/1*(r=1) | 1:P3/1(r=1) | 2:P3/2(r=1) | 3:P1/1*(r=1)] D=19 warning=on policy=order=[2, 3, 0, 1]
+ 395 P2 page=1 W HIT   frame=0 [0:P2/1*(r=1) | 1:P3/1(r=1) | 2:P3/2(r=1) | 3:P1/1*(r=1)] D=19 warning=on policy=order=[2, 3, 0, 1]
+ 396 P3 page=7 R FAULT frame=2 evict=P3/2 [0:P2/1*(r=1) | 1:P3/1(r=1) | 2:P3/7(r=1) | 3:P1/1*(r=1)] D=18 warning=on policy=order=[3, 0, 1, 2]
+ 397 P1 page=1 R HIT   frame=3 [0:P2/1*(r=1) | 1:P3/1(r=1) | 2:P3/7(r=1) | 3:P1/1*(r=1)] D=18 warning=on policy=order=[3, 0, 1, 2]
+ 398 P2 page=2 R FAULT frame=3 evict=P1/1 [0:P2/1*(r=1) | 1:P3/1(r=1) | 2:P3/7(r=1) | 3:P2/2(r=1)] D=18 warning=on policy=order=[0, 1, 2, 3]
+ 399 P3 page=1 R HIT   frame=1 [0:P2/1*(r=1) | 1:P3/1(r=1) | 2:P3/7(r=1) | 3:P2/2(r=1)] D=18 warning=on policy=order=[0, 1, 2, 3]
+ 400 P1 page=2 R FAULT frame=0 evict=P2/1 [0:P1/2(r=1) | 1:P3/1(r=1) | 2:P3/7(r=1) | 3:P2/2(r=1)] D=18 warning=on policy=order=[1, 2, 3, 0]
+ 401 P2 page=6 R FAULT frame=1 evict=P3/1 [0:P1/2(r=1) | 1:P2/6(r=1) | 2:P3/7(r=1) | 3:P2/2(r=1)] D=19 warning=on policy=order=[2, 3, 0, 1]
+ 402 P3 page=0 R FAULT frame=2 evict=P3/7 [0:P1/2(r=1) | 1:P2/6(r=1) | 2:P3/0(r=1) | 3:P2/2(r=1)] D=19 warning=on policy=order=[3, 0, 1, 2]
+ 403 P1 page=1 R FAULT frame=3 evict=P2/2 [0:P1/2(r=1) | 1:P2/6(r=1) | 2:P3/0(r=1) | 3:P1/1(r=1)] D=19 warning=on policy=order=[0, 1, 2, 3]
+ 404 P2 page=1 R FAULT frame=0 evict=P1/2 [0:P2/1(r=1) | 1:P2/6(r=1) | 2:P3/0(r=1) | 3:P1/1(r=1)] D=19 warning=on policy=order=[1, 2, 3, 0]
+ 405 P3 page=2 R FAULT frame=1 evict=P2/6 [0:P2/1(r=1) | 1:P3/2(r=1) | 2:P3/0(r=1) | 3:P1/1(r=1)] D=19 warning=on policy=order=[2, 3, 0, 1]
+ 406 P1 page=1 W HIT   frame=3 [0:P2/1(r=1) | 1:P3/2(r=1) | 2:P3/0(r=1) | 3:P1/1*(r=1)] D=18 warning=on policy=order=[2, 3, 0, 1]
+ 407 P2 page=1 W HIT   frame=0 [0:P2/1*(r=1) | 1:P3/2(r=1) | 2:P3/0(r=1) | 3:P1/1*(r=1)] D=18 warning=on policy=order=[2, 3, 0, 1]
+ 408 P3 page=1 W FAULT frame=2 evict=P3/0 [0:P2/1*(r=1) | 1:P3/2(r=1) | 2:P3/1*(r=1) | 3:P1/1*(r=1)] D=18 warning=on policy=order=[3, 0, 1, 2]
+ 409 P1 page=2 W FAULT frame=3 evict=P1/1 [0:P2/1*(r=1) | 1:P3/2(r=1) | 2:P3/1*(r=1) | 3:P1/2*(r=1)] D=18 warning=on policy=order=[0, 1, 2, 3]
+ 410 P2 page=2 R FAULT frame=0 evict=P2/1 [0:P2/2(r=1) | 1:P3/2(r=1) | 2:P3/1*(r=1) | 3:P1/2*(r=1)] D=18 warning=on policy=order=[1, 2, 3, 0]
+ 411 P3 page=2 W HIT   frame=1 [0:P2/2(r=1) | 1:P3/2*(r=1) | 2:P3/1*(r=1) | 3:P1/2*(r=1)] D=17 warning=on policy=order=[1, 2, 3, 0]
+ 412 P1 page=0 R FAULT frame=1 evict=P3/2 [0:P2/2(r=1) | 1:P1/0(r=1) | 2:P3/1*(r=1) | 3:P1/2*(r=1)] D=16 warning=on policy=order=[2, 3, 0, 1]
+ 413 P2 page=2 R HIT   frame=0 [0:P2/2(r=1) | 1:P1/0(r=1) | 2:P3/1*(r=1) | 3:P1/2*(r=1)] D=16 warning=on policy=order=[2, 3, 0, 1]
+ 414 P3 page=0 R FAULT frame=2 evict=P3/1 [0:P2/2(r=1) | 1:P1/0(r=1) | 2:P3/0(r=1) | 3:P1/2*(r=1)] D=16 warning=on policy=order=[3, 0, 1, 2]
+ 415 P1 page=2 R HIT   frame=3 [0:P2/2(r=1) | 1:P1/0(r=1) | 2:P3/0(r=1) | 3:P1/2*(r=1)] D=16 warning=on policy=order=[3, 0, 1, 2]
+ 416 P2 page=2 W HIT   frame=0 [0:P2/2*(r=1) | 1:P1/0(r=1) | 2:P3/0(r=1) | 3:P1/2*(r=1)] D=15 warning=on policy=order=[3, 0, 1, 2]
+ 417 P3 page=2 W FAULT frame=3 evict=P1/2 [0:P2/2*(r=1) | 1:P1/0(r=1) | 2:P3/0(r=1) | 3:P3/2*(r=1)] D=15 warning=on policy=order=[0, 1, 2, 3]
+ 418 P1 page=0 W HIT   frame=1 [0:P2/2*(r=1) | 1:P1/0*(r=1) | 2:P3/0(r=1) | 3:P3/2*(r=1)] D=15 warning=on policy=order=[0, 1, 2, 3]
+ 419 P2 page=2 W HIT   frame=0 [0:P2/2*(r=1) | 1:P1/0*(r=1) | 2:P3/0(r=1) | 3:P3/2*(r=1)] D=15 warning=on policy=order=[0, 1, 2, 3]
+ 420 P3 page=0 R HIT   frame=2 [0:P2/2*(r=1) | 1:P1/0*(r=1) | 2:P3/0(r=1) | 3:P3/2*(r=1)] D=15 warning=on policy=order=[0, 1, 2, 3]
+ 421 P1 page=1 R FAULT frame=0 evict=P2/2 [0:P1/1(r=1) | 1:P1/0*(r=1) | 2:P3/0(r=1) | 3:P3/2*(r=1)] D=15 warning=on policy=order=[1, 2, 3, 0]
+ 422 P2 page=0 R FAULT frame=1 evict=P1/0 [0:P1/1(r=1) | 1:P2/0(r=1) | 2:P3/0(r=1) | 3:P3/2*(r=1)] D=15 warning=on policy=order=[2, 3, 0, 1]
+ 423 P3 page=0 W HIT   frame=2 [0:P1/1(r=1) | 1:P2/0(r=1) | 2:P3/0*(r=1) | 3:P3/2*(r=1)] D=15 warning=on policy=order=[2, 3, 0, 1]
+ 424 P1 page=1 R HIT   frame=0 [0:P1/1(r=1) | 1:P2/0(r=1) | 2:P3/0*(r=1) | 3:P3/2*(r=1)] D=15 warning=on policy=order=[2, 3, 0, 1]
+ 425 P2 page=0 R HIT   frame=1 [0:P1/1(r=1) | 1:P2/0(r=1) | 2:P3/0*(r=1) | 3:P3/2*(r=1)] D=15 warning=on policy=order=[2, 3, 0, 1]
+ 426 P3 page=2 R HIT   frame=3 [0:P1/1(r=1) | 1:P2/0(r=1) | 2:P3/0*(r=1) | 3:P3/2*(r=1)] D=15 warning=on policy=order=[2, 3, 0, 1]
+ 427 P1 page=2 W FAULT frame=2 evict=P3/0 [0:P1/1(r=1) | 1:P2/0(r=1) | 2:P1/2*(r=1) | 3:P3/2*(r=1)] D=15 warning=on policy=order=[3, 0, 1, 2]
+ 428 P2 page=0 W HIT   frame=1 [0:P1/1(r=1) | 1:P2/0*(r=1) | 2:P1/2*(r=1) | 3:P3/2*(r=1)] D=15 warning=on policy=order=[3, 0, 1, 2]
+ 429 P3 page=2 R HIT   frame=3 [0:P1/1(r=1) | 1:P2/0*(r=1) | 2:P1/2*(r=1) | 3:P3/2*(r=1)] D=15 warning=on policy=order=[3, 0, 1, 2]
+ 430 P1 page=2 R HIT   frame=2 [0:P1/1(r=1) | 1:P2/0*(r=1) | 2:P1/2*(r=1) | 3:P3/2*(r=1)] D=15 warning=on policy=order=[3, 0, 1, 2]
+ 431 P2 page=1 R FAULT frame=3 evict=P3/2 [0:P1/1(r=1) | 1:P2/0*(r=1) | 2:P1/2*(r=1) | 3:P2/1(r=1)] D=15 warning=on policy=order=[0, 1, 2, 3]
+ 432 P3 page=10 W FAULT frame=0 evict=P1/1 [0:P3/10*(r=1) | 1:P2/0*(r=1) | 2:P1/2*(r=1) | 3:P2/1(r=1)] D=16 warning=on policy=order=[1, 2, 3, 0]
+ 433 P1 page=2 W HIT   frame=2 [0:P3/10*(r=1) | 1:P2/0*(r=1) | 2:P1/2*(r=1) | 3:P2/1(r=1)] D=16 warning=on policy=order=[1, 2, 3, 0]
+ 434 P2 page=0 R HIT   frame=1 [0:P3/10*(r=1) | 1:P2/0*(r=1) | 2:P1/2*(r=1) | 3:P2/1(r=1)] D=15 warning=on policy=order=[1, 2, 3, 0]
+ 435 P3 page=2 R FAULT frame=1 evict=P2/0 [0:P3/10*(r=1) | 1:P3/2(r=1) | 2:P1/2*(r=1) | 3:P2/1(r=1)] D=15 warning=on policy=order=[2, 3, 0, 1]
+ 436 P1 page=1 R FAULT frame=2 evict=P1/2 [0:P3/10*(r=1) | 1:P3/2(r=1) | 2:P1/1(r=1) | 3:P2/1(r=1)] D=15 warning=on policy=order=[3, 0, 1, 2]
+ 437 P2 page=3 W FAULT frame=3 evict=P2/1 [0:P3/10*(r=1) | 1:P3/2(r=1) | 2:P1/1(r=1) | 3:P2/3*(r=1)] D=16 warning=on policy=order=[0, 1, 2, 3]
+ 438 P3 page=11 R FAULT frame=0 evict=P3/10 [0:P3/11(r=1) | 1:P3/2(r=1) | 2:P1/1(r=1) | 3:P2/3*(r=1)] D=17 warning=on policy=order=[1, 2, 3, 0]
+ 439 P1 page=2 W FAULT frame=1 evict=P3/2 [0:P3/11(r=1) | 1:P1/2*(r=1) | 2:P1/1(r=1) | 3:P2/3*(r=1)] D=17 warning=on policy=order=[2, 3, 0, 1]
+ 440 P2 page=0 R FAULT frame=2 evict=P1/1 [0:P3/11(r=1) | 1:P1/2*(r=1) | 2:P2/0(r=1) | 3:P2/3*(r=1)] D=17 warning=on policy=order=[3, 0, 1, 2]
+ 441 P3 page=11 R HIT   frame=0 [0:P3/11(r=1) | 1:P1/2*(r=1) | 2:P2/0(r=1) | 3:P2/3*(r=1)] D=16 warning=on policy=order=[3, 0, 1, 2]
+ 442 P1 page=1 W FAULT frame=3 evict=P2/3 [0:P3/11(r=1) | 1:P1/2*(r=1) | 2:P2/0(r=1) | 3:P1/1*(r=1)] D=16 warning=on policy=order=[0, 1, 2, 3]
+ 443 P2 page=5 R FAULT frame=0 evict=P3/11 [0:P2/5(r=1) | 1:P1/2*(r=1) | 2:P2/0(r=1) | 3:P1/1*(r=1)] D=16 warning=on policy=order=[1, 2, 3, 0]
+ 444 P3 page=1 R FAULT frame=1 evict=P1/2 [0:P2/5(r=1) | 1:P3/1(r=1) | 2:P2/0(r=1) | 3:P1/1*(r=1)] D=16 warning=on policy=order=[2, 3, 0, 1]
+ 445 P1 page=10 W FAULT frame=2 evict=P2/0 [0:P2/5(r=1) | 1:P3/1(r=1) | 2:P1/10*(r=1) | 3:P1/1*(r=1)] D=17 warning=on policy=order=[3, 0, 1, 2]
+ 446 P2 page=1 R FAULT frame=3 evict=P1/1 [0:P2/5(r=1) | 1:P3/1(r=1) | 2:P1/10*(r=1) | 3:P2/1(r=1)] D=16 warning=on policy=order=[0, 1, 2, 3]
+ 447 P3 page=0 W FAULT frame=0 evict=P2/5 [0:P3/0*(r=1) | 1:P3/1(r=1) | 2:P1/10*(r=1) | 3:P2/1(r=1)] D=16 warning=on policy=order=[1, 2, 3, 0]
+ 448 P1 page=2 R FAULT frame=1 evict=P3/1 [0:P3/0*(r=1) | 1:P1/2(r=1) | 2:P1/10*(r=1) | 3:P2/1(r=1)] D=16 warning=on policy=order=[2, 3, 0, 1]
      COMPLETE P1: freed=[1, 2] flushes=1 D_after=12
- 449 P2 page=1 R HIT   frame=3 [0:P3/0*(r=1) | 1:empty | 2:empty | 3:P2/1(r=1)] D=12 warning=True policy={'order_oldest_first': [3, 0]}
+ 449 P2 page=1 R HIT   frame=3 [0:P3/0*(r=1) | 1:empty | 2:empty | 3:P2/1(r=1)] D=12 warning=on policy=order=[3, 0]
      COMPLETE P2: freed=[3] flushes=0 D_after=6
- 450 P3 page=3 W FAULT frame=1 [0:P3/0*(r=1) | 1:P3/3*(r=1) | 2:empty | 3:empty] D=7 warning=True policy={'order_oldest_first': [0, 1]}
+ 450 P3 page=3 W FAULT frame=1 [0:P3/0*(r=1) | 1:P3/3*(r=1) | 2:empty | 3:empty] D=7 warning=on policy=order=[0, 1]
      COMPLETE P3: freed=[0, 1] flushes=2 D_after=0
